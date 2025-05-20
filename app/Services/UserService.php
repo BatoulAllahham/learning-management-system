@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Services;
+
+use App\Http\Resources\UserResourse;
+use App\Jobs\SendVerificationCodeJob;
+use App\Models\User;
+use Ichtrojan\Otp\Otp;
+
+class UserService
+{
+    private $otp;
+    public function __construct(Otp $otp)
+    {
+        $this->otp = $otp;
+    }
+    public function register($request){
+        $user = User::create($request->all());
+        $code = $this->otp->generate($user->email,'numeric',6,50);
+        SendVerificationCodeJob::dispatch($user,$code);
+        $token = $user->createToken('auth_token')->plainTextToken;
+        return ['data' =>['user' => new UserResourse($user),'token' => $token],'message'=>'Register and Send verification code successfully','status' => 201];
+    }
+
+    public function login($request){
+        if(! $token = auth()->attempt($request->only('email', 'password'))){
+            return ['data' => null,'message'=>'Password is incorrect','status' => 401];
+        }
+        $user = User::where('email',$request->email)->first();
+        $token = $user->createToken('auth_token')->plainTextToken;
+        return ['data' => ['user' =>new UserResourse($user) ,'token' => $token],'message'=>'Login successfully','status' => 200];
+    }
+
+    public function forgetPassword($request)
+    {
+        $user = User::where('email',$request->email)->first();
+        $token = $user->createToken('auth_token')->plainTextToken;
+        User::where('id',$user->id)->update(['email_verified_at'=>null]);
+        $code = $this->otp->generate($user->email,'numeric',6,50);
+        SendVerificationCodeJob::dispatch($user,$code);
+        return ['data' =>['token' => $token],'message' => 'Send verification code successfully','status' => 200];
+    }
+
+    public function emailVerification($request){
+        $email = auth()->user()->email;
+        $otp =  $this->otp->validate($email,$request->code);
+        if($otp->status){
+            User::where('email',$email)->update(['email_verified_at'=>now()]);
+            return ['data' =>null,'message'=>'Verification code successfully','status' => 200];
+        }
+
+        return ['data' => $otp->status,'message'=>'Code is invalid','status' => 401];
+    }
+
+    public function resendVerificationCode()
+    {
+        $user = auth()->user();
+        User::where('id',$user->id)->update(['email_verified_at'=>null]);
+        $code = $this->otp->generate($user->email,'numeric',6,50);
+        SendVerificationCodeJob::dispatch($user,$code);
+        return ['data' =>null,'message' => 'Send verification code successfully','status' => 200];
+    }
+
+    public function resetPassword($request)
+    {
+        $newPassword = bcrypt($request->password);
+        User::where('email',auth()->user()->email)->update(['password'=>$newPassword]);
+        return ['data' =>null,'message'=>'Reset password successfully ','status' => 200];
+
+    }
+}
