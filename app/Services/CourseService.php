@@ -38,16 +38,6 @@ class CourseService
 
     public function createCourse($request)
     {
-//        $data = $request->all();
-//        $data['teacher_id'] = auth()->id();
-//        $data['is_free'] = (is_null($request->price) || $request->price == 0) ? 1 : 0;
-//
-//        if ($request->hasFile('image_url')) {
-//            $path = $request->file('image_url')->store('courses/images', 'public');
-//            $data['image_url'] = 'public/storage/' . $path;
-//        }
-//        $course = Course::create($data);
-//        $course = Course::where('id', $course->id)->first();
         $data = $request->except('tags');
         $data['teacher_id'] = auth()->id();
         $data['is_free'] = (is_null($request->price) || $request->price == 0) ? 1 : 0;

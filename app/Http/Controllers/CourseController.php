@@ -10,7 +10,6 @@ use App\Models\Course;
 use App\Responses\ApiResponse;
 use App\Services\CourseService;
 
-use Illuminate\Http\Request;
 use Throwable;
 
 
@@ -67,11 +66,11 @@ class CourseController extends Controller
     public function searchCourse(searchCourseRequest $request)
     {
         $data =[];
-      //  try {
+        try {
             $data = $this->courseService->searchCourse($request->search_key);
             return $this->apiResponse($data['data'], $data['message'],$data['status']);
-//        }catch (Throwable $throwable){
-//            return $this->apiResponse(null,$throwable->getMessage(),500);
-//        }
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
     }
 }
