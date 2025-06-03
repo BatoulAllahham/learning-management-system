@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\User;
 
-use Dotenv\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterRequest extends FormRequest
@@ -23,7 +22,7 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => 'string|required|min:3',
+            'username' => 'string|required|min:3|regex:/^[\pL\s]+$/u',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:6|confirmed',
         ];
