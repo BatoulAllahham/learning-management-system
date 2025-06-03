@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\EmailVerificationRequest;
-use App\Http\Requests\ForgetPasswordRequest;
-use App\Http\Requests\LoginRequest;
-use App\Http\Requests\RegisterRequest;
-use App\Http\Requests\ResetPasswordRequest;
+use App\Http\Requests\User\EmailVerificationRequest;
+use App\Http\Requests\User\ForgetPasswordRequest;
+use App\Http\Requests\User\LoginRequest;
+use App\Http\Requests\User\RegisterRequest;
+use App\Http\Requests\User\ResetPasswordRequest;
 use App\Responses\ApiResponse;
 use App\Services\UserService;
-use Illuminate\Auth\Events\Login;
-use Illuminate\Http\Request;
 use Throwable;
 
 class UserController extends Controller
