@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Lesson;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class CreateCourseRequest extends FormRequest
+class LessonRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,14 +22,12 @@ class CreateCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_id' => 'required|exists:categories,id',
+            'course_id' => 'required|exists:courses,id',
             'title' => 'required|string',
-            'requirements_to_start' => 'required|string',
             'description' => 'required|string',
-            'price' => 'nullable|numeric|min:0',
-            'image_url' => 'nullable|image',
-            'tags' => 'sometimes|array',
-            'tags.*' => 'string'
+            'image_url' => 'required|image',
+            'video_url' => 'required|file|mimes:mp4',
+            'is_free' => 'required|boolean',
         ];
     }
 }

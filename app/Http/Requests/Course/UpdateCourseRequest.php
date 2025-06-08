@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Course;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -27,8 +27,8 @@ class UpdateCourseRequest extends FormRequest
             'requirements_to_start' => 'sometimes|string',
             'description' => 'sometimes|string',
             'price' => 'nullable|numeric|min:0',
-            'status' => 'sometimes|in:complete,incomplete',
-            'image_url' => 'nullable|image',
+            'status' => 'sometimes|in:completed,incompleted',
+            'image_url' => 'sometimes|image',
             'tags' => 'sometimes|array',
             'tags.*' => 'string',
         ];

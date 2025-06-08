@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Rating;
+use App\Models\Subscription;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class RatingSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $subscriptions = Subscription::all();
+
+        foreach ($subscriptions as $subscription) {
+            Rating::updateOrCreate([
+                'student_id' => $subscription->student_id,
+                'course_id' => $subscription->course_id,
+                'rating' => rand(1, 5)
+            ]);
+        }
+    }
+}

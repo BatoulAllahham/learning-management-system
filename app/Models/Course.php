@@ -35,6 +35,32 @@ class Course extends Model
         return $this->belongsToMany(Tag::class);
     }
 
+    public function lessons()
+    {
+        return $this->hasMany(Lesson::class);
+    }
+
+
+    public function students()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'subscriptions',
+            'student_id',
+            'course_id'
+        );
+    }
+
+    public function ratings()
+    {
+        return $this->hasMany(Rating::class);
+    }
+
+    public function subscriptions()
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
     public function scopeCompleted($query)
     {
         return $query->where('status', 'complete');
@@ -67,7 +93,8 @@ class Course extends Model
 
     public function scopeOrderByPrice($query, $direction )
     {
-        return $query->orderBy('price', $direction);
+        return $query->where('price', '>', 0)->orderBy('price', $direction);
+
     }
 
     public function scopeOfTeacher($query, $teacherId)
