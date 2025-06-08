@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureTeacherOwnsCourse;
 use App\Http\Middleware\VerifiedEmailMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;

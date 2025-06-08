@@ -19,15 +19,11 @@ return new class extends Migration
             $table->text('requirements_to_start');
             $table->text('description');
             $table->boolean('is_free')->default(true);
-            $table->float('price')->nullable()->default(0);
+            $table->float('price')->default(0);
             $table->time('course_duration')->default('00:00:00');
-            $table->integer('count_lessons')->nullable()->default(0);
-            $table->unsignedInteger('subscribers_count')->default(0);
             $table->unsignedInteger('student_completed_count')->default(0);
-            $table->enum('status', ['complete', 'incomplete'])->default('incomplete');
-            $table->float('rating' )->default(0.0);
-            $table->unsignedInteger('rating_count')->default(0);
-            $table->string('image_url')->nullable();
+            $table->enum('status', ['completed', 'incompleted'])->default('incompleted');
+            $table->string('image_url');
             $table->timestamps();
         });
     }

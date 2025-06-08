@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Lesson;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class searchCourseRequest extends FormRequest
+class UpdateLessonRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,7 +22,9 @@ class searchCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'search_key' => 'required|string',
+            'title' => 'sometimes|string',
+            'description' => 'sometimes|string',
+            'image_url' => 'sometimes|image',
         ];
     }
 }

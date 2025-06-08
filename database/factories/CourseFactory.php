@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Course;
 use App\Models\Tag;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -21,6 +22,7 @@ class CourseFactory extends Factory
     public function definition(): array
     {
         $teacher = User::where('role', 'teacher')->inRandomOrder()->first();
+        $timestamp = Carbon::now()->subDays(rand(1, 30));
         return [
             'teacher_id' => $teacher->id,
             'category_id' => Category::inRandomOrder()->first()->id ?? 1,
@@ -28,14 +30,13 @@ class CourseFactory extends Factory
             'requirements_to_start' => $this->faker->paragraph(),
             'description' => $this->faker->paragraph(),
             'is_free' => $isFree = $this->faker->boolean(),
-            'price' => $isFree ? null : $this->faker->randomFloat(2, 10, 100),
+            'price' => $isFree ? 0 : $this->faker->randomFloat(2, 10, 100),
             'course_duration' => $this->faker->time('H:i:s'),
-            'subscribers_count' => $this->faker->numberBetween(0, 1000),
             'student_completed_count' => $this->faker->numberBetween(0, 1000),
-            'status' => $this->faker->randomElement(['complete', 'incomplete']),
-            'rating' => $this->faker->randomFloat(1, 1, 5),
-            'rating_count' => $this->faker->numberBetween(0, 1000),
-            'image_url' => $this->faker->imageUrl(),
+            'status' => $this->faker->randomElement(['completed', 'incompleted']),
+            'image_url' => 'public/storage/courses/images/5551.png',
+            'created_at' => $timestamp,
+            'updated_at' => $timestamp
         ];
     }
 

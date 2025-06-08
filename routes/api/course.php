@@ -10,5 +10,6 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(functi
     Route::post('course/create', [CourseController::class, 'createCourse']);
     Route::post('course/update/{courseID}', [CourseController::class, 'updateCourse']);
     Route::post('course/search', [CourseController::class, 'searchCourse']);
+    Route::get('course/details/{courseID}', [CourseController::class, 'getCourseDetails']);
 });
 

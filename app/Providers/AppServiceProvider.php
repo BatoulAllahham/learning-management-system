@@ -21,6 +21,12 @@ class AppServiceProvider extends ServiceProvider
             'user.php',
             'profile.php',
             'course.php',
+            'lesson.php',
+            'Subscription.php',
+            'favorite.php',
+            'watchLater.php',
+            'category.php',
+            'rating.php'
         ];
         foreach ($apiRouteFiles as $routeFile) {
             Route::prefix('api')->middleware('api')->group(base_path("routes/Api/{$routeFile}"));

@@ -47,4 +47,60 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function subscriptions()
+    {
+        return $this->hasMany(Subscription::class, 'student_id');
+    }
+
+
+    public function subscribedCourses()
+    {
+        return $this->belongsToMany(
+            Course::class,
+            'subscriptions',
+            'student_id',
+            'course_id'
+        )->withTimestamps();
+    }
+
+    public function favoriteCourses()
+    {
+        return $this->belongsToMany(
+            Course::class,
+            'favorites',
+            'student_id',
+            'course_id'
+        )->withTimestamps();
+    }
+
+    public function watchLaterCourses()
+    {
+        return $this->belongsToMany(
+            Course::class,
+            'watch_laters',
+            'student_id',
+            'course_id'
+        )->withTimestamps();
+    }
+
+    public function ratingCourses()
+    {
+        return $this->belongsToMany(
+            Course::class,
+            'ratings',
+            'student_id',
+            'course_id'
+        )->withTimestamps();
+    }
+
+    public function ratings()
+    {
+        return $this->hasMany(Rating::class, 'student_id');
+    }
+
+
+
+
+
 }
