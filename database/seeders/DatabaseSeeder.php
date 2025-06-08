@@ -30,12 +30,12 @@ class DatabaseSeeder extends Seeder
         $this->call(CommissionSeeder::class);
 
 
-       // Subscription::factory()->count(20000)->create();
-////
-//        $this->call([
-//            SubscriptionSeeder::class,
-//            RatingSeeder::class,
-//        ]);
+      //  Subscription::factory()->count(20000)->create();
+
+        $this->call([
+            SubscriptionSeeder::class,
+            RatingSeeder::class,
+        ]);
 
 
 //        User::factory()->create([
