@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CreateCourseRequest;
-use App\Http\Requests\GetCoursesRequest;
-use App\Http\Requests\searchCourseRequest;
-use App\Http\Requests\UpdateCourseRequest;
+use App\Http\Requests\Course\CreateCourseRequest;
+use App\Http\Requests\Course\GetCoursesRequest;
+use App\Http\Requests\Course\searchCourseRequest;
+use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Models\Course;
 use App\Responses\ApiResponse;
 use App\Services\CourseService;
-
-use Illuminate\Http\Request;
 use Throwable;
 
 
@@ -29,7 +27,18 @@ class CourseController extends Controller
         $data =[];
         try {
             $data = $this->courseService->getCourses($request);
-            return $this->apiResponse($data['courses'], $data['message'],$data['status']);
+            return $this->apiResponse($data['data'], $data['message'],$data['status']);
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
+    }
+
+    public function getCourseDetails($courseID)
+    {
+        $data =[];
+        try {
+            $data = $this->courseService->getCourseDetails($courseID);
+            return $this->apiResponse($data['data'], $data['message'],$data['status']);
         }catch (Throwable $throwable){
             return $this->apiResponse(null,$throwable->getMessage(),500);
         }
@@ -42,7 +51,7 @@ class CourseController extends Controller
 
         try {
             $data = $this->courseService->createCourse($request);
-            return $this->apiResponse($data['course'], $data['message'],$data['status']);
+            return $this->apiResponse($data['data'], $data['message'],$data['status']);
         }catch (Throwable $throwable){
             return $this->apiResponse(null,$throwable->getMessage(),500);
         }
@@ -58,7 +67,7 @@ class CourseController extends Controller
         $data =[];
         try {
             $data = $this->courseService->updateCourse($request,$course);
-            return $this->apiResponse($data['course'], $data['message'],$data['status']);
+            return $this->apiResponse($data['data'], $data['message'],$data['status']);
         }catch (Throwable $throwable){
             return $this->apiResponse(null,$throwable->getMessage(),500);
         }
@@ -67,11 +76,11 @@ class CourseController extends Controller
     public function searchCourse(searchCourseRequest $request)
     {
         $data =[];
-      //  try {
+        try {
             $data = $this->courseService->searchCourse($request->search_key);
             return $this->apiResponse($data['data'], $data['message'],$data['status']);
-//        }catch (Throwable $throwable){
-//            return $this->apiResponse(null,$throwable->getMessage(),500);
-//        }
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
     }
 }

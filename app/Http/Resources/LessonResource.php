@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class LessonResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        if(
+            $request->is('api/lesson/details/*') ||
+            $request->is('api/lesson/create') ||
+            $request->is('api/lesson/update/*')
+        ) {
+            return [
+                'id' => $this->id,
+                'course' => [
+                    'id' => $this->course->id,
+                    'title' => $this->course->title,
+                ],
+                'image_url' => $this->image_url,
+                'video_url' => $this->video_url,
+                'video_duration' => gmdate('H:i:s', $this->video_duration),
+                'is_free' => $this->is_free,
+                'views_count' => 0,
+                'likes_count' => 0,
+                'comment_count' => 0,
+            ];
+        }
+
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'image_url' => $this->image_url,
+            'video_duration' => gmdate('H:i:s', $this->video_duration),
+            'is_free' => $this->is_free,
+        ];
+    }
+}
+
