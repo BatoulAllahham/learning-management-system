@@ -66,13 +66,13 @@ class LessonService
             ];
         }
 
-        if ($course->teacher_id !== $teacher->id) {
-            return [
-                'data' => null,
-                'message' => 'You are not authorized to create lessons for this course.',
-                'status' => 403
-            ];
-        }
+//        if ($course->teacher_id !== $teacher->id) {
+//            return [
+//                'data' => null,
+//                'message' => 'You are not authorized to create lessons for this course.',
+//                'status' => 403
+//            ];
+//        }
 
         $path = $request->file('image_url')->store('lessons/images', 'public');
         $data['image_url'] = 'public/storage/' . $path;
