@@ -29,6 +29,7 @@ class CourseService
             ->when(!$orderByRating && !$orderBySubscribers && !$orderByPrice, fn($q) => $q->latest())
             ->when($onlyFree, fn($q) => $q->free())
             ->when($onlyCompleted, fn($q) => $q->where('status', 'completed'))
+            ->whereDoesntHave('subscriptions', fn($q) => $q->where('student_id', auth()->user()->id))
             ->with(['lessons','subscriptions','teacher'])
             ->withCount('subscriptions')
             ->withAvg('ratings', 'rating')
