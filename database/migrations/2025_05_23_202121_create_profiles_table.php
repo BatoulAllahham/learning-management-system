@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('profiles', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('userId')->constrained('users');
+            $table->foreignId('user_id')->constrained('users');
             $table->integer('followers_counter')->default(0);
             $table->integer('following_counter')->default(0);
             $table->integer('completed_courses_counter')->default(0);
