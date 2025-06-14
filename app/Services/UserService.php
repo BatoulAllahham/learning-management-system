@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Http\Resources\UserResourse;
+use App\Http\Resources\UserResource;
 use App\Jobs\SendVerificationCodeJob;
 use App\Models\User;
 use Ichtrojan\Otp\Otp;
@@ -19,7 +19,7 @@ class UserService
         $code = $this->otp->generate($user->email,'numeric',6,50);
         SendVerificationCodeJob::dispatch($user,$code);
         $token = $user->createToken('auth_token')->plainTextToken;
-        return ['data' =>['user' => new UserResourse($user),'token' => $token],'message'=>'Register and Send verification code successfully','status' => 201];
+        return ['data' =>['user' => new UserResource($user),'token' => $token],'message'=>'Register and Send verification code successfully','status' => 201];
     }
 
     public function login($request){
@@ -28,7 +28,7 @@ class UserService
         }
         $user = User::where('email',$request->email)->first();
         $token = $user->createToken('auth_token')->plainTextToken;
-        return ['data' => ['user' =>new UserResourse($user) ,'token' => $token],'message'=>'Login successfully','status' => 200];
+        return ['data' => ['user' =>new UserResource($user) ,'token' => $token],'message'=>'Login successfully','status' => 200];
     }
 
     public function forgetPassword($request)
