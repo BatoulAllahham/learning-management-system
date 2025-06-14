@@ -19,12 +19,11 @@ class ProfileController extends Controller
     {
         /** @var User $user */
         $user = auth()->user();
-        $profile = Profile:: create([
-            'user_id' => $user->id,
-            'avatar_url' => $createProfileRequest->avatar_url,
-            'birth_date' => $createProfileRequest->birth_date,
-            'bio' => $createProfileRequest->bio,
-        ]);
+
+        $validatedData = $createProfileRequest->validated();
+        $validatedData['user_id'] = $user->id;
+
+        $profile = Profile:: create($validatedData);
 
         return response()->json([
             'message' => 'Profile created successfully',
@@ -33,10 +32,22 @@ class ProfileController extends Controller
     }
 
     public function updateAvatar(UpdateAvatarRequest $updateAvatarRequest): JsonResponse
-    {    /** @var User $user */
+    {
+        /** @var User $user */
         $user = auth()->user();
-        $user->avatar_url = $updateAvatarRequest->avatar_url;
-        $user->save();
+        $profile = Profile::query()->firstOrCreate(
+            ['user_id' => $user->id],
+            [
+                'avatar_url' => null,
+                'birth_date' => null,
+                'bio' => null,
+                'followers_counter' => 0,
+                'following_counter' => 0,
+                'completed_courses_counter' => 0,
+                'experience_points' => 0,
+            ]);
+        $profile->avatar_url = $updateAvatarRequest->avatar_url;
+        $profile->save();
         return response()->json([
             'message' => 'Avatar updated successfully',
             'avatar_url' => $user->avatar_url,
@@ -51,9 +62,10 @@ class ProfileController extends Controller
         $profiles = Profile::query()
             ->where('bio', 'LIKE', "%$input%")
             ->orWhereHas('user', function (Builder $query) use ($input) {
-                $query->where('name', 'LIKE', "%{$input}%");
+                $query->where('username', 'LIKE', "%{$input}%");
             })
-            ->with('user');
+            ->with('user')
+            ->get();
 
         return response()->json([
             'profiles' => ProfilesResource::collection($profiles)
@@ -62,7 +74,8 @@ class ProfileController extends Controller
     }
 
     public function getMyProfile(Request $request): JsonResponse
-    {    /** @var User $user */
+    {
+        /** @var User $user */
         $user = auth()->user();
         if (!$user)
             return response()->json(['message', 'Unauthenticated'], 401);
