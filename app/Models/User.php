@@ -109,7 +109,7 @@ class User extends Authenticatable
 
     public function categories(): BelongsToMany
     {
-        return $this->belongsToMany(Category::class);
+        return $this->belongsToMany(Category::class,'user_category')->withTimestamps();
     }
 
     public function profile(): HasOne
