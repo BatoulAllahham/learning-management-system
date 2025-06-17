@@ -21,6 +21,7 @@ Route::middleware('auth:sanctum')->group(function (){
     });
 });
 
+
 Route::middleware('auth:sanctum')->group(function (){
     Route::controller(ProfileController::class)->group(function (){
         Route::post('/profile','createProfile');
@@ -31,6 +32,18 @@ Route::middleware('auth:sanctum')->group(function (){
 });
 
 
+Route::middleware('auth:sanctum')->group(function (){
+    Route::controller(PostController::class)->group(function () {
+        Route::get('/posts', 'index');
+        Route::get('/teacher/posts','getTeacherPosts');
+    });
+});
 
+    Route::middleware('auth:sanctum','auth.teacher')->group(function (){
+    Route::controller(PostController::class)->group(function (){
+        Route::post('/posts','store');
+        Route::patch('/posts','update');
+        Route::delete('/posts','destroy');
 
-
+    });
+});
