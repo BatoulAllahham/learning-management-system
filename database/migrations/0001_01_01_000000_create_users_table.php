@@ -18,6 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamp('isBanned')->nullable();
             $table->string('password');
+            $table->string('fcm_token')->nullable();
             $table->enum('role', ['student', 'teacher','admin'])->default('student');
             $table->rememberToken();
             $table->timestamps();
