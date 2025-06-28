@@ -27,9 +27,17 @@ class CreateCourseRequest extends FormRequest
             'requirements_to_start' => 'required|string',
             'description' => 'required|string',
             'price' => 'nullable|numeric|min:0',
-            'image_url' => 'required|image',
+            'image_url' => 'required|url',
             'tags' => 'sometimes|array',
-            'tags.*' => 'string'
+            'tags.*' => 'string',
+
+            'lessons' => 'required|array',
+            'lessons.*.title' => 'required|string',
+            'lessons.*.description' => 'required|string',
+            'lessons.*.image_url' => 'required|url',
+            'lessons.*.video_url' => 'required|url',
+            'lessons.*.video_duration' => 'required|integer',
+            'lessons.*.is_free' => 'required|boolean',
         ];
     }
 }

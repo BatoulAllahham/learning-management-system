@@ -5,11 +5,27 @@ namespace App\Services;
 use App\Http\Resources\LessonResource;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\User;
 
 class LessonService
 {
-    public function getCourseLesson($course)
+    private $notificationService;
+
+    public function __construct(NotificationService $notificationService) {
+        $this->notificationService = $notificationService;
+    }
+    public function getCourseLesson($courseID)
     {
+        $course = Course::find($courseID);
+
+        if (!$course ||(auth()->user()->role =='student' && $course->approval_status != 'approved')) {
+            return [
+                'data' => null,
+                'message' => 'course not found',
+                'status' => 404
+            ];
+        }
+
         $lessons = $course->lessons()->orderByDesc('is_free')->get() ;
 
         if($lessons->isEmpty())
@@ -30,6 +46,24 @@ class LessonService
     {
         $lesson = Lesson::with('course')->find($lessonID);
 
+        if(!$lesson){
+            return [
+                'data' => null,
+                'message' => 'Lesson not found',
+                'status' => 404
+            ];
+        }
+
+        $course = Course::where('id', $lesson->course_id)->first();
+
+        if(auth()->user()->role =='student' && $course->approval_status != 'approved'){
+            return [
+                'data' => null,
+                'message' => 'Lesson not found',
+                'status' => 404
+            ];
+        }
+
         if(!$lesson->is_free && !auth()->user()->subscriptions()->where('course_id', $lesson->course->id)->exists()){
             return [
                 'data' => 'null',
@@ -38,25 +72,26 @@ class LessonService
             ];
         }
 
-        if(!$lesson){
-            return [
-                'data' => null,
-                'message' => 'Lesson not found',
-                'status' => 404
-            ];
-        }
         return [
             'data' => new LessonResource($lesson),
-            'message' => 'get course details successfully',
+            'message' => 'get lesson details successfully',
             'status' => 200
         ];
     }
 
     public function createLesson($request)
     {
-        $data = $request->all();
         $teacher = auth()->user();
+
         $course = Course::find($request->course_id);
+
+        if ($course->teacher_id !== $teacher->id) {
+            return [
+                'data' => null,
+                'message' => 'You are not authorized to create lessons for this course.',
+                'status' => 403
+            ];
+        }
 
         if (!$course) {
             return [
@@ -66,29 +101,22 @@ class LessonService
             ];
         }
 
-//        if ($course->teacher_id !== $teacher->id) {
-//            return [
-//                'data' => null,
-//                'message' => 'You are not authorized to create lessons for this course.',
-//                'status' => 403
-//            ];
-//        }
+        $lesson = Lesson::create($request->all());
 
-        $path = $request->file('image_url')->store('lessons/images', 'public');
-        $data['image_url'] = 'public/storage/' . $path;
+        $students = $course->students()->get();
 
-        $path = $request->file('video_url')->store('lessons/videos', 'public');
-        $data['video_url'] = 'public/storage/' . $path;
-
-        $fullVideoPath = storage_path('app/public/' . $path);
-
-        $duration = $this->getVideoDurationWithFFprobe($fullVideoPath);
-        $data['video_duration'] = $duration;
-
-        $lesson = Lesson::create($data);
+        foreach ($students as $student) {
+               $notification =  $this->notificationService->send(
+                $student,
+                'new_lesson',
+                'NEXORA Academy–New Lesson',
+                "A new lesson has added to the \"$course->title\" course.",
+                $lesson->id
+            );
+        }
 
         return [
-            'data' => new LessonResource($lesson->fresh()),
+            'data' => new LessonResource($lesson),
             'message' => ' Lesson created successfully',
             'status' => 201
         ];
@@ -96,7 +124,18 @@ class LessonService
 
     public function updateLesson($request, $lesson)
     {
-        if (!$request->hasAny(['title', 'description', 'image_url'])) {
+        $teacher = auth()->user();
+        $course = Course::where('id', $lesson->course_id)->first();
+
+        if ($course->teacher_id !== $teacher->id) {
+            return [
+                'data' => null,
+                'message' => 'You are not authorized to update lessons for this course.',
+                'status' => 403
+            ];
+        }
+
+        if (!$request->hasAny(['title', 'description', 'image_url','video_url','video_duration','is_free'])) {
             return [
                 'data' => null,
                 'message' => 'No data provided for update.',
@@ -108,14 +147,11 @@ class LessonService
             'title' => $request->title ?? $lesson->title,
             'description' => $request->description ?? $lesson->description,
             'image_url' => $request->image_url ?? $lesson->image_url,
+            'video_url' => $request->video_url ?? $lesson->video_url,
+            'video_duration' => $request->video_duration ?? $lesson->video_duration,
+            'is_free' => $request->is_free ?? $lesson->is_free,
         ]);
 
-        if ($request->hasFile('image_url')) {
-            $imagePath = $request->file('image_url')->store('lessons/images', 'public');
-            $lesson->update([
-                'image_url' => 'public/storage/' . $imagePath,
-            ]);
-        }
 
         return [
             'data' => new LessonResource($lesson->fresh()),
@@ -124,16 +160,7 @@ class LessonService
         ];
     }
 
-    private function getVideoDurationWithFFprobe($filePath): float
-    {
-        $command = "ffprobe -v error -show_entries format=duration " .
-            "-of default=noprint_wrappers=1:nokey=1 " .
-            escapeshellarg($filePath);
-
-        $output = shell_exec($command);
-
-        return $output ? floatval(trim($output)) : 0;
-    }
-
-
 }
+
+
+

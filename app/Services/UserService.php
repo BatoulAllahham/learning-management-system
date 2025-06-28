@@ -19,7 +19,13 @@ class UserService
         $code = $this->otp->generate($user->email,'numeric',6,50);
         SendVerificationCodeJob::dispatch($user,$code);
         $token = $user->createToken('auth_token')->plainTextToken;
-        return ['data' =>['user' => new UserResourse($user),'token' => $token],'message'=>'Register and Send verification code successfully','status' => 201];
+        return [
+            'data' =>[
+                'user' => new UserResourse($user),
+                'token' => $token],
+            'message'=>'Register and Send verification code successfully',
+            'status' => 201
+        ];
     }
 
     public function login($request){
@@ -27,8 +33,17 @@ class UserService
             return ['data' => null,'message'=>'Password is incorrect','status' => 401];
         }
         $user = User::where('email',$request->email)->first();
+        $user->fcm_token = $request->fcm_token;
+        $user->save();
         $token = $user->createToken('auth_token')->plainTextToken;
-        return ['data' => ['user' =>new UserResourse($user) ,'token' => $token],'message'=>'Login successfully','status' => 200];
+        return [
+            'data' => [
+                'user' =>new UserResourse($user) ,
+                'token' => $token
+            ],
+            'message'=>'Login successfully',
+            'status' => 200
+        ];
     }
 
     public function forgetPassword($request)
@@ -38,7 +53,13 @@ class UserService
         User::where('id',$user->id)->update(['email_verified_at'=>null]);
         $code = $this->otp->generate($user->email,'numeric',6,50);
         SendVerificationCodeJob::dispatch($user,$code);
-        return ['data' =>['token' => $token],'message' => 'Send verification code successfully','status' => 200];
+        return [
+            'data' =>[
+                'token' => $token
+            ],
+            'message' => 'Send verification code successfully',
+            'status' => 200
+        ];
     }
 
     public function emailVerification($request){
@@ -49,7 +70,11 @@ class UserService
             return ['data' =>null,'message'=>'Verification code successfully','status' => 200];
         }
 
-        return ['data' => $otp->status,'message'=>'Code is invalid','status' => 401];
+        return [
+            'data' => $otp->status,
+            'message'=>'Code is invalid',
+            'status' => 401
+        ];
     }
 
     public function resendVerificationCode()
@@ -58,14 +83,22 @@ class UserService
         User::where('id',$user->id)->update(['email_verified_at'=>null]);
         $code = $this->otp->generate($user->email,'numeric',6,50);
         SendVerificationCodeJob::dispatch($user,$code);
-        return ['data' =>null,'message' => 'Send verification code successfully','status' => 200];
+        return [
+            'data' =>null,
+            'message' => 'Send verification code successfully',
+            'status' => 200
+        ];
     }
 
     public function resetPassword($request)
     {
         $newPassword = bcrypt($request->password);
         User::where('email',auth()->user()->email)->update(['password'=>$newPassword]);
-        return ['data' =>null,'message'=>'Reset password successfully ','status' => 200];
+        return [
+            'data' =>null,
+            'message'=>'Reset password successfully ',
+            'status' => 200
+        ];
 
     }
 }

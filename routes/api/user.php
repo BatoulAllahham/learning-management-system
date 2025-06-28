@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(function () {
 
     Route::post('/reset/password',[UserController::class,'resetPassword']);
-    Route::get('logout', [UserController::class, 'logout']);
+    Route::post('logout', [UserController::class, 'logout']);
 });
 Route::post('student/register',[UserController::class,'register']);
 Route::post('teacher/register',[UserController::class,'register']);

@@ -17,6 +17,8 @@ class Course extends Model
         'is_free',
         'price',
         'status',
+        'approval_status',
+        'rejection_notes',
         'image_url',
     ];
 
@@ -46,8 +48,8 @@ class Course extends Model
         return $this->belongsToMany(
             User::class,
             'subscriptions',
-            'student_id',
-            'course_id'
+            'course_id',
+            'student_id'
         );
     }
 

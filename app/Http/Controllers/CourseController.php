@@ -6,6 +6,7 @@ use App\Http\Requests\Course\CreateCourseRequest;
 use App\Http\Requests\Course\GetCoursesRequest;
 use App\Http\Requests\Course\searchCourseRequest;
 use App\Http\Requests\Course\UpdateCourseRequest;
+use App\Http\Requests\reviewCourseRequest;
 use App\Models\Course;
 use App\Responses\ApiResponse;
 use App\Services\CourseService;
@@ -83,4 +84,18 @@ class CourseController extends Controller
             return $this->apiResponse(null,$throwable->getMessage(),500);
         }
     }
+
+
+    public function reviewCourse(reviewCourseRequest $request,$courseID)
+    {
+        $data =[];
+        try {
+            $data = $this->courseService->reviewCourse($request,$courseID);
+            return $this->apiResponse( $data['data'], $data['message'],$data['status']);
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
+    }
+
+
 }

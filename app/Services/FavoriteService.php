@@ -11,7 +11,7 @@ class FavoriteService
     {
         $user = auth()->user();
         $course = Course::find($course_id);
-        if(!$course)
+        if(!$course || $course->approval_status != 'approved')
         {
             return [
                 'data' => null,

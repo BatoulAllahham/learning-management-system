@@ -43,7 +43,10 @@ class UserController extends Controller
 
     public function logout(){
         try {
-            auth()->user()->tokens()->delete();
+            $user = auth()->user();
+            $user->fcm_token = null;
+            $user->tokens()->delete();
+            $user->save();
             return $this->apiResponse(null,'Logout successfully',200);
         }catch (Throwable $throwable){
             return $this->apiResponse(null,$throwable->getMessage(),500);
