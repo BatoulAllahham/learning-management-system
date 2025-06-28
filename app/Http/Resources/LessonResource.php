@@ -17,7 +17,9 @@ class LessonResource extends JsonResource
         if(
             $request->is('api/lesson/details/*') ||
             $request->is('api/lesson/create') ||
-            $request->is('api/lesson/update/*')
+            $request->is('api/lesson/update/*') ||
+            $request->is('api/course/create') ||
+            $request->is('api/notification/read/*')
         ) {
             return [
                 'id' => $this->id,

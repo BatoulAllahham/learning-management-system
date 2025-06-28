@@ -2,13 +2,23 @@
 
 namespace App\Services;
 
+use App\Http\Resources\CourseDetailsResource;
 use App\Http\Resources\CourseResource;
+use App\Http\Resources\LessonResource;
 use App\Models\Course;
+use App\Models\Lesson;
 use App\Models\Tag;
+use App\Models\User;
 use function PHPUnit\Framework\isEmpty;
 
 class CourseService
 {
+    private $notificationService;
+
+    public function __construct(NotificationService $notificationService) {
+        $this->notificationService = $notificationService;
+    }
+
     public function getCourses($request){
         $teacherId = $request->input('teacher_id');
         $categoryId = $request->input('category_id');
@@ -17,18 +27,24 @@ class CourseService
         $orderByPrice = $request->input('order_by_price');
         $onlyFree = $request->boolean('only_free');
         $onlyCompleted = $request->boolean('only_completed');
+        $approvalStatus = $request->input('approval_status');
 
         $courses = Course::query()
             ->when($teacherId, fn($q) => $q->ofTeacher($teacherId))
             ->when($categoryId, fn($q) => $q->ofCategory($categoryId))
-           // ->when($orderByRating, fn($q) => $q->orderByRating($orderByRating))
-           ->when($orderByRating, fn($q) => $q->orderBy('ratings_avg_rating', $orderByRating))
-           // ->when($orderBySubscribers, fn($q) => $q->orderBySubscribers($orderBySubscribers))
-           ->when($orderBySubscribers, fn($q) => $q->orderBy('subscriptions_count', $orderBySubscribers))
+            ->when($orderByRating, fn($q) => $q->orderBy('ratings_avg_rating', $orderByRating))
+            ->when($orderBySubscribers, fn($q) => $q->orderBy('subscriptions_count', $orderBySubscribers))
             ->when($orderByPrice, fn($q) => $q->orderByPrice($orderByPrice))
             ->when(!$orderByRating && !$orderBySubscribers && !$orderByPrice, fn($q) => $q->latest())
             ->when($onlyFree, fn($q) => $q->free())
             ->when($onlyCompleted, fn($q) => $q->where('status', 'completed'))
+            ->when(auth()->user()->role !== 'student', function ($q) use ($approvalStatus) {
+                if ($approvalStatus) {
+                    $q->where('approval_status', $approvalStatus);
+                }
+            })
+            ->when(auth()->user()->role == 'student', fn($q) => $q->where('approval_status','approved'))
+            ->when( auth()->user()->role == 'teacher' , fn($q) => $q->where('teacher_id',auth()->user()->id))
             ->whereDoesntHave('subscriptions', fn($q) => $q->where('student_id', auth()->user()->id))
             ->with(['lessons','subscriptions','teacher'])
             ->withCount('subscriptions')
@@ -38,7 +54,7 @@ class CourseService
         if($courses->isEmpty()){
             return [
                 'data' => null,
-                'message' => 'Courses not found.',
+                'message' => 'Nothing to show.',
                 'status' => 200
             ];
         }
@@ -54,7 +70,7 @@ class CourseService
     {
         $course = Course::with(['teacher', 'category', 'tags','subscriptions'])->find($courseId);
 
-        if(!$course){
+        if(!$course || (auth()->user()->role == 'student' && $course->approval_status != 'approved')){
             return [
               'data' => null,
               'message' => 'course not found',
@@ -62,7 +78,7 @@ class CourseService
             ];
         }
         return [
-          'data' => new CourseResource($course),
+          'data' => new CourseDetailsResource($course),
           'message' => 'get course details successfully',
           'status' => 200
         ];
@@ -75,10 +91,6 @@ class CourseService
         $data['teacher_id'] = auth()->id();
         $data['is_free'] = (is_null($request->price) || $request->price == 0) ? 1 : 0;
 
-            $path = $request->file('image_url')->store('courses/images', 'public');
-            $data['image_url'] = 'public/storage/' . $path;
-
-
         $course = Course::create($data);
 
         if ($request->filled('tags')) {
@@ -89,9 +101,16 @@ class CourseService
             $course->tags()->sync($tagIds);
         }
 
+        foreach ($request->lessons as $lesson) {
+            $lesson['course_id'] = $course->id;
+            Lesson::create($lesson);
+        }
 
         return [
-            'data' => new CourseResource($course->fresh()),
+            'data' =>[
+                'course' => new CourseDetailsResource($course->fresh()),
+                'lessons' => LessonResource::collection($course->lessons)
+            ] ,
             'message' => ' course created successfully',
             'status' => 201
         ];
@@ -100,6 +119,15 @@ class CourseService
 
     public function updateCourse($request, $course)
     {
+        $teacher = auth()->user();
+        if ($course->teacher_id !== $teacher->id) {
+            return [
+                'data' => null,
+                'message' => 'You are not authorized to update this course.',
+                'status' => 403
+            ];
+        }
+
         if (!$request->hasAny([
             'title',  'category_id', 'requirements_to_start',
             'description' , 'price' , 'status' , 'image_url'
@@ -122,12 +150,6 @@ class CourseService
             'image_url' => $request->image_url ?? $course->image_url ,
         ]);
 
-        if ($request->hasFile('image_url')) {
-            $path = $request->file('image_url')->store('courses/images', 'public');
-            $course->update([
-                'image_url' => 'public/storage/' . $path,
-            ]);
-        }
 
         if ($request->filled('tags')) {
             $tagIds = collect($request->tags)->map(function ($tagName) {
@@ -136,8 +158,14 @@ class CourseService
             $course->tags()->sync($tagIds);
         }
 
+        if($course->approval_status != 'approved'){
+            $course->approval_status = 'pending';
+            $course->save();
+        }
+
+
         return [
-            'data' => new CourseResource($course->fresh()),
+            'data' => new CourseDetailsResource($course->fresh()),
             'message' => 'Course updated successfully',
             'status' => 200
         ];
@@ -149,7 +177,8 @@ class CourseService
 
 
         $byTag = Course::whereHas('tags', function ($query) use ($search) {
-            $query->where('tagName', 'LIKE', "%{$search}%");
+            $query->where('tagName', 'LIKE', "%{$search}%")
+                  ->where('approval_status','approved');
         })->whereNotIn('id', $byTitle->pluck('id')->filter())->get();
 
         $courses = $byTitle->concat($byTag);
@@ -166,6 +195,68 @@ class CourseService
             'data' =>  CourseResource::collection($courses),
             'message' => 'Search successfully',
             'status' => 200
+        ];
+    }
+
+
+    public function reviewCourse($request,$courseId)
+    {
+        $course = Course::find($courseId);
+
+        if(!$course){
+            return [
+                'data' => null,
+                'message' => 'course not found',
+                'status' => 404
+            ];
+        }
+
+        if($course->approval_status != 'pending'){
+            return [
+                'data' => null,
+                'message' => 'course has reviewed Already.',
+                'status' => 409,
+                'notification' => 'notification'
+            ];
+        }
+
+        $course->approval_status = $request->approval_status;
+        $course->rejection_notes = $request->approval_status == 'rejected' ?
+        $request->rejection_notes : null;
+        $course->save();
+
+        $message = $request->approval_status == 'rejected' ?
+            "Your course \"$course->title\" was reviewed and rejected. Please make the necessary changes and resubmit" :
+            "Your course \"$course->title\" was reviewed and approved. It's now live on the platform.";
+
+        $notification = $this->notificationService->send(
+            $course->teacher,
+            'course_review',
+            'NEXORA Academy–Course review',
+            $message,
+            $course->id
+        );
+
+        if($request->approval_status == 'approved'){
+
+            $students =User::whereBetween('id', [11, 30])->get();
+
+            foreach ($students as $student) {
+                $notification = $this->notificationService->send(
+                    $student,
+                    'new_course',
+                    'NEXORA Academy–New Course ',
+                    $course->teacher->username." has added new course: $course->title.",
+                    $course->id
+                );
+            }
+        }
+
+
+        return [
+            'data' => new CourseDetailsResource($course->fresh()),
+            'message' => 'Course reviewed successfully',
+            'status' => 200,
         ];
     }
 

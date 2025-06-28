@@ -21,12 +21,10 @@ class LessonFactory extends Factory
             'course_id' => Course::inRandomOrder()->first()->id ?? 1,
             'title' => $this->faker->sentence(3),
             'description' => $this->faker->paragraph(),
-            'video_url' => 'public/storage/lessons/videos/5553.mp4',
+            'video_url' => 'https://res.cloudinary.com/dqf3h5hcs/video/upload/v1751071040/_14_laravel_9_Create_invoke_Controller_720P_HD_kpi1ja.mp4',
             'video_duration' => $this->faker->numberBetween(60, 7200),
-            'image_url' => 'public/storage/lessons/images/5552.png',
+            'image_url' => 'https://res.cloudinary.com/dqf3h5hcs/image/upload/v1751091941/WhatsApp-Image-2024-02-20-at-15.35.50_3ad9c24b_zpuzq4.jpg',
             'is_free' => $this->faker->boolean(),
-            'status' => $this->faker->randomElement(['pending', 'acceptable', 'unacceptable']),
-            'lesson_order' => $this->faker->numberBetween(1, 20),
         ];
     }
 }

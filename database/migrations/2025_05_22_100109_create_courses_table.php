@@ -20,9 +20,10 @@ return new class extends Migration
             $table->text('description');
             $table->boolean('is_free')->default(true);
             $table->float('price')->default(0);
-            $table->time('course_duration')->default('00:00:00');
             $table->unsignedInteger('student_completed_count')->default(0);
-            $table->enum('status', ['completed', 'incompleted'])->default('incompleted');
+            $table->enum('status', ['completed', 'incomplete'])->default('incomplete');
+            $table->enum('approval_status', ['pending', 'approved', 'rejected'])->default('pending');
+            $table->text('rejection_notes')->nullable();
             $table->string('image_url');
             $table->timestamps();
         });

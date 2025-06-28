@@ -12,7 +12,7 @@ class RatingService
         $user = auth()->user();
         $course = Course::find($courseId);
 
-        if(!$course) {
+        if(!$course || $course->approval_status != 'approved') {
             return [
                 'data' => null,
                 'message' => 'course not found',
@@ -37,7 +37,7 @@ class RatingService
     {
         $student = auth()->user();
         $course = Course::find($courseId);
-        if(!$course) {
+        if(!$course || $course->approval_status != 'approved') {
             return [
                 'data' => null,
                 'message' => 'course not found',

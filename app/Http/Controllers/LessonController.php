@@ -22,12 +22,12 @@ class LessonController extends Controller
         $this->lessonService = $lessonService;
     }
 
-    public function getCourseLesson(Course $course)
+    public function getCourseLesson($courseId)
     {
         $data =[];
 
         try {
-            $data = $this->lessonService->getCourseLesson($course);
+            $data = $this->lessonService->getCourseLesson($courseId);
             return $this->apiResponse($data['data'], $data['message'],$data['status']);
         }catch (Throwable $throwable){
             return $this->apiResponse(null,$throwable->getMessage(),500);

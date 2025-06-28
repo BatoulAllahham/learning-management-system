@@ -15,6 +15,23 @@ class StudentSeeder extends Seeder
      */
     public function run(): void
     {
+        User::create([
+            'username' => "NEXORA Academy",
+            'email' => "nexora@gmail.com",
+            'password' =>bcrypt("000000"),
+            'role' => "admin",
+            'email_verified_at' => Carbon::now()
+        ]);
+        for($i = 1; $i <= 9; $i++){
+            User::create([
+                'username' => "teacher teacher$i",
+                'email' => "teacher$i@gmail.com",
+                'password' =>bcrypt("000000"),
+                'role' => "teacher",
+                'email_verified_at' => Carbon::now()
+            ]);
+        }
+
         for($i = 1; $i <= 20; $i++){
             User::create([
                 'username' => "Maher Alhalaki $i",

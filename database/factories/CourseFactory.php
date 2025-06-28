@@ -31,10 +31,10 @@ class CourseFactory extends Factory
             'description' => $this->faker->paragraph(),
             'is_free' => $isFree = $this->faker->boolean(),
             'price' => $isFree ? 0 : $this->faker->randomFloat(2, 10, 100),
-            'course_duration' => $this->faker->time('H:i:s'),
             'student_completed_count' => $this->faker->numberBetween(0, 1000),
-            'status' => $this->faker->randomElement(['completed', 'incompleted']),
-            'image_url' => 'public/storage/courses/images/5551.png',
+            'status' => $this->faker->randomElement(['completed', 'incomplete']),
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dqf3h5hcs/image/upload/v1751095856/LARAVEL-11-OFFICIALLY-RELEASED_-_2_rdpcxt.png',
             'created_at' => $timestamp,
             'updated_at' => $timestamp
         ];
