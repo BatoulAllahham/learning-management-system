@@ -27,12 +27,11 @@ class CourseResource extends JsonResource
 
         $totalSeconds = $this->lessons->sum('video_duration');
 
-        $subscribers_count = $this->students->count();
-
 
         if($request->is('api/courses/ongoing')){
             return [
                 'id' => $this->id,
+                'title' => $this->title,
                 'teacher' => [
                     'id' => $this->teacher->id,
                     'teacher_name' => $this->teacher->username,
@@ -41,30 +40,6 @@ class CourseResource extends JsonResource
             ];
         }
 
-        if(
-            $request->is('api/course/details/*') ||
-            $request->is('api/course/create') ||
-            $request->is('api/course/update/*')
-        ){
-            return [
-                'id' => $this->id,
-                'teacher' => [
-                    'id' => $this->teacher->id,
-                    'teacher_name' => $this->teacher->username,
-                ],
-                'title' => $this->title,
-                'lessons_count' => $this->lessons->count(),
-                'course_duration' => gmdate('H:i:s', $totalSeconds),
-                'subscribers_count' => $this->subscriptions->count(),
-                'rating' => round($this->ratings()->avg('rating'), 2),
-                'price' => $this->is_free ? 'Free' : $this->price,
-                'status' => $this->status,
-                'image_url' => $this->image_url,
-                'description' => $this->description,
-                'requirements_to_start' => $this->requirements_to_start,
-                'tags' => $this->tags->pluck('tagName')->toArray()
-            ];
-        }
 
         if($request->is('api/course/rating/*')){
             return [
