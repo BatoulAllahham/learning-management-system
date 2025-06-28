@@ -13,7 +13,7 @@ class SubscriptionService
     {
         $course = Course::find($courseId);
 
-        if(!$course) {
+        if(!$course || $course->approval_status != 'approved') {
             return [
                 'data' => null,
                 'message' => 'course not found',

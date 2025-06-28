@@ -20,8 +20,6 @@ return new class extends Migration
             $table->float('video_duration');
             $table->string('image_url');
             $table->boolean('is_free')->default(false);
-            $table->enum('status', ['pending', 'acceptable', 'unacceptable'])->default('pending');
-            $table->unsignedInteger('lesson_order')->default(1);
             $table->timestamps();
         });
     }
