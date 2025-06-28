@@ -53,6 +53,10 @@ class CourseResource extends JsonResource
 
         return [
             'id' => $this->id,
+            'category' =>[
+              'id' =>$this->category->id,
+              'name'=> $this->category->name
+            ],
             'teacher' => [
                 'id' => $this->teacher->id,
                 'teacher_name' => $this->teacher->username,
@@ -63,6 +67,7 @@ class CourseResource extends JsonResource
             'rating' =>  round($this->ratings()->avg('rating'), 2),
             'price' => $this->is_free ? 'Free' : $this->price,
             'status' => $this->status,
+            'approval_status' => $this->approval_status,
             'image_url' => $this->image_url,
             'subscribers_count' => $this->subscriptions->count(),
         ];

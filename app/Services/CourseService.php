@@ -46,7 +46,7 @@ class CourseService
             ->when(auth()->user()->role == 'student', fn($q) => $q->where('approval_status','approved'))
             ->when( auth()->user()->role == 'teacher' , fn($q) => $q->where('teacher_id',auth()->user()->id))
             ->whereDoesntHave('subscriptions', fn($q) => $q->where('student_id', auth()->user()->id))
-            ->with(['lessons','subscriptions','teacher'])
+            ->with(['lessons','subscriptions','teacher','category'])
             ->withCount('subscriptions')
             ->withAvg('ratings', 'rating')
             ->get();
