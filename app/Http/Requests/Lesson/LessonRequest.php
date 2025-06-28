@@ -25,8 +25,9 @@ class LessonRequest extends FormRequest
             'course_id' => 'required|exists:courses,id',
             'title' => 'required|string',
             'description' => 'required|string',
-            'image_url' => 'required|image',
-            'video_url' => 'required|file|mimes:mp4',
+            'image_url' => 'required|url',
+            'video_url' => 'required|url',
+            'video_duration' => 'required|integer',
             'is_free' => 'required|boolean',
         ];
     }
