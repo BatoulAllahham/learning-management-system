@@ -26,7 +26,8 @@ class AppServiceProvider extends ServiceProvider
             'favorite.php',
             'watchLater.php',
             'category.php',
-            'rating.php'
+            'rating.php',
+            'notification.php',
         ];
         foreach ($apiRouteFiles as $routeFile) {
             Route::prefix('api')->middleware('api')->group(base_path("routes/Api/{$routeFile}"));
