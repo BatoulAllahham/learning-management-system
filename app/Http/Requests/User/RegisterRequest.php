@@ -25,6 +25,7 @@ class RegisterRequest extends FormRequest
             'username' => 'string|required|min:3|regex:/^[\pL\s]+$/u',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:6|confirmed',
+            'fcm_token' => 'required|string'
         ];
     }
 
