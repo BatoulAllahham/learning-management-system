@@ -24,7 +24,10 @@ class UpdateLessonRequest extends FormRequest
         return [
             'title' => 'sometimes|string',
             'description' => 'sometimes|string',
-            'image_url' => 'sometimes|image',
+            'image_url' => 'sometimes|url',
+            'video_url' => 'sometimes|url',
+            'video_duration' => 'sometimes|integer',
+            'is_free' => 'sometimes|boolean',
         ];
     }
 }
