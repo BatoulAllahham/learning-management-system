@@ -19,6 +19,10 @@ class CourseDetailsResource extends JsonResource
         if ($request->is('api/course/review/*') || $this->approval_status != 'approved') {
             return [
                 'id' => $this->id,
+                'category' =>[
+                    'id' =>$this->category->id,
+                    'name'=> $this->category->name
+                ],
                 'teacher' => [
                     'id' => $this->teacher->id,
                     'teacher_name' => $this->teacher->username,
@@ -41,6 +45,10 @@ class CourseDetailsResource extends JsonResource
 
         return [
             'id' => $this->id,
+            'category' =>[
+                'id' =>$this->category->id,
+                'name'=> $this->category->name
+            ],
             'teacher' => [
                 'id' => $this->teacher->id,
                 'teacher_name' => $this->teacher->username,
@@ -52,6 +60,7 @@ class CourseDetailsResource extends JsonResource
             'rating' => round($this->ratings()->avg('rating'), 2),
             'price' => $this->is_free ? 'Free' : $this->price,
             'status' => $this->status,
+            'approval_status' => $this->approval_status,
             'image_url' => $this->image_url,
             'description' => $this->description,
             'requirements_to_start' => $this->requirements_to_start,
