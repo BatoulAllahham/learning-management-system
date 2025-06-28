@@ -28,7 +28,7 @@ class UpdateCourseRequest extends FormRequest
             'description' => 'sometimes|string',
             'price' => 'nullable|numeric|min:0',
             'status' => 'sometimes|in:completed,incompleted',
-            'image_url' => 'sometimes|image',
+            'image_url' => 'sometimes|url',
             'tags' => 'sometimes|array',
             'tags.*' => 'string',
         ];
