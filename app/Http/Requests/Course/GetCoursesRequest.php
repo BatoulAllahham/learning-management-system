@@ -30,6 +30,7 @@ class GetCoursesRequest extends FormRequest
             'order_by_subscribers' => ['nullable', Rule::in(['asc', 'desc'])],
             'only_free' => ['nullable', 'boolean'],
             'only_completed' => ['nullable', 'boolean'],
+            'approval_status' =>['nullable', Rule::in(['approved', 'pending', 'rejected'])],
         ];
     }
 
@@ -43,6 +44,7 @@ class GetCoursesRequest extends FormRequest
             'order_by_subscribers.in' => 'The subscribers order value must be "asc" or "desc".',
             'only_free.boolean' => 'The only_free field must be true or false.',
             'only_completed.boolean' => 'The only_completed field must be true or false.',
+            'approval_status' => 'The approval status value must be "approved", "rejected" or "pending".',
 
         ];
     }
