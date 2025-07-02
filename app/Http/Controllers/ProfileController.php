@@ -3,56 +3,54 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Profile\CreateProfileRequest;
-use App\Http\Requests\Profile\UpdateAvatarRequest;
+use App\Http\Requests\Profile\UpdateProfileRequest;
 use App\Http\Resources\ProfilesResource;
 use App\Models\Profile;
 use App\Models\User;
+use App\Responses\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Database\Eloquent\Builder;
+use Throwable;
 
 
 class ProfileController extends Controller
 {
+    use ApiResponse;
 
     public function createProfile(CreateProfileRequest $createProfileRequest): JsonResponse
     {
-        /** @var User $user */
-        $user = auth()->user();
+        $data = [];
+        try {
+            /** @var User $user */
+            $user = auth()->user();
 
-        $validatedData = $createProfileRequest->validated();
-        $validatedData['user_id'] = $user->id;
+            $validatedData = $createProfileRequest->validated();
+            $validatedData['user_id'] = $user->id;
 
-        $profile = Profile:: create($validatedData);
+            $profile = Profile:: create($validatedData);
+            return $this->apiResponse($data['data'], $data['message'], $data['status']);
 
-        return response()->json([
-            'message' => 'Profile created successfully',
-            'profile' => $profile
-        ], 201);
+        } catch (Throwable $throwable) {
+            return $this->apiResponse(null, $throwable->getMessage(), 500);
+
+        }
+
     }
 
-    public function updateAvatar(UpdateAvatarRequest $updateAvatarRequest): JsonResponse
+    public function updateProfile(UpdateProfileRequest $updateProfileRequest): JsonResponse
     {
-        /** @var User $user */
-        $user = auth()->user();
-        $profile = Profile::query()->firstOrCreate(
-            ['user_id' => $user->id],
-            [
-                'avatar_url' => null,
-                'birth_date' => null,
-                'bio' => null,
-                'followers_counter' => 0,
-                'following_counter' => 0,
-                'completed_courses_counter' => 0,
-                'experience_points' => 0,
-            ]);
-        $profile->avatar_url = $updateAvatarRequest->avatar_url;
-        $profile->save();
-        return response()->json([
-            'message' => 'Avatar updated successfully',
-            'avatar_url' => $user->avatar_url,
-            200
-        ]);
+        $data = [];
+        try {
+            /** @var User $user */
+            $user = auth()->user();
+            $profile = $user->profile();
+            $profile->update($updateProfileRequest->validated());
+            return $this->apiResponse($data['data'], $data['message'], $data['status']);
+        } catch (Throwable $throwable) {
+            return $this->apiResponse(null, $throwable->getMessage(), 500);
+        }
+
     }
 
     public function searchProfile(Request $request): JsonResponse
