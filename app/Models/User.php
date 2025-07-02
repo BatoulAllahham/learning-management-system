@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
@@ -114,7 +115,27 @@ class User extends Authenticatable
 
     public function profile(): HasOne
     {
-        return $this->hasOne(Profile::class, 'user_id'); // Assuming user_id in profiles table
+        return $this->hasOne(Profile::class, 'user_id');
+    }
+
+    public function blockedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'blocks',
+            'blocking_user_id',
+            'blocked_user_id'
+        )->withTimestamps();
+    }
+
+    public function hasBlocked(User $otherUser): bool
+    {
+        return $this->blocks()->where('blocked_user_id', $otherUser->id)->exists();
+    }
+
+    public function isBlockedBy(User $otherUser): bool
+    {
+        return $this->blockedBy()->where('blocking_user_id', $otherUser->id)->exists();
     }
 
 
