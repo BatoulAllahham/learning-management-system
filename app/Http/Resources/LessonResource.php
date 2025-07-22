@@ -30,6 +30,7 @@ class LessonResource extends JsonResource
                 'image_url' => $this->image_url,
                 'video_url' => $this->video_url,
                 'video_duration' => gmdate('H:i:s', $this->video_duration),
+                'description' =>$this->description,
                 'is_free' => $this->is_free,
                 'views_count' => 0,
                 'likes_count' => 0,

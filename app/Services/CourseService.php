@@ -173,13 +173,26 @@ class CourseService
 
     public function searchCourse($search)
     {
-        $byTitle = Course::where('title', 'LIKE', "%{$search}%")->get();
+        if(auth()->user()->role == 'teacher'){
+            $byTitle = auth()->user()->courses()->where('title', 'LIKE', "%{$search}%")->get();
 
+            $byTag = auth()->user()->courses()->whereHas('tags', function ($query) use ($search) {
+                $query->where('tagName', 'LIKE', "%{$search}%")
+                    ->where('approval_status','approved');
+            })->whereNotIn('id', $byTitle->pluck('id')->filter())->get();
 
-        $byTag = Course::whereHas('tags', function ($query) use ($search) {
-            $query->where('tagName', 'LIKE', "%{$search}%")
-                  ->where('approval_status','approved');
-        })->whereNotIn('id', $byTitle->pluck('id')->filter())->get();
+        }
+
+        else{
+
+            $byTitle = Course::where('title', 'LIKE', "%{$search}%")->get();
+
+            $byTag = Course::whereHas('tags', function ($query) use ($search) {
+                $query->where('tagName', 'LIKE', "%{$search}%")
+                    ->where('approval_status','approved');
+            })->whereNotIn('id', $byTitle->pluck('id')->filter())->get();
+
+        }
 
         $courses = $byTitle->concat($byTag);
 

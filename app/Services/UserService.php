@@ -33,6 +33,18 @@ class UserService
             return ['data' => null,'message'=>'Password is incorrect','status' => 401];
         }
         $user = User::where('email',$request->email)->first();
+
+        if (!($request->is('api/login') && $user->role == 'student'||
+            $request->is('api/teacher/login') && $user->role == 'teacher' ||
+            $request->is('api/admin/login') && $user->role == 'admin'
+        )){
+            return [
+                'data' => null,
+                'message'=>'You are not authorized to perform this action.',
+                'status' => 403
+            ];
+        }
+
         $user->fcm_token = $request->fcm_token;
         $user->save();
         $token = $user->createToken('auth_token')->plainTextToken;
