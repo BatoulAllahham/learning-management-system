@@ -64,7 +64,12 @@ class LessonService
             ];
         }
 
-        if(!$lesson->is_free && !auth()->user()->subscriptions()->where('course_id', $lesson->course->id)->exists()){
+
+        if(
+            !$lesson->is_free &&
+            !auth()->user()->subscriptions()->where('course_id', $lesson->course->id)->exists() &&
+            !auth()->user()->courses()->where('id', $lesson->course->id)->exists()
+        ){
             return [
                 'data' => 'null',
                 'message' => 'This lesson is not free. Please subscribe to the course to access it.',

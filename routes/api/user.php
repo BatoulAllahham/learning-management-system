@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\UserController;
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\StudentMiddleware;
+use App\Http\Middleware\TeacherMiddleware;
 use App\Http\Middleware\VerifiedEmailMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +15,8 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(functi
 Route::post('student/register',[UserController::class,'register']);
 Route::post('teacher/register',[UserController::class,'register']);
 Route::post('login',[UserController::class,'login']);
+Route::post('admin/login',[UserController::class,'login']);
+Route::post('teacher/login',[UserController::class,'login']);
 
 Route::post('forgetPassword',[UserController::class,'forgetPassword']);
 Route::post('email/verification',[UserController::class,'emailVerification'])->middleware(['throttle:3,1','auth:sanctum']);
