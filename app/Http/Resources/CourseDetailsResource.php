@@ -64,6 +64,7 @@ class CourseDetailsResource extends JsonResource
             'image_url' => $this->image_url,
             'description' => $this->description,
             'requirements_to_start' => $this->requirements_to_start,
+            'is_subscribed' => auth()->user()->subscribedCourses()->where('course_id',$this->id)->exists(),
             'tags' => $this->tags->pluck('tagName')->toArray()
         ];
     }

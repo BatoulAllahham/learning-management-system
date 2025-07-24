@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\SearchHistoryController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\TeacherMiddleware;
 use App\Http\Middleware\VerifiedEmailMiddleware;
@@ -11,7 +12,10 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(functi
     Route::get('courses', [CourseController::class, 'getCourses']);
     Route::post('course/create', [CourseController::class, 'createCourse'])->middleware(TeacherMiddleware::class);
     Route::post('course/update/{courseID}', [CourseController::class, 'updateCourse'])->middleware(TeacherMiddleware::class);
-    Route::post('course/search', [CourseController::class, 'searchCourse']);
+    Route::get('course/search', [CourseController::class, 'searchCourse']);
+    Route::get('course/title/search', [CourseController::class, 'searchCourse']);
+    Route::get('course/searchHistory', [SearchHistoryController::class, 'getSearchHistory']);
+    Route::delete('course/searchHistory/{courseID}', [SearchHistoryController::class, 'destroy']);
     Route::get('course/details/{courseID}', [CourseController::class, 'getCourseDetails']);
     Route::post('course/review/{courseId}', [CourseController::class, 'reviewCourse'])->middleware(AdminMiddleware::class);
 
