@@ -7,6 +7,7 @@ use App\Http\Resources\CourseResource;
 use App\Http\Resources\LessonResource;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\SearchHistory;
 use App\Models\Tag;
 use App\Models\User;
 use function PHPUnit\Framework\isEmpty;
@@ -171,14 +172,16 @@ class CourseService
         ];
     }
 
-    public function searchCourse($search)
+
+    public function searchCourse($request)
     {
+        $search = $request->search_key;
+
         if(auth()->user()->role == 'teacher'){
             $byTitle = auth()->user()->courses()->where('title', 'LIKE', "%{$search}%")->get();
 
             $byTag = auth()->user()->courses()->whereHas('tags', function ($query) use ($search) {
-                $query->where('tagName', 'LIKE', "%{$search}%")
-                    ->where('approval_status','approved');
+                $query->where('tagName', 'LIKE', "%{$search}%");
             })->whereNotIn('id', $byTitle->pluck('id')->filter())->get();
 
         }
@@ -199,9 +202,18 @@ class CourseService
         if ($courses->isEmpty()) {
             return [
                 'data' => null,
-                'message' => 'Not found .',
-                'status' => 404,
+                'message' => 'No thing to show.',
+                'status' => 200,
             ];
+        }
+
+        if($request->is('api/course/search') &&
+            !auth()->user()->searchHistory()->where('search_key',$search)->exists()
+        ){
+            SearchHistory::create([
+                'user_id' => auth()->user()->id,
+                'search_key' => $search,
+            ]);
         }
 
         return [
@@ -210,6 +222,8 @@ class CourseService
             'status' => 200
         ];
     }
+
+
 
 
     public function reviewCourse($request,$courseId)
