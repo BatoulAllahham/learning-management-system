@@ -118,6 +118,19 @@ class User extends Authenticatable
         return $this->hasOne(Profile::class, 'user_id');
     }
 
+
+    public function blocks(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'blocks',
+            'blocking_user_id',
+            'blocked_user_id'
+        )->withTimestamps();
+    }
+
+
+
     public function blockedBy(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -136,6 +149,39 @@ class User extends Authenticatable
     public function isBlockedBy(User $otherUser): bool
     {
         return $this->blockedBy()->where('blocking_user_id', $otherUser->id)->exists();
+    }
+
+    public function followings() : BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'follows',
+            'follower_id',
+            'followed_id'
+        )->withTimestamps();
+    }
+
+    public function followers(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'follows',
+            'followed_id',
+            'follower_id'
+        )->withTimestamps();
+    }
+
+    public function isFollowing(User $otherUser): bool
+    {
+        return $this->followings()->where('followed_id', $otherUser->id)->exists();
+    }
+
+    /**
+     * Check if this user is followed by another specific user.
+     */
+    public function isFollowedBy(User $otherUser): bool
+    {
+        return $this->followers()->where('follower_id', $otherUser->id)->exists();
     }
 
 
