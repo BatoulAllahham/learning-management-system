@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserBlocksController;
 use App\Http\Controllers\UserCategoryController;
+use App\Http\Controllers\UserFollowsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +14,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 
+//User Categories Controller
 Route::middleware('auth:sanctum')->group(function (){
     Route::controller(UserCategoryController::class)->group(function () {
         Route::get('/my-categories', 'getMyCategories');
@@ -22,6 +25,29 @@ Route::middleware('auth:sanctum')->group(function (){
 });
 
 
+//Blocking Process
+Route::middleware('auth:sanctum')->group(function (){
+    Route::controller(UserBlocksController::class)->group(function (){
+        Route::post('/users/block','blockUser');
+        Route::delete('/users/unblock','unblockUser');
+        Route::get('/users/blocked','getBlockedUsers');
+    });
+});
+
+
+//Following Process
+Route::middleware('auth:sanctum')->group(function (){
+    Route::controller(UserFollowsController::class)->group(function (){
+        Route::post('users/follow','followUser');
+        Route::delete('/users/unfollow','unfollowUser');
+        Route::get('/users/following','getFollowingUsers'); // يعيد الاشخاص الذي يتابعهم المستخدم الحالي
+        Route::get('/users/followers','getFollowerUsers');//يعيد الاشحاص الذين يتابعونني
+    });
+});
+
+
+
+//Profile Actions
 Route::middleware('auth:sanctum')->group(function (){
     Route::controller(ProfileController::class)->group(function (){
         Route::post('/profile','createProfile');
@@ -32,6 +58,8 @@ Route::middleware('auth:sanctum')->group(function (){
 });
 
 
+
+//Post Actions
 Route::middleware('auth:sanctum')->group(function (){
     Route::controller(PostController::class)->group(function () {
         Route::get('/posts', 'index');
