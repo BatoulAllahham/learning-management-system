@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('blocks', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('blocking_user_id')->constrained('users');
-            $table->foreignId('blocked_user_id')->constrained('users');
+            $table->foreignId('blocking_user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('blocked_user_id')->constrained('users')->onDelete('cascade');
             $table->unique(['blocking_user_id','blocked_user_id']);
             $table->timestamps();
         });
