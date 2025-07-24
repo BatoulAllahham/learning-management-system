@@ -78,7 +78,7 @@ class CourseController extends Controller
     {
         $data =[];
         try {
-            $data = $this->courseService->searchCourse($request->search_key);
+            $data = $this->courseService->searchCourse($request);
             return $this->apiResponse($data['data'], $data['message'],$data['status']);
         }catch (Throwable $throwable){
             return $this->apiResponse(null,$throwable->getMessage(),500);

@@ -37,8 +37,10 @@ class CourseResource extends JsonResource
                     'teacher_name' => $this->teacher->username,
                 ],
                 'percentage_complete' => 0,
+                'image_url' => $this->image_url
             ];
         }
+
 
 
         if($request->is('api/course/rating/*')){
@@ -50,6 +52,12 @@ class CourseResource extends JsonResource
                 'image_url' => $this->image_url,
             ];
         }
+
+         if($request->is('api/course/title/search')){
+             return [
+                 'title' => $this->title,
+             ];
+         }
 
         return [
             'id' => $this->id,

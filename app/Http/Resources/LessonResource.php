@@ -27,6 +27,7 @@ class LessonResource extends JsonResource
                     'id' => $this->course->id,
                     'title' => $this->course->title,
                 ],
+                'title' => $this->title,
                 'image_url' => $this->image_url,
                 'video_url' => $this->video_url,
                 'video_duration' => gmdate('H:i:s', $this->video_duration),
