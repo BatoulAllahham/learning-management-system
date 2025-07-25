@@ -29,14 +29,19 @@ class CourseService
         $onlyFree = $request->boolean('only_free');
         $onlyCompleted = $request->boolean('only_completed');
         $approvalStatus = $request->input('approval_status');
+        $search_key = $request->input('search_key');
+        $orderByOldest = $request->input('order_by_oldest');
 
-        $courses = Course::query()
+        if($search_key) $courses = Course::query()->whereIn('id',$this->searchCourse($request)['search_filter']->pluck('id'));
+        else $courses = Course::query();
+
+        $result = $courses
             ->when($teacherId, fn($q) => $q->ofTeacher($teacherId))
             ->when($categoryId, fn($q) => $q->ofCategory($categoryId))
             ->when($orderByRating, fn($q) => $q->orderBy('ratings_avg_rating', $orderByRating))
             ->when($orderBySubscribers, fn($q) => $q->orderBy('subscriptions_count', $orderBySubscribers))
             ->when($orderByPrice, fn($q) => $q->orderByPrice($orderByPrice))
-            ->when(!$orderByRating && !$orderBySubscribers && !$orderByPrice, fn($q) => $q->latest())
+            ->when(!$orderByRating && !$orderBySubscribers && !$orderByPrice && !$orderByOldest, fn($q) => $q->latest())
             ->when($onlyFree, fn($q) => $q->free())
             ->when($onlyCompleted, fn($q) => $q->where('status', 'completed'))
             ->when(auth()->user()->role !== 'student', function ($q) use ($approvalStatus) {
@@ -52,7 +57,7 @@ class CourseService
             ->withAvg('ratings', 'rating')
             ->get();
 
-        if($courses->isEmpty()){
+        if($result->isEmpty()){
             return [
                 'data' => null,
                 'message' => 'Nothing to show.',
@@ -61,7 +66,7 @@ class CourseService
         }
 
         return [
-            'data' => CourseResource::collection($courses),
+            'data' => CourseResource::collection($result),
             'message' => 'get courses successfully',
             'status' => 200
         ];
@@ -207,7 +212,7 @@ class CourseService
             ];
         }
 
-        if($request->is('api/course/search') &&
+        if(!$request->is('api/course/title/search') &&
             !auth()->user()->searchHistory()->where('search_key',$search)->exists()
         ){
             SearchHistory::create([
@@ -218,6 +223,7 @@ class CourseService
 
         return [
             'data' =>  CourseResource::collection($courses),
+            'search_filter' => $courses,
             'message' => 'Search successfully',
             'status' => 200
         ];
