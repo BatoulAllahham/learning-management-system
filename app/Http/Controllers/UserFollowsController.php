@@ -3,17 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\FollowUserRequest;
+use App\Http\Requests\GetUserFollowRequest;
 use App\Http\Requests\UnfollowUserRequest;
-use App\Http\Resources\UserResource;
+use App\Http\Resources\OuterProfileResource;
 use App\Models\User;
 use App\Responses\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 
 class UserFollowsController extends Controller
 {
     use ApiResponse;
+
 
 
     public function followUser(FollowUserRequest $followUserRequest)
@@ -23,24 +26,25 @@ class UserFollowsController extends Controller
         $followingUser = Auth::user();
         $followedUserId = $followUserRequest->validated('followed_user_id');
 
-        /** @var User $followedUser */
+        /** @var User|null $followedUser */
         $followedUser = User::query()->find($followedUserId);
-
+        if (!$followedUser) {
+            return $this->apiResponse(null, 'User not found.', 404);
+        }
 
         if ($followingUser->isFollowing($followedUser)) {
             return $this->apiResponse(null, 'You are already following this user.', 409);
         }
 
+        DB::transaction(function () use ($followingUser, $followedUser) {
+            $followingUser->followings()->attach($followedUser->id);
 
-        $followingUser->followings()->attach($followedUser->id);
-        $followingUser->increment('following_counter');
-        $followedUser->increment('followers_counter');
+            $followingUser->profile?->increment('following_counter');
+            $followedUser->profile?->increment('followers_counter');
+        });
 
         return $this->apiResponse(
-            [
-                'follower_id' => $followingUser->id,
-                'followed_id' => $followedUser->id
-            ],
+            null,
             'User followed successfully.',
             200
         );
@@ -54,57 +58,112 @@ class UserFollowsController extends Controller
         $unfollowingUser = Auth::user();
         $userToUnfollowId = $unfollowUserRequest->validated('unfollowed_user_id');
 
-        /** @var User $userToUnfollow */
+        /** @var User|null $userToUnfollow */
         $userToUnfollow = User::query()->find($userToUnfollowId);
-        if (!$unfollowingUser->isFollowing($userToUnfollow))
+
+        if (!$userToUnfollow) {
+            return $this->apiResponse(null, 'User not found.', 404);
+        }
+
+        if (!$unfollowingUser->isFollowing($userToUnfollow)) {
             return $this->apiResponse(null, 'User is not in your followed list.', 404);
+        }
 
-        $detachedCount = $unfollowingUser->followings()->detach($userToUnfollow->id);
-        if ($detachedCount > 0) {
-            $unfollowingUser->decrement('following_counter');
-            $userToUnfollow->decrement('followers_counter');
-            return $this->apiResponse(
-                [
-                    'unfollowing_user_id' => $unfollowingUser->id,
-                    'unfollowed_user_id' => $userToUnfollow->id
-                ],
-                'User unfollowed successfully.',
-                200
-            );
-        } else
-            return $this->apiResponse(null, 'Could not unfollow user (relationship not found).', 400);
+        DB::transaction(function () use ($unfollowingUser, $userToUnfollow) {
+            $detachedCount = $unfollowingUser->followings()->detach($userToUnfollow->id);
 
+            if ($detachedCount > 0) {
+                $unfollowingUser->profile?->decrement('following_counter');
+                $userToUnfollow->profile?->decrement('followers_counter');
+            }
+        });
+
+        return $this->apiResponse(
+            null,
+            'User unfollowed successfully.',
+            200
+        );
     }
 
 
-
-    public function getFollowingUsers (Request $request)
+    public function getMyFollowings(Request $request)
     {
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        $perPage = $request->input('per_page', 15);
+        if (!$currentUser)
+            return $this->apiResponse(null, 'Unauthenticated', 401);
 
-        $myFollowings = $currentUser->followings()->paginate($perPage);
+        $perPage = $request->input('per_page', 6);
+
+
+        $myFollowings = $currentUser->followings()->with('profile.user')->paginate($perPage);
+        $profiles = $myFollowings->getCollection()->pluck('profile')->filter();
+
 
         return $this->apiResponse(
-            UserResource::collection($myFollowings),
+            OuterProfileResource::collection($profiles),
             'followed users retrieved successfully.',
             200
         );
     }
 
 
-    public function getFollowerUsers(Request $request)
+    public
+    function getMyFollowers(Request $request)
     {
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        $perPage = $request->input('per_page', 15);
+        if (!$currentUser)
+            return $this->apiResponse(null, 'Unauthenticated', 401);
+        $perPage = $request->input('per_page', 6);
 
-        $myFollowers = $currentUser->followers()->paginate($perPage);
+        $myFollowers = $currentUser->followers()->with('profile.user')->paginate($perPage);
+        $profiles = $myFollowers->getCollection()->pluck('profile')->filter();
 
         return $this->apiResponse(
-            UserResource::collection($myFollowers),
+            OuterProfileResource::collection($profiles),
             'Your followers retrieved successfully.',
+            200
+        );
+    }
+
+
+    public function getUserFollowings(GetUserFollowRequest $getUserFollowRequest)
+    {
+        $userId = $getUserFollowRequest->user_id;
+        $perPage = $getUserFollowRequest->input('per_page', 6);
+        $user = User::with('profile')->find($userId);
+        if (!$user) {
+            return $this->apiResponse(null, 'User not found.', 404);
+        }
+        $followings = $user->followings()->with('profile.user')->paginate($perPage);
+        $profiles = $followings->getCollection()->pluck('profile')->filter();
+
+        return $this->apiResponse(
+            OuterProfileResource::collection($profiles),
+            'Followed retrieved successfully.',
+            200
+        );
+    }
+
+    public
+    function getUserFollowers(GetUserFollowRequest $getUserFollowRequest)
+    {
+        $userId = $getUserFollowRequest->user_id;
+        $perPage = $getUserFollowRequest->input('per_page', 15);
+
+        $user = User::with('profile')->find($userId);
+
+        if (!$user) {
+            return $this->apiResponse(null, 'User not found.', 404);
+        }
+        $followers = $user->followers()->with('profile.user')->paginate($perPage);
+        $profiles = $followers->getCollection()->pluck('profile')->filter();
+
+
+        return $this->apiResponse(
+            OuterProfileResource::collection($profiles),
+            "Followers retrieved successfully.",
             200
         );
     }
