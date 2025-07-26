@@ -193,4 +193,6 @@ class User extends Authenticatable
         return $this->hasMany(Message::class,'receiver_id');
     }
 
+
+
 }

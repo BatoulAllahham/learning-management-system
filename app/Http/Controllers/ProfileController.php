@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\GetUserProfile;
 use App\Http\Requests\Profile\CreateProfileRequest;
 use App\Http\Requests\Profile\UpdateProfileRequest;
+use App\Http\Resources\OuterProfileResource;
 use App\Http\Resources\ProfilesResource;
 use App\Models\Profile;
 use App\Models\User;
@@ -29,7 +31,7 @@ class ProfileController extends Controller
             $validatedData['user_id'] = $user->id;
 
             $profile = Profile:: create($validatedData);
-            return $this->apiResponse($data['data'], $data['message'], $data['status']);
+            return $this->apiResponse($data,'created successfully',201);
 
         } catch (Throwable $throwable) {
             return $this->apiResponse(null, $throwable->getMessage(), 500);
@@ -66,10 +68,28 @@ class ProfileController extends Controller
             ->get();
 
         return response()->json([
-            'profiles' => ProfilesResource::collection($profiles)
+            'profiles' => OuterProfileResource::collection($profiles)
         ]);
 
     }
+
+
+    public function getUserProfile(GetUserProfile $getUserProfile):JsonResponse
+    {
+        /** @var User $user */
+        $userId =$getUserProfile->user_id;
+        $user = User::query()->find($userId);
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+        $profile = $user->profile()->with('user')->first();
+        if (!$profile) {
+            return response()->json(['message' => 'Profile not found for this user'], 404);
+        }
+        return response()->json(['profile' => new ProfilesResource($profile)], 200);
+    }
+
+
 
     public function getMyProfile(Request $request): JsonResponse
     {
@@ -77,8 +97,12 @@ class ProfileController extends Controller
         $user = auth()->user();
         if (!$user)
             return response()->json(['message', 'Unauthenticated'], 401);
-        $profile = $user->profile;
+        $profile = $user->profile()->with('user')->first();
         return response()->json(['profile' => new ProfilesResource($profile)], 200);
     }
+
+
+
+
 }
 
