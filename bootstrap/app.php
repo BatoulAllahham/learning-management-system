@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\EnsureTeacherOwnsCourse;
 use App\Http\Middleware\VerifiedEmailMiddleware;
+use App\Models\User;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
+            'auth.admin' => AdminMiddleware::class,
             'auth.teacher' => TeacherMiddleware::class,
         ]);
     })
@@ -33,6 +36,8 @@ return Application::configure(basePath: dirname(__DIR__))
             ], 422);
         });
     })
+
+
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
