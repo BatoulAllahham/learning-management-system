@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserBlocksController;
@@ -40,8 +41,10 @@ Route::middleware('auth:sanctum')->group(function (){
     Route::controller(UserFollowsController::class)->group(function (){
         Route::post('users/follow','followUser');
         Route::delete('/users/unfollow','unfollowUser');
-        Route::get('/users/following','getFollowingUsers'); // يعيد الاشخاص الذي يتابعهم المستخدم الحالي
-        Route::get('/users/followers','getFollowerUsers');//يعيد الاشحاص الذين يتابعونني
+        Route::get('/users/my-following','getMyFollowings'); // يعيد الاشخاص الذي يتابعهم المستخدم الحالي
+        Route::get('/users/my-followers','getMyFollowers');//يعيد الاشحاص الذين يتابعونني
+        Route::get('/users/following','getUserFollowings');
+        Route::get('/users/followers','getUserFollowers');
     });
 });
 
@@ -52,8 +55,10 @@ Route::middleware('auth:sanctum')->group(function (){
     Route::controller(ProfileController::class)->group(function (){
         Route::post('/profile','createProfile');
         Route::get('/my-profile','getMyProfile');
+        Route::get('/users/profile','getUserProfile');
         Route::patch('/profile/update_profile', 'updateProfile');
         Route::get('/profiles/search', 'searchProfile');
+
     });
 });
 
@@ -70,6 +75,17 @@ Route::middleware('auth:sanctum')->group(function (){
     Route::middleware('auth:sanctum','auth.teacher')->group(function (){
     Route::controller(PostController::class)->group(function (){
         Route::post('/posts','store');
+        Route::patch('/posts','update');
+        Route::delete('/posts','destroy');
+
+    });
+});
+
+
+
+Route::middleware('auth:sanctum')->group(function (){
+    Route::controller(MessageController::class)->group(function (){
+        Route::post('/','sendMessage');
         Route::patch('/posts','update');
         Route::delete('/posts','destroy');
 
