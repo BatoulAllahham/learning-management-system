@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class UserResourse extends JsonResource
+class UserResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -21,7 +21,7 @@ class UserResourse extends JsonResource
                 'username' => $this->username,
                 'email' => $this->email,
                 'notification_count' => $user->unreadNotifications->count()
-        ];
+            ];
         }
         return [
             'username' => $this->username,
