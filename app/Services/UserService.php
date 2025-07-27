@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Http\Resources\UserResourse;
+use App\Http\Resources\UserResource;
 use App\Jobs\SendVerificationCodeJob;
 use App\Models\User;
 use Ichtrojan\Otp\Otp;
@@ -21,7 +21,7 @@ class UserService
         $token = $user->createToken('auth_token')->plainTextToken;
         return [
             'data' =>[
-                'user' => new UserResourse($user),
+                'user' => new UserResource($user),
                 'token' => $token],
             'message'=>'Register and Send verification code successfully',
             'status' => 201
@@ -50,7 +50,7 @@ class UserService
         $token = $user->createToken('auth_token')->plainTextToken;
         return [
             'data' => [
-                'user' =>new UserResourse($user) ,
+                'user' =>new UserResource($user) ,
                 'token' => $token
             ],
             'message'=>'Login successfully',
