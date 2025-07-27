@@ -7,6 +7,8 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserBlocksController;
 use App\Http\Controllers\UserCategoryController;
 use App\Http\Controllers\UserFollowsController;
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\TeacherMiddleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -71,7 +73,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 });
 
-Route::middleware('auth:sanctum', 'auth.teacher')->group(function () {
+Route::middleware(['auth:sanctum',TeacherMiddleware::class])->group(function () {
     Route::controller(PostController::class)->group(function () {
         Route::post('/posts', 'store');
         Route::patch('/posts', 'update');
@@ -84,7 +86,7 @@ Route::middleware('auth:sanctum', 'auth.teacher')->group(function () {
 
 //Reports
 
-Route::middleware('auth:sanctum', 'auth.admin')->group(function () {
+Route::middleware(['auth:sanctum', AdminMiddleware::class])->group(function () {
     Route::controller(ReportController::class)->group(function () {
         Route::get('/reports', 'index');
         Route::get('/reports/details', 'getReportDetails');
