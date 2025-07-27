@@ -4,14 +4,18 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable,HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -111,6 +115,113 @@ class User extends Authenticatable
     }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function posts(): HasMany
+    {
+        return $this->hasMany(Post::class);
+    }
+
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(Category::class,'user_category')->withTimestamps();
+    }
+
+    public function profile(): HasOne
+    {
+        return $this->hasOne(Profile::class, 'user_id');
+    }
+
+
+    public function blocks(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'blocks',
+            'blocking_user_id',
+            'blocked_user_id'
+        )->withTimestamps();
+    }
+
+
+
+    public function blockedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'blocks',
+            'blocking_user_id',
+            'blocked_user_id'
+        )->withTimestamps();
+    }
+
+    public function hasBlocked(User $otherUser): bool
+    {
+        return $this->blocks()->where('blocked_user_id', $otherUser->id)->exists();
+    }
+
+    public function isBlockedBy(User $otherUser): bool
+    {
+        return $this->blockedBy()->where('blocking_user_id', $otherUser->id)->exists();
+    }
+
+    public function followings() : BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'follows',
+            'follower_id',
+            'followed_id'
+        )->withTimestamps();
+    }
+
+    public function followers(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'follows',
+            'followed_id',
+            'follower_id'
+        )->withTimestamps();
+    }
+
+    public function isFollowing(User $otherUser): bool
+    {
+        return $this->followings()->where('followed_id', $otherUser->id)->exists();
+    }
+
+    /**
+     * Check if this user is followed by another specific user.
+     */
+    public function isFollowedBy(User $otherUser): bool
+    {
+        return $this->followers()->where('follower_id', $otherUser->id)->exists();
+    }
+
+    public function sentMessages() : HasMany
+    {
+        return $this->hasMany(Message::class,'sender_id');
+    }
+    public function receivedMessages() : HasMany
+    {
+        return $this->hasMany(Message::class,'receiver_id');
+    }
+
+    public function reports() : HasMany
+    {
+        return $this->hasMany(Report::class);
+    }
 
 
 
