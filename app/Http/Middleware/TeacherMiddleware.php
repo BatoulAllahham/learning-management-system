@@ -2,13 +2,14 @@
 
 namespace App\Http\Middleware;
 
+use App\Responses\ApiResponse;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class TeacherMiddleware
 {
+    use ApiResponse;
     /**
      * Handle an incoming request.
      *
@@ -16,10 +17,14 @@ class TeacherMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(!Auth::check())
-            return response()->json(['message'=>'Unauthenticated'],401);
-        if($request->user()->role !== 'teacher')
-            return response()->json(['message'=>'Forbidden: This action is reserved to teachers only'],403);
+        if(auth()->user()->role !== "teacher"){
+            return $this->apiResponse(
+                null,
+                "You are not authorized to perform this action.",
+                403
+            );
+        }
+
         return $next($request);
     }
 }

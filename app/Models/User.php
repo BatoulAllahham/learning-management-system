@@ -103,6 +103,20 @@ class User extends Authenticatable
         return $this->hasMany(Rating::class, 'student_id');
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class);
