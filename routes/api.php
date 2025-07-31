@@ -1,12 +1,14 @@
 <?php
 
 
+use App\Http\Controllers\ContactingController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserBlocksController;
 use App\Http\Controllers\UserCategoryController;
 use App\Http\Controllers\UserFollowsController;
+Use App\Http\Controllers\LessonPdfController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -68,15 +70,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::controller(PostController::class)->group(function () {
         Route::get('/posts', 'index');
         Route::get('/teacher/posts', 'getTeacherPosts');
+        Route::post('/posts', 'store')->middleware('auth.teacher');
+        Route::patch('/posts', 'update')->middleware('auth.teacher');
+        Route::delete('/posts', 'destroy')->middleware('auth.teacher');
     });
 });
 
-Route::middleware('auth:sanctum', 'auth.teacher')->group(function () {
-    Route::controller(PostController::class)->group(function () {
-        Route::post('/posts', 'store');
-        Route::patch('/posts', 'update');
-        Route::delete('/posts', 'destroy');
 
+//Lesson PDFs
+Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(LessonPdfController::class)->group(function () {
+        Route::get('/lesson/pdfs', 'index');
+        Route::post('/add-pdf', 'store')->middleware('auth.teacher');
+        Route::patch('/update-pdf', 'update')->middleware('auth.teacher');
+        Route::delete('/delete-pdf', 'destroy')->middleware('auth.teacher');
     });
 });
 
@@ -84,21 +91,26 @@ Route::middleware('auth:sanctum', 'auth.teacher')->group(function () {
 
 //Reports
 
-Route::middleware('auth:sanctum', 'auth.admin')->group(function () {
-    Route::controller(ReportController::class)->group(function () {
-        Route::get('/reports', 'index');
-        Route::get('/reports/details', 'getReportDetails');
-    });
-});
-
 Route::middleware('auth:sanctum')->group(function () {
     Route::controller(ReportController::class)->group(function () {
         Route::post('/send-report', 'sendReport');
-
+        Route::get('/reports', 'index')->middleware('auth.admin');
+        Route::get('/reports/details', 'getReportDetails')->middleware('auth.admin');
     });
 });
 
 
+
+
+//Contact us
+Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(ContactingController::class)->group(function () {
+        Route::post('/contact-us', 'sendContactMessage');
+        Route::get('/contact-us/messages', 'index')->middleware('auth.admin');
+        Route::get('/contact-us/messages/details', 'getContactingMessage')->middleware('auth.admin');
+
+    });
+});
 
 
 
