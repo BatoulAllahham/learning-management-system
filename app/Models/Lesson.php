@@ -30,4 +30,8 @@ class Lesson extends Model
     {
         return $this->hasMany(Report::class);
     }
+    public function lessonPdfs(): HasMany
+    {
+        return $this->hasMany(LessonPdf::class);
+    }
 }
