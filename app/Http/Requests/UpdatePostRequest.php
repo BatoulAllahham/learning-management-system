@@ -3,7 +3,9 @@
 namespace App\Http\Requests;
 
 use App\Enums\media_types;
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 class UpdatePostRequest extends FormRequest
 {
@@ -12,8 +14,9 @@ class UpdatePostRequest extends FormRequest
      */
     public function authorize(): bool
     {
-
-        return $this->user()->role === 'teacher' ;
+        /** @var User $currentUser */
+        $currentUser = Auth::user();
+        return $currentUser && $currentUser->role === 'teacher' ;
     }
 
     /**
