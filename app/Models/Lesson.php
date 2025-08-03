@@ -31,6 +31,11 @@ class Lesson extends Model
         return $this->hasMany(Report::class);
     }
 
+
+
+
+
+
     public function views()
     {
         return $this->hasMany(View::class);
