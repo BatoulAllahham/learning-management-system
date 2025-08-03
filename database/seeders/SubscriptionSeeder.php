@@ -34,7 +34,7 @@ class SubscriptionSeeder extends Seeder
                         'amount' => $course->price,
                         'teacher_earning' => $course->price * 0.3,
                         'platform_earning' => $course->price * 0.7,
-                        'subscribed_at' => Carbon::now()->subDays(rand(1, 100)),
+                        'subscribed_at' => Carbon::now()->subDays(rand(1, 960)),
                     ]
                 );
             }

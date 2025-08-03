@@ -32,14 +32,16 @@ class CourseDetailsResource extends JsonResource
                 'course_duration' => gmdate('H:i:s', $totalSeconds),
                 'subscribers_count' => $this->subscriptions->count(),
                 'rating' => round($this->ratings()->avg('rating'), 2),
+                'ratings_count' => $this->ratings->count(),
                 'price' => $this->is_free ? 'Free' : $this->price,
-                'status' => $this->status,
+                'is_completed' => $this->is_completed,
                 'approval_status' => $this->approval_status,
                 'rejection_notes' =>$this->rejection_notes,
                 'image_url' => $this->image_url,
                 'description' => $this->description,
                 'requirements_to_start' => $this->requirements_to_start,
-                'tags' => $this->tags->pluck('tagName')->toArray()
+                'tags' => $this->tags->pluck('tagName')->toArray(),
+                'created_at' => $this->created_at->format('d M Y, H:i')
             ];
         }
 
@@ -58,14 +60,21 @@ class CourseDetailsResource extends JsonResource
             'course_duration' => gmdate('H:i:s', $totalSeconds),
             'subscribers_count' => $this->subscriptions->count(),
             'rating' => round($this->ratings()->avg('rating'), 2),
+            'ratings_count' => $this->ratings->count(),
             'price' => $this->is_free ? 'Free' : $this->price,
-            'status' => $this->status,
+            'is_completed' => $this->is_completed,
+            'student_completed_count' => $this->completedStudents->count(),
             'approval_status' => $this->approval_status,
             'image_url' => $this->image_url,
             'description' => $this->description,
             'requirements_to_start' => $this->requirements_to_start,
             'is_subscribed' => auth()->user()->subscribedCourses()->where('course_id',$this->id)->exists(),
-            'tags' => $this->tags->pluck('tagName')->toArray()
+            'tags' => $this->tags->pluck('tagName')->toArray(),
+            'quiz' => $this->quiz ? [
+                'id' => $this->quiz->id,
+                'is_solved' => $this->quiz->results()->where('user_id',auth()->user()->id)->first() ? true : false,
+            ] : null ,
+            'created_at' => $this->created_at->format('d M Y, H:i')
         ];
     }
 }

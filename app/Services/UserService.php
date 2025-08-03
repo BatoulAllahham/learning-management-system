@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Http\Resources\UserResource;
 use App\Jobs\SendVerificationCodeJob;
+use App\Models\Profile;
 use App\Models\User;
 use Ichtrojan\Otp\Otp;
 
@@ -19,6 +20,9 @@ class UserService
         $code = $this->otp->generate($user->email,'numeric',6,50);
         SendVerificationCodeJob::dispatch($user,$code);
         $token = $user->createToken('auth_token')->plainTextToken;
+        Profile::create([
+            'user_id' => $user->id,
+        ]);
         return [
             'data' =>[
                 'user' => new UserResource($user),

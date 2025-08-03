@@ -28,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
             'category.php',
             'rating.php',
             'notification.php',
+            'quiz.php',
+            'statistics.php'
         ];
         foreach ($apiRouteFiles as $routeFile) {
             Route::prefix('api')->middleware('api')->group(base_path("routes/Api/{$routeFile}"));

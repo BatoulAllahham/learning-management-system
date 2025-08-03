@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Course;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,17 +16,69 @@ class ProfilesResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+
+        $courses_id = $this->user->subscriptions()
+            ->where('platform_earning', '<', 0)->pluck('course_id')->toArray();
+
+        $previous_point_payments = Course::whereIn('id',$courses_id)->sum('price') * 2;
+        $total_points = auth()->user()->viewLesson()->count() * 20;
+        $current_points = $total_points - $previous_point_payments;
+
+        if($this->user->role == 'teacher'){
+            return ([
+                'id'=>$this->id,
+                'user_id'=>$this->user_id,
+                'user_name' => $this->user->username,
+                'email' => $this->user->email,
+                'followers_counter' => $this->user->followers->count(),
+                'avatar_url' => $this->avatar_url,
+                'birth_date' => $this->birth_date,
+                'bio' => $this->bio,
+            ]);
+        }
+
+        if($this->user->role  == 'admin'){
+            return ([
+                'id'=>$this->id,
+                'user_id'=>$this->user_id,
+                'user_name' => $this->user->username,
+                'email' => $this->user->email,
+                'avatar_url' => $this->avatar_url,
+                'birth_date' => $this->birth_date,
+                'bio' => $this->bio,
+            ]);
+        }
+
+         if(auth()->user()->id == $this->user->id ){
+            return ([
+                'id'=>$this->id,
+                'user_id'=>$this->user_id,
+                'user_name' => $this->user->username,
+                'email' => $this->user->email,
+                'followers_counter' => $this->user->followers->count(),
+                'following_counter' => $this->user->followings->count(),
+                'completed_courses_counter' => $this->user->completedCourses->count(),
+                'total_points' => $total_points,
+                'current_points' => (int) $current_points,
+                'avatar_url' => $this->avatar_url,
+                'birth_date' => $this->birth_date,
+                'bio' => $this->bio,
+                'user' => new UserResource($this->whenLoaded('user')),
+            ]);
+        }
+
         return ([
             'id'=>$this->id,
             'user_id'=>$this->user_id,
-            'followers_counter' => $this->followers_counter,
-            'following_counter' => $this->following_counter,
-            'completed_courses_counter' => $this->completed_courses_counter,
-            'experience_points' => $this->experience_points,
+            'user_name' => $this->user->username,
+            'email' => $this->user->email,
+            'followers_counter' => $this->user->followers->count(),
+            'following_counter' => $this->user->followings->count(),
+            'completed_courses_counter' => $this->user->completedCourses->count(),
+            'total_points' => $total_points,
             'avatar_url' => $this->avatar_url,
             'birth_date' => $this->birth_date,
             'bio' => $this->bio,
-            'user' => new UserResource($this->whenLoaded('user')),
 
         ]);
     }

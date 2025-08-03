@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('content');
             $table->string('media_url')->nullable();
-            $table->enum('media_types',['video','image'])->nullable();
+            $table->enum('media_types',['video','image','text']);
             $table->timestamps();
         });
     }
