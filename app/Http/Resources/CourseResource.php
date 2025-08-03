@@ -9,6 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class CourseResource extends JsonResource
 {
+
     /**
      * Transform the resource into an array.
      *
@@ -27,6 +28,20 @@ class CourseResource extends JsonResource
 
         $totalSeconds = $this->lessons->sum('video_duration');
 
+        $viewService = app(\App\Services\ViewService::class);
+
+        if($request->is('api/completedCourses')){
+            return [
+                'id' => $this->id,
+                'title' => $this->title,
+                'teacher' => [
+                    'id' => $this->teacher->id,
+                    'teacher_name' => $this->teacher->username,
+                ],
+                'degree' =>  auth()->user()->completedCourses()->where('course_id',$this->id)->pluck('degree')->first(),
+                'image_url' => $this->image_url,
+            ];
+        }
 
         if($request->is('api/courses/ongoing')){
             return [
@@ -36,7 +51,7 @@ class CourseResource extends JsonResource
                     'id' => $this->teacher->id,
                     'teacher_name' => $this->teacher->username,
                 ],
-                'percentage_complete' => 0,
+                'percentCompletedLessons' => $viewService->completeLessonCount($this->id)['percentCompletedLessons'],
                 'image_url' => $this->image_url
             ];
         }
@@ -48,6 +63,7 @@ class CourseResource extends JsonResource
                 'id' => $this->id,
                 'title' => $this->title,
                 'rating' =>  round($this->ratings()->avg('rating'), 2),
+                'ratings_count' => $this->ratings->count(),
                 'myRating' => $this->studentRating,
                 'image_url' => $this->image_url,
             ];
@@ -73,11 +89,15 @@ class CourseResource extends JsonResource
             'lessons_count' => $this->lessons->count(),
             'course_duration' => gmdate('H:i:s', $totalSeconds),
             'rating' =>  round($this->ratings()->avg('rating'), 2),
+            'ratings_count' => $this->ratings->count(),
             'price' => $this->is_free ? 'Free' : $this->price,
-            'status' => $this->status,
+            'is_completed' => $this->is_completed,
+            'student_completed_count' => $this->completedStudents->count(),
             'approval_status' => $this->approval_status,
             'image_url' => $this->image_url,
             'subscribers_count' => $this->subscriptions->count(),
+            'created_at' => $this->created_at->format('d M Y, H:i'),
+
         ];
     }
 }

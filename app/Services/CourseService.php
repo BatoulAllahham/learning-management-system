@@ -33,17 +33,20 @@ class CourseService
         $orderByOldest = $request->input('order_by_oldest');
 
         if($search_key) $courses = Course::query()->whereIn('id',$this->searchCourse($request)['search_filter']->pluck('id'));
-        else $courses = Course::query();
+        else $courses = Course::query()->withCount('ratings') ;
 
         $result = $courses
             ->when($teacherId, fn($q) => $q->ofTeacher($teacherId))
             ->when($categoryId, fn($q) => $q->ofCategory($categoryId))
-            ->when($orderByRating, fn($q) => $q->orderBy('ratings_avg_rating', $orderByRating))
+            ->when($orderByRating, function ($q) use ($orderByRating) {
+                $q->orderBy('ratings_count', $orderByRating)
+                ->orderBy('ratings_avg_rating', $orderByRating);
+            })
             ->when($orderBySubscribers, fn($q) => $q->orderBy('subscriptions_count', $orderBySubscribers))
             ->when($orderByPrice, fn($q) => $q->orderByPrice($orderByPrice))
             ->when(!$orderByRating && !$orderBySubscribers && !$orderByPrice && !$orderByOldest, fn($q) => $q->latest())
             ->when($onlyFree, fn($q) => $q->free())
-            ->when($onlyCompleted, fn($q) => $q->where('status', 'completed'))
+            ->when($onlyCompleted, fn($q) => $q->where('is_completed', true))
             ->when(auth()->user()->role !== 'student', function ($q) use ($approvalStatus) {
                 if ($approvalStatus) {
                     $q->where('approval_status', $approvalStatus);

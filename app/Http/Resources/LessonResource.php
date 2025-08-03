@@ -33,9 +33,10 @@ class LessonResource extends JsonResource
                 'video_duration' => gmdate('H:i:s', $this->video_duration),
                 'description' =>$this->description,
                 'is_free' => $this->is_free,
-                'views_count' => 0,
+                'views_count' => $this->views->count(),
                 'likes_count' => 0,
                 'comment_count' => 0,
+                'is_viewed' => auth()->user()->viewLesson()->where('lesson_id',$this->id)->exists() ? true : false,
             ];
         }
 
@@ -45,6 +46,7 @@ class LessonResource extends JsonResource
             'image_url' => $this->image_url,
             'video_duration' => gmdate('H:i:s', $this->video_duration),
             'is_free' => $this->is_free,
+            'is_viewed' => auth()->user()->viewLesson()->where('lesson_id',$this->id)->exists() ? true : false,
         ];
     }
 }

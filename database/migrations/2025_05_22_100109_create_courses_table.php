@@ -20,8 +20,7 @@ return new class extends Migration
             $table->text('description');
             $table->boolean('is_free')->default(true);
             $table->float('price')->default(0);
-            $table->unsignedInteger('student_completed_count')->default(0);
-            $table->enum('status', ['completed', 'incomplete'])->default('incomplete');
+            $table->boolean('is_completed')->default(false);
             $table->enum('approval_status', ['pending', 'approved', 'rejected'])->default('pending');
             $table->text('rejection_notes')->nullable();
             $table->string('image_url');
