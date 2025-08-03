@@ -36,6 +36,25 @@ class Lesson extends Model
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function views()
     {
         return $this->hasMany(View::class);
