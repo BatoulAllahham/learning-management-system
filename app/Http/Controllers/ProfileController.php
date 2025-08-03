@@ -7,6 +7,7 @@ use App\Http\Requests\Profile\CreateProfileRequest;
 use App\Http\Requests\Profile\UpdateProfileRequest;
 use App\Http\Resources\OuterProfileResource;
 use App\Http\Resources\ProfilesResource;
+use App\Http\Resources\UserResource;
 use App\Models\Profile;
 use App\Models\User;
 use App\Responses\ApiResponse;
@@ -100,6 +101,65 @@ class ProfileController extends Controller
         $profile = $user->profile()->with('user')->first();
         return response()->json(['profile' => new ProfilesResource($profile)], 200);
     }
+
+
+    public function profiles(Request $request)
+    {
+        $subscribersCourseId =$request->input('subscribers_course_id');
+        $ratingsCourseId = $request->input('ratings_course_id');
+        $viewsLessonId = $request->input('views_lesson_id');
+        $teachers = $request->input('teachers');
+        $studentsCompletedCourseId = $request->input('students_completed_course_id');
+
+
+        if($subscribersCourseId){
+            $users = User::query()->whereHas('subscriptions', function($query) use ($subscribersCourseId) {
+                $query->where('course_id', $subscribersCourseId);
+            })->with('profile')->get();
+        }
+
+       else if($ratingsCourseId){
+            $users = User::query()->whereHas('ratings', function($query) use ($ratingsCourseId) {
+                $query->where('course_id', $ratingsCourseId);
+            })->with('profile','ratings')->get();
+
+        }
+
+       else if ($viewsLessonId){
+           $users = User::query()->whereHas('viewLesson', function($query) use ($viewsLessonId) {
+               $query->where('lesson_id', $viewsLessonId);
+           })->with('profile')->get();
+       }
+
+       else if($studentsCompletedCourseId){
+           $users = User::query()->whereHas('completedCourses', function($query) use ($studentsCompletedCourseId) {
+               $query->where('course_id', $studentsCompletedCourseId);
+           })->with('profile')->get();
+       }
+
+
+        else if($teachers){
+            $users = User::query()->where('role', 'teacher')->with('profile')->get();
+        }
+
+        else $users = User::query()->where('role','student')->get();
+
+        if($users->isEmpty()){
+            return [
+                'data' => null,
+                'message' => 'No users to display.',
+                'status' => 200
+            ];
+        }
+
+        return $this->apiResponse(
+            OuterProfileResource::collection($users->pluck('profile')),
+            'Get user profiles successfully.',
+            200
+        );
+    }
+
+
 
 
 

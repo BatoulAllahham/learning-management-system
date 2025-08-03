@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Course;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -25,6 +26,8 @@ class LessonFactory extends Factory
             'video_duration' => $this->faker->numberBetween(60, 7200),
             'image_url' => 'https://res.cloudinary.com/dqf3h5hcs/image/upload/v1751091941/WhatsApp-Image-2024-02-20-at-15.35.50_3ad9c24b_zpuzq4.jpg',
             'is_free' => $this->faker->boolean(),
+            'created_at' => $time = Carbon::now()->subDays(rand(1,960)),
+            'updated_at' => $time
         ];
     }
 }
