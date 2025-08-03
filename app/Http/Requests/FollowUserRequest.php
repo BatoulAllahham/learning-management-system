@@ -24,10 +24,7 @@ class FollowUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'followed_user_id'=>[
-                'required',
-                'integer',
-                Rule::exists('users', 'id'),
+            'followed_user_id'=>['required', 'integer', 'exists:users,id',
                 function ($attribute, $value, $fail) {
                     if ((int)$value === $this->user()->id)
                         $fail('You cannot follow yourself');

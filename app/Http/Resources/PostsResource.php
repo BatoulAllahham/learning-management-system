@@ -20,7 +20,7 @@ class PostsResource extends JsonResource
             'title'=>$this->title,
             'content'=>$this->content,
             'media_url'=>$this->media_url,
-            'App\Enums\media_types'=>$this->media_type,
+            'App\Enums\media_types'=>$this->media_types,
             'created_at' => $this->created_at ? $this->created_at->toDateTimeString() : null,
             'updated_at' => $this->updated_at ? $this->updated_at->toDateTimeString() : null,
             'author' => new UserResource($this->whenLoaded('user')),
