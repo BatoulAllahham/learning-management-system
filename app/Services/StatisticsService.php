@@ -44,8 +44,8 @@ class StatisticsService
             'data' => [
                 'year' => $year,
                 'statistics' => $courses,
-                'courses_in_this_year' => $courses->sum('total_courses'),
-                'total_courses' =>auth()->user()->courses()->count(),
+                'total_value_in_this_year' => $courses->sum('total_courses'),
+                'total_value' =>auth()->user()->courses()->count(),
                 'current_month_courses' => $currentMonthCourses,
                 'previous_month_courses' => $previousMonthCourses,
                 'change_percentage' => round($changePercentage, 2),
@@ -96,8 +96,8 @@ class StatisticsService
             'data' => [
                 'year' => $year,
                 'statistics' => $earnings,
-                'total_earning_in_this_year' => round($earnings->sum('total_earning'), 2),
-                'total_earning' => round($totalErning, 2),
+                'total_value_in_this_year' => round($earnings->sum('total_earning'), 2),
+                'total_value' => round($totalErning, 2),
                 'current_month_earning' => round($currentMonthEarning, 2),
                 'previous_month_earning' => round($previousMonthEarning, 2),
                 'change_percentage' => round($changePercentage, 2),
@@ -145,8 +145,8 @@ class StatisticsService
             'data' => [
                 'year' => $year,
                 'statistics' => $lessons,
-                'total_lessons_in_this_year' => $lessons->sum('total_lessons'),
-                'total_lessons' => $totalLessons,
+                'total_value_in_this_year' => $lessons->sum('total_lessons'),
+                'total_value' => $totalLessons,
                 'current_month_lessons' => $currentMonthLessons,
                 'previous_month_lessons' => $previousMonthLessons,
                 'change_percentage' => round($changePercentage, 2),
@@ -191,8 +191,8 @@ class StatisticsService
             'data' => [
                 'year' => $year,
                 'statistics' => $followers,
-                'total_followers_in_this_year' => round($followers->sum('total_followers'), 2),
-                'total_followers' => DB::table('follows')->where('followed_id', $teacherId)->count(),
+                'total_value_in_this_year' => $followers->sum('total_followers'),
+                'total_value' => DB::table('follows')->where('followed_id', $teacherId)->count(),
                 'current_month_followers' => $currentMonthFollowers,
                 'previous_month_followers' => $previousMonthFollowers,
                 'change_percentage' => round($changePercentage, 2),

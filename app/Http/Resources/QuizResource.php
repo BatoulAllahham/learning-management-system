@@ -18,9 +18,7 @@ class QuizResource extends JsonResource
             $options = [];
 
             foreach ($question->options as $option) {
-                $options[] = [
-                    new OptionResource($option,$this->id),
-                ];
+                $options[] =  new OptionResource($option,$this->id);
             }
 
             $array[] = [
