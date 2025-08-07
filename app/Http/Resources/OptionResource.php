@@ -26,6 +26,7 @@ class OptionResource extends JsonResource
             return [
                 'id' => $this->id,
                 'option_text' => $this->option_text,
+                'is_correct' => $this->is_correct,
                 'color' => $this->is_correct ? "green" : "white",
             ];
         }

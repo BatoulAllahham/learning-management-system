@@ -34,12 +34,12 @@ class QuestionController extends Controller
     {
         $data =[];
 
-        try {
+       // try {
             $data = $this->questionService->updateQuestion($request,$questionId);
             return $this->apiResponse($data['data'], $data['message'],$data['status']);
-        }catch (Throwable $throwable){
-            return $this->apiResponse(null,$throwable->getMessage(),500);
-        }
+//        }catch (Throwable $throwable){
+//            return $this->apiResponse(null,$throwable->getMessage(),500);
+//        }
     }
 
     public function updateOption(UpdateQuestionRequest $request,$optionId)

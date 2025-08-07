@@ -75,9 +75,27 @@ class QuestionService
             ];
         }
 
+        if($request->options){
+            foreach ($request->options as $option){
+                if(!$question->options()->where('id',$option['id'])->first()){
+                    return [
+                      'data' => null,
+                      'message' => 'Option not found',
+                      'status' => 404
+                    ];
+                }
+            }
+        }
+
         $question->update([
             'question_text' => $request->question_text ?? $question->question_text,
         ]);
+
+        if($request->options){
+            foreach ($request->options as $option){
+                $this->updateOption($option,$option['id']);
+            }
+        }
 
         return [
             'data' => new QuizResource($question->quiz),
@@ -109,8 +127,8 @@ class QuestionService
         }
 
         $option->update([
-            'option_text' => $request->option_text ?? $option->option_text,
-            'is_correct' => $request->is_correct ?? $option->is_correct,
+            'option_text' => $request['option_text'] ?? $option->option_text,
+            'is_correct' => $request['is_correct'] ?? $option->is_correct,
         ]);
 
         $question = $option->question;

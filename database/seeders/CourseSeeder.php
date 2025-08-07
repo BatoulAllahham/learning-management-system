@@ -1078,6 +1078,552 @@ class CourseSeeder extends Seeder
             Lesson::create(array_merge($lesson, ['course_id' => $course10->id]));
         }
 
+        // course 11
+        $course11 = Course::create([
+            'teacher_id' => 5,
+            'category_id' => 5,
+            'title' => 'Beginners guide to Graphic Design | 45 Episode FREE Series',
+            'requirements_to_start' => 'Basic computer skills , Any design tool: Canva, Photopea, Figma, or Adobe apps , No prior design experience needed!',
+            'description' => 'Welcome to this beginners guide series to Graphic Design.Join me as I discuss a series of graphic design topics.From what graphic design is, Skills to be a graphic designer, Design theory, Education you need, equipment you need, to the graphic design portfolio and interview advice, this series is for anyone at any level.',
+            'is_free' => true,
+            'price' => 0,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021879/mini_magick20190129-23060-1ustubt2_thjqhe.png',
+        ]);
+
+        $lessons11 = [
+            [
+                'title' => 'Beginners Guide to Graphic Design',
+                'description' => " Welcome to this beginners guide series to Graphic Design. If you're interested in Graphic Design and considering becoming a graphic designer then join me as I discuss a series of graphic design topics across 45 episodes.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021924/Beginners_Guide_to_Graphic_Design___45_Episode_FREE_Series_480P_t41een.mp4',
+                'video_duration' => 210,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/hqdefault_dotpjq.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'What is Graphic Design?',
+                'description' => " In this video I am going to attempt to answer this question and give you my take on it from my experience. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021930/What_is_Graphic_Design__Ep1_45_Beginners_Guide_to_Graphic_Design_480P_f2c5qb.mp4',
+                'video_duration' => 407,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/default_uflkhg.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '‘Line’ Visual element of Graphic Design ',
+                'description' => " In this video I am going to discuss the first key visual element, and discuss ‘Line’ as a visual element in Graphic design. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021942/_Line__Visual_element_of_Graphic_Design___Design_theory_Ep2_45_Beginners_guide_to_Graphic_Design_480P_kr2wfe.mp4',
+                'video_duration' => 462,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021879/hqdefault_1_bwoj5o.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '‘Colour’ Visual element of Graphic Design',
+                'description' => " In this video I am going to discuss the second key visual element, and discuss ‘Colour’ as a visual element in Graphic design. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021945/_Colour__Visual_element_of_Graphic_Design___Design_theory_Ep3_45_Beginners_guide_to_Graphic_Design_480P_vnlfua.mp4',
+                'video_duration' => 443,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/hq720_uwt0ni.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '‘Shape’ Visual element of Graphic Design',
+                'description' => " In this video I am going to discuss the third key visual element, and discuss ‘Shape’ as a visual element in Graphic Design. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021936/_Shape__Visual_element_of_Graphic_Design___Design_theory_Ep4_45_Beginners_guide_to_Graphic_Design_480P_hfpgcd.mp4',
+                'video_duration' => 562,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/sddefault_ezzp2p.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '‘Texture’ Visual element of Graphic Design',
+                'description' => " In this video I am going to discuss the fourth key visual element, and discuss ‘Texture’ as a visual element in Graphic Design. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021942/_Texture__Visual_element_of_Graphic_Design_Ep5_45_Beginners_guide_to_Graphic_Design_480P_zgwu3n.mp4',
+                'video_duration' => 378,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/hqdefault_2_nxdwdy.jpg',
+                'is_free' => true,
+            ],
+
+        ];
+
+        foreach ($lessons11 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course11->id]));
+        }
+
+
+        // course 12
+        $course12 = Course::create([
+            'teacher_id' => 4,
+            'category_id' => 3,
+            'title' => 'Dart Crash Course',
+            'requirements_to_start' => 'Basic Programming Knowledge (Optional but Helpful) , Variables and data types , Loops and conditionals , Functions and basic OOP concepts (classes, objects)',
+            'description' => 'A fast-paced introduction to Dart — Google’s modern, object-oriented language used in Flutter. Perfect for beginners or developers looking to learn Dart quickly.',
+            'is_free' => false,
+            'price' => 80,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068647/featured_bjokyt.png',
+        ]);
+
+        $lessons12 = [
+            [
+                'title' => 'What is Dart?',
+                'description' => " Learn what Dart is, why it was created by Google, and where it’s used today — especially in Flutter development.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754069152/Dart_Crash_Course__1_-_What_is_Dart__480P__1_eotjkt.mp4',
+                'video_duration' => 338,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/mqdefault_hkykoq.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Dart Basics',
+                'description' =>  "Get hands-on with the core building blocks of Dart. Learn how to write basic code using variables, data types, functions, and control flow.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754069410/Dart_Crash_Course__2_-_Dart_Basics_480P_rqdizd.mp4',
+                'video_duration' => 694,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068947/hqdefault_lmmtza.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Type Annotations',
+                'description' => " Learn how Dart uses type annotations to make your code safer and more predictable.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754069635/Dart_Crash_Course__3_-_Type_Annotations_720P_HD_gklqzc.mp4',
+                'video_duration' => 432,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068660/hqdefault_1_dtzgwu.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Functions',
+                'description' => " Understand how functions work in Dart and how to use them to organize and reuse code.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754070030/Dart_Crash_Course__4_-_Functions_720P_HD_odbf8b.mp4',
+                'video_duration' => 547,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068944/hqdefault_2_hzd236.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Lists & Sets',
+                'description' => " Learn how to work with collections in Dart using Lists and Sets to store and manage groups of data.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754070304/Dart_Crash_Course__5_-_Lists___Sets_720P_HD_alqmsg.mp4',
+                'video_duration' => 620,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/maxresdefault_lduudv.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Control Flow',
+                'description' => " Master Dart's control flow tools to make decisions and repeat actions in your programs.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754070917/Dart_Crash_Course__6_-_Control_Flow_720P_HD_g7p4i7.mp4',
+                'video_duration' => 452,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068646/download_tqbqit.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Maps',
+                'description' => " Explore how to use Maps in Dart to store key-value pairs and efficiently organize data.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754071297/Dart_Crash_Course__7_-_Maps_720P_HD_hdbmxg.mp4',
+                'video_duration' => 534,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/download_1_enjbwt.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Classes',
+                'description' => " Learn how to create and use classes in Dart to build reusable, organized, and modular code with object-oriented programming.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754071542/Dart_Crash_Course__8_-_Classes_720P_HD_sk5fas.mp4',
+                'video_duration' => 847,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/download_2_xfcvhs.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Method Overriding',
+                'description' => " Understand how to customize behavior in Dart by overriding methods from a parent class in subclasses.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754071998/Dart_Crash_Course__9_-_Method_Overriding_720P_HD_butphi.mp4',
+                'video_duration' => 395,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068642/download_3_nz5p9s.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Generics',
+                'description' => " Learn how to write flexible, type-safe code using generics in Dart to work with different data types while avoiding duplication.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754072393/Dart_Crash_Course__10_-_Generics_720P_HD_k900tf.mp4',
+                'video_duration' => 487,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/maxresdefault_1_mo7nxp.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Async, Await & Futures',
+                'description' => " Dive into asynchronous programming in Dart to handle tasks like I/O and network calls without blocking your app.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754072479/Dart_Crash_Course__11_-_Async__Await___Futures_720P_HD_zxpiqm.mp4',
+                'video_duration' => 500,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068646/download_uejyvk.png',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Fetching Data',
+                'description' => " Learn how to retrieve data from the web or APIs in Dart using asynchronous programming techniques.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754072990/Dart_Crash_Course__12_-_Fetching_Data_720P_HD_ogoh9k.mp4',
+                'video_duration' => 810,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068643/download_4_woynw1.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons12 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course12->id]));
+        }
+
+
+        // course 13
+        $course13 = Course::create([
+            'teacher_id' => 9,
+            'category_id' => 1,
+            'title' => 'Django Tutorial ',
+            'requirements_to_start' => 'Basic Python knowledge (variables, functions, loops, classes) , Basic HTML/CSS knowledge (for templating and styling) , Familiarity with the command line/terminal',
+            'description' => "'Hey gang, in this Django tutorial series, I'll take you right from the start - installing django and setting up a project, right through to creating a blog with user authentication.'",
+            'is_free' => false,
+            'price' => 60,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159937/75553e863f4071e6567bf5ad9ea967e6_b78h0y.jpg',
+        ]);
+
+        $lessons13 = [
+            [
+                'title' => 'What is Django?',
+                'description' => " Hey gang, in this Django tutorial I'll introduce you to what exactly Django isand why we would want to use it as web developers. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159137/Django_Tutorial__1_-_What_is_Django__720P_HD_s44dob.mp4',
+                'video_duration' => 228,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159931/download_5_sd0bnx.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Creating a Django Blog',
+                'description' => " Hey ninjas, in this tutorial I'll show you how to install django, as well as create a new django project using a django-admin startproject command. We'll also have a quick tour of the starting files in this project. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159207/Django_Tutorial__2_-_Creating_a_Django_Blog_720P_HD_yiikym.mp4',
+                'video_duration' => 316,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159937/maxresdefault_x90z4w.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' URLs and Views',
+                'description' => " Hey all, in this django tutorial for beginners we'll take a look at the urls.py and the views.py files. Both of these files work in tandem to decipher a URL request made by a browser and to react to it to send a response. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159308/Django_Tutorial__3_-_URLs_and_Views_720P_HD_n230o0.mp4',
+                'video_duration' => 699,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159936/hq720_eibo8x.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'HTML Templates',
+                'description' => " Hey gang, in this Django tutorial I'll introduce you to django HTML templates, instead of a standard text HttpResponse. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159361/Django_Tutorial__4_-_HTML_Templates_720P_HD_tbhzpv.mp4',
+                'video_duration' => 354,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159936/sddefault_ltdofa.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Django Apps',
+                'description' => " Hey ninjas, in this Django tutorial I'll explain exactly what django apps are and we we should use them in our project. Apps allow us to split our project up into modular sections. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159524/Django_Tutorial__5_-_Django_Apps_720P_HD_qd7yiu.mp4',
+                'video_duration' => 920,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159935/hq720_1_tbwlot.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Django Models',
+                'description' => " Hey gang, in this django tutorial I'll introduce you to django models. Models in django are a way for us to define the data which will be stored in our database. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159601/Django_Tutorial__6_-_Django_Models_720P_HD_wjy5kr.mp4',
+                'video_duration' => 547,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159932/hq720_2_bvnnjr.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons13 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course13->id]));
+        }
+
+
+        // course 14
+        $course14 = Course::create([
+            'teacher_id' => 5,
+            'category_id' => 6,
+            'title' => 'Figma & Astro Static Site Build',
+            'requirements_to_start' => 'Figma Requirements : Free Figma account , Basic design skills (frames, text, images) , Your site design (from scratch or template) .  Astro Requirements : Basic HTML/CSS/JS knowledge',
+            'description' => 'This project involves designing a static website in Figma and developing it using Astro, a modern static site generator. You’ll create a responsive, fast-loading site by converting visual designs into clean, optimized code.',
+            'is_free' => false,
+            'price' => 90,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302733/0f1a2e6e6757851adccb32838bbecf07_nnddml.jpg',
+        ]);
+
+        $lessons14 = [
+            [
+                'title' => 'Introduction',
+                'description' => " In this first part of the series, we introduce the full workflow of building a fast, modern static website using Figma for design and Astro for development.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754160929/Build_a_Static_Site_with_Figma___Astro__1_-_Introduction_480P_g5e1vf.mp4',
+                'video_duration' => 214,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302732/sddefault_acaoul.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Design System',
+                'description' => " In this part, we’ll create a design system in Figma to establish a solid visual foundation for the site. A design system ensures consistency and speeds up both the design and development process.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754160995/Build_a_Static_Site_with_Figma___Astro__2_-_Design_System_480P_lzt4bd.mp4',
+                'video_duration' => 1231,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302731/maxresdefault_s93rms.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Designing the Layout',
+                'description' => " In this part, we’ll use the design system created earlier to craft the overall page layout in Figma. This step focuses on visual structure and user flow, laying the foundation for clean, semantic code in Astro.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161073/Build_a_Static_Site_with_Figma___Astro__3_-_Designing_the_Layout_480P_odow08.mp4',
+                'video_duration' => 1624,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302729/download_sou5fn.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Figma Plugins & Final Design',
+                'description' => " In this part, we’ll explore powerful Figma plugins that streamline the design-to-development workflow and wrap up the final design of the site. You'll optimize your layout, export assets, and prepare everything for a smooth transition to Astro.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161207/Build_a_Static_Site_with_Figma___Astro__4_-_Figma_Plugins___Final_Design_480P_flocr9.mp4',
+                'video_duration' => 1277,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302728/download_1_txwwt9.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Astro Intro & Setup',
+                'description' => " In this part, we shift from design to development by diving into Astro, a blazing-fast static site generator. You’ll get an introduction to how Astro works and set up your local development environment to start building.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161261/Build_a_Static_Site_with_Figma___Astro__5_-_Astro_Intro___Setup_480P_mtpg1d.mp4',
+                'video_duration' => 495,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302726/download_2_vpvhye.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Astro Structure & Components',
+                'description' => " Now that your Astro project is set up, it’s time to start building! In this part, we’ll explore Astro’s file structure and begin creating reusable components based on your Figma design.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161375/Build_a_Static_Site_with_Figma___Astro__6_-_Astro_Structure___Components_480P_c4jthw.mp4',
+                'video_duration' => 1413,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302725/download_3_epajl2.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'CSS Setup & Open Props',
+                'description' => " In this part, we’ll set up the styling system for your Astro project. You’ll learn how to integrate CSS and use Open Props, a modern, utility-first CSS variables library that simplifies design token management.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754302251/Build_a_Static_Site_with_Figma___Astro__7_-_CSS_Setup___Open_Props_360P_gdwuff.mp4',
+                'video_duration' => 2780,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302724/download_4_nqagfq.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Infinite Slider',
+                'description' => " In this episode, we dive into creating an infinite slider component for our static site using Astro and designs from Figma. Learn how to seamlessly loop slider items to give users a smooth, continuous scrolling experience. We'll cover:",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161563/Build_a_Static_Site_with_Figma___Astro__8_-_Infinite_Slider_480P_zl3nmm.mp4',
+                'video_duration' => 2123,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302737/download_5_goiemk.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Finishing up & Deployment',
+                'description' => " In this final episode of the series, we wrap up our static site project by polishing the last details and preparing everything for deployment. You’ll learn how to:",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754163337/Build_a_Static_Site_with_Figma___Astro__9_-_Finishing_up___Deployment_480P_r4rpmk.mp4',
+                'video_duration' => 1440,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302735/download_6_nk2qpl.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons14 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course14->id]));
+        }
+
+
+        // course 15
+        $course15 = Course::create([
+            'teacher_id' => 4,
+            'category_id' => 3,
+            'title' => 'Flutter & Firebase App Build',
+            'requirements_to_start' => 'Learn Dart, Flutter UI, state management, Firebase auth, Firestore, storage, async code, NoSQL, mobile lifecycle, and security rules.',
+            'description' => "'Hey gang, in this series we'll build a Flutter app from scratch, using Firebase Firestore (a real-time database) and Firebase authentication.'",
+            'is_free' => false,
+            'price' => 40,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/7b0eb7749e7e76b4db9f8ff43a4b769f.jpg',
+        ]);
+
+        $lessons15 = [
+            [
+                'title' => 'Introduction',
+                'description' => " You'll learn what the app will do, the tools we'll use (Flutter, Firebase, Dart), and how Firebase enhances mobile development with features like authentication, database, and cloud storage. Perfect for beginners starting cross-platform app development",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754421320/Flutter___Firebase_App_Tutorial__1_-_Introduction_480P.mp4',
+                'video_duration' => 511,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/download_7.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Firebase Setup',
+                'description' => " Learn how to create a Firebase project, add config files, and connect to Flutter.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754421601/Flutter___Firebase_App_Tutorial__2_-_Firebase_Setup_720P_HD.mp4',
+                'video_duration' => 550,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/download.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Basic App Structure',
+                'description' => " Set up main files, widgets, navigation, and prepare your app for Firebase integration.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754421818/Flutter___Firebase_App_Tutorial__3_-_Basic_App_Structure_720P_HD.mp4',
+                'video_duration' => 562,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/download_1.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Firebase Auth',
+                'description' => " Learn to set up user sign-up, login, and logout using Firebase Auth in your Flutter app.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754421963/Flutter___Firebase_App_Tutorial__4_-_Firebase_Auth_720P_HD.mp4',
+                'video_duration' => 654,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/hqdefault.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Anonymous Sign In',
+                'description' => " Learn how to enable and implement anonymous user authentication using Firebase in your Flutter app.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422112/Flutter___Firebase_App_Tutorial__5_-_Anonymous_Sign_In_720P_HD.mp4',
+                'video_duration' => 562,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/download_2.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Custom User Model',
+                'description' => " Learn to define and manage a user model in Flutter for storing additional user data from Firebase.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422152/Flutter___Firebase_App_Tutorial__6_-_Custom_User_Model_720P_HD.mp4',
+                'video_duration' => 443,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418782/hqdefault_1.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons15 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course15->id]));
+        }
+
+
+        // course 16
+        $course16 = Course::create([
+            'teacher_id' => 2,
+            'category_id' => 1,
+            'title' => 'Next.js & Netlify Identity (auth) Tutorial',
+            'requirements_to_start' => 'JavaScript (ES6+) , React basics , Basic understanding of:Components , Props and state , Hooks (especially useState, useEffect) , Familiarity with async/await and HTTP requests (fetch)',
+            'description' => 'Learn how to build a modern web app with Next.js and implement user authentication using Netlify Identity. This course covers setting up a Netlify project, enabling Identity, handling sign-up/login, and protecting routes. ',
+            'is_free' => true,
+            'price' => 0,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422962/2789f100-124f-11eb-867c-530684abd464.png',
+        ]);
+
+        $lessons16 = [
+            [
+                'title' => 'Intro & Setup',
+                'description' => " Hey gang, in this Next.js tutorial series we'll make a Next.js site complete with authentication using Netlify Identity. We'll also be using Netlify Functions & we'll deploy the app to Netlify using continuous deployment. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422466/Next.js___Identity_auth_Tutorial__1_Intro___Setup_720P_HD.mp4',
+                'video_duration' => 478,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422963/download_3.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => ' Installing Identity & Deploying',
+                'description' => " Hey gang, in this tutorial we'll install the Netlify Identity package locally into our project and also set up continuous deployment. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422582/Next.js___Identity_auth_Tutorial__2_-_Installing_Identity___Deploying_720P_HD.mp4',
+                'video_duration' => 355,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754423271/download_glhxwf.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Creating an Auth Context',
+                'description' => " Hey gang, in this tutorial we'll create a global auth context for our user state, so that it can be accessed by any other page components in our application. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422672/Next.js___Identity_auth_Tutorial__3_-_Creating_an_Auth_Context_720P_HD.mp4',
+                'video_duration' => 802,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754423270/download_1_pqamed.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Signing Up & Logging In',
+                'description' => " Hey gang, in this tutorial we'll walk through the sign up & log in flow using the Netlify Identity widget. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422758/Next.js___Identity_auth_Tutorial__4_-_Signing_Up___Logging_In_720P_HD.mp4',
+                'video_duration' => 795,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754423271/download_2_w0e3h8.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Logging Out',
+                'description' => " Hey gang, in this tutorial we'll see how to log users out of the application. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422600/Next.js___Identity_auth_Tutorial__5_-_Logging_Out_720P_HD.mp4',
+                'video_duration' => 407,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422965/download_4.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Conditional Navbar Links',
+                'description' => "Hey gang, in this tutorial we'll assess the auth status of the current user and use that to conditionally display either a \"log in\" or \"log out\" link in the navbar.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422707/Next.js___Identity_auth_Tutorial__6_-_Conditional_Navbar_Links_720P_HD.mp4',
+                'video_duration' => 531,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422969/download_5.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Netlify Functions',
+                'description' => " Hey gang, in this tutorial we'll learn how to use a Netlify function to authenticate a user's request for site data. Netlify functions are cloud functions that can be triggered using an endpoint or other events. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422746/Next.js___Identity_auth_Tutorial__7_-_Netlify_Functions_720P_HD.mp4',
+                'video_duration' => 562,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422969/download_6.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Netlify Dev',
+                'description' => " Hey gang, in this Next.js & Netlify tutorial we'll explore netlify dev using the netlify CLI. This will allow us to test our serverless functions locally. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422735/Next.js___Identity_auth_Tutorial__8_-_Netlify_Dev_720P_HD.mp4',
+                'video_duration' => 452,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754423271/download_7_igtkkf.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Netlify Functions with Identity',
+                'description' => " Hey gang, in this tutorial we'll see how netlify functions and netlify identity can work together, so that we can restrict access to data to users not authenticated. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422750/Next.js___Identity_auth_Tutorial__9_-_Netlify_Functions_with_Identity_720P_HD.mp4',
+                'video_duration' => 900,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422973/download_8.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Client Side Content Guard',
+                'description' => " Hey gang, in this Next.js tutorial we'll put a client-side content guard in place to protect content intended only for authenticated users. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422741/Next.js___Identity_auth_Tutorial__10_-_Client_Side_Content_Guard_720P_HD.mp4',
+                'video_duration' => 629,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422975/download_9.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => ' Invite-Only Registration',
+                'description' => " Hey gang, in this tutorial I'll show you how to limit your site registrations to only users who ave been sent an invite link. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422405/Next.js___Identity_auth_Tutorial__11_-_Invite-Only_Registration_720P_HD.mp4',
+                'video_duration' => 158,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422986/download_10.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Wrap Up',
+                'description' => " Thanks for watching! ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422397/Next.js___Identity_auth_Tutorial__12_-_Wrap_Up_720P_HD.mp4',
+                'video_duration' => 133,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422986/download_11.jpg',
+                'is_free' => true,
+            ],
+
+        ];
+
+        foreach ($lessons16 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course16->id]));
+        }
+
+
     }
 
 }
