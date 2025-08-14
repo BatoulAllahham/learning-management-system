@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
             'profile.php',
             'course.php',
             'lesson.php',
-            'Subscription.php',
+            'subscription.php',
             'favorite.php',
             'watchLater.php',
             'category.php',
