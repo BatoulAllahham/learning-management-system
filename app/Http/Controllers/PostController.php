@@ -33,6 +33,7 @@ class PostController extends Controller
         $posts = Post::query()
             ->where('user_id', $teacherId)
             ->with('user')
+            ->withCount('comments')
             ->latest()
             ->paginate($perPage);
 
