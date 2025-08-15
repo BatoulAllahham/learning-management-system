@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('comment_parent_id')->nullable()->constrained('comments')->onDelete('cascade');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->text('content');
-            $table->integer('like_count')->default(0);
+            $table->integer('likes_count')->default(0);
             $table->timestamps();
         });
     }
