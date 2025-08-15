@@ -65,4 +65,17 @@ class StatisticsController extends Controller
         }
     }
 
+
+
+    public function usersStatistics(Request $request)
+    {
+        $data =[];
+        try {
+            $data = $this->statisticsService->usersStatistics($request);
+            return $this->apiResponse($data['data'], $data['message'],$data['status']);
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
+    }
+
 }

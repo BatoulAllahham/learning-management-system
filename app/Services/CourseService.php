@@ -155,7 +155,7 @@ class CourseService
             'description' => $request->description ?? $course->description,
             'price' => $request->price ?? $course->price,
             'is_free' => isset($request->price) ? ($request->price == 0 ? 1 : 0) : $course->is_free,
-            'status' => $request->status ?? $course->status,
+            'is_completed' => $request->is_completed ?? $course->is_completed,
             'image_url' => $request->image_url ?? $course->image_url ,
         ]);
 
