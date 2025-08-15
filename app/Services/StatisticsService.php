@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\Subscription;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -14,7 +15,7 @@ class StatisticsService
     public function teacherCourseStatistics($request)
     {
 
-        $teacherId = auth()->user()->id;
+        $user = auth()->user();
         $year = $request->year ? $request->year : Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
         $previousMonth = $currentMonth - 1;
@@ -23,7 +24,7 @@ class StatisticsService
             DB::raw('MONTH(created_at) as month'),
             DB::raw('COUNT(*) as total_courses')
         )
-            ->where('teacher_id', $teacherId)
+            ->when($user->role != 'admin', fn($q) => $q->where('teacher_id', $user->id))
             ->whereYear('created_at', $year)
             ->groupBy(DB::raw('MONTH(created_at)'))
             ->orderBy(DB::raw('MONTH(created_at)'))
@@ -45,7 +46,7 @@ class StatisticsService
                 'year' => $year,
                 'statistics' => $courses,
                 'total_value_in_this_year' => $courses->sum('total_courses'),
-                'total_value' =>auth()->user()->courses()->count(),
+                'total_value' =>$user->role =='teacher' ?auth()->user()->courses()->count():Course::query()->count(),
                 'current_month_courses' => $currentMonthCourses,
                 'previous_month_courses' => $previousMonthCourses,
                 'change_percentage' => round($changePercentage, 2),
@@ -59,7 +60,8 @@ class StatisticsService
 
     public function teacherEarningsStatistics($request)
     {
-        $teacherId = auth()->user()->id;
+        $user = auth()->user();
+       // $teacherId = auth()->user()->id;
         $year = $request->year ? $request->year : Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
         $previousMonth = $currentMonth - 1;
@@ -67,11 +69,18 @@ class StatisticsService
 
         $earnings = Subscription::select(
             DB::raw('MONTH(subscribed_at) as month'),
-            DB::raw('SUM(teacher_earning) as total_earning')
+            $user->role == 'teacher' ? DB::raw('SUM(teacher_earning) as total_earning') :
+            DB::raw('SUM(platform_earning) as total_earning')
+
         )
             ->whereYear('subscribed_at', $year)
-            ->whereHas('course', function ($q) use ($teacherId) {
-                $q->where('teacher_id', $teacherId);
+//            ->whereHas('course', function ($q) use ($teacherId) {
+//                $q->where('teacher_id', $teacherId);
+//            })
+            ->when($user->role == 'teacher', function ($q) use ($user) {
+                $q->whereHas('course', function ($q) use ($user) {
+                    $q->where('teacher_id', $user->id);
+                });
             })
             ->groupBy(DB::raw('MONTH(subscribed_at)'))
             ->orderBy(DB::raw('MONTH(subscribed_at)'))
@@ -88,8 +97,9 @@ class StatisticsService
             $changePercentage = $currentMonthEarning > 0 ? 100 : 0;
         }
 
-        $totalErning = Subscription::whereHas('course', function ($q) use ($teacherId) {
-            $q->where('teacher_id', $teacherId);
+        $totalErning = $user->role == 'admin' ? Subscription::query()->sum('platform_earning'):
+        Subscription::whereHas('course', function ($q) use ($user) {
+            $q->where('teacher_id', $user->id);
         })->sum('teacher_earning');
 
         return [
@@ -111,6 +121,7 @@ class StatisticsService
 
     public function teacherLessonStatistics($request)
     {
+        $user = auth()->user();
         $teacherId = auth()->user()->id;
         $year = $request->year ? $request->year : Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
@@ -121,8 +132,13 @@ class StatisticsService
             DB::raw('COUNT(*) as total_lessons')
         )
             ->whereYear('lessons.created_at', $year)
-            ->whereHas('course', function ($query) use ($teacherId) {
-                $query->where('teacher_id', $teacherId);
+//            ->whereHas('course', function ($query) use ($teacherId) {
+//                $query->where('teacher_id', $teacherId);
+//            })
+            ->when($user->role == 'teacher', function ($q) use ($user) {
+                $q->whereHas('course', function ($q) use ($user) {
+                    $q->where('teacher_id', $user->id);
+                });
             })
             ->groupBy(DB::raw('MONTH(lessons.created_at)'))
             ->orderBy(DB::raw('MONTH(lessons.created_at)'))
@@ -137,9 +153,13 @@ class StatisticsService
             $changePercentage = $currentMonthLessons > 0 ? 100 : 0;
         }
 
-        $totalLessons = Lesson::whereHas('course', function ($query) use ($teacherId) {
-            $query->where('teacher_id', $teacherId);
-        })->count();
+//        $totalLessons = Lesson::whereHas('course', function ($query) use ($teacherId) {
+//            $query->where('teacher_id', $teacherId);
+//        })->count();
+        $totalLessons = $user->role == 'admin' ? Lesson::query()->count() :
+            Lesson::query()->whereHas('course', function ($q) use ($user) {
+                $q->where('teacher_id', $user->id);
+            });
 
         return [
             'data' => [
@@ -198,6 +218,59 @@ class StatisticsService
                 'change_percentage' => round($changePercentage, 2),
             ],
             'message' => 'get followers statistics successfully',
+            'status' => 200
+        ];
+    }
+
+
+
+    public function usersStatistics($request)
+    {
+
+        $teaches = $request->input('teachers');
+        $students = $request->input('students');
+        $year = $request->year ? $request->year : Carbon::now()->year;
+        $currentMonth = Carbon::now()->month;
+        $previousMonth = $currentMonth - 1;
+
+        $users = User::select(
+            DB::raw('MONTH(created_at) as month'),
+            DB::raw('COUNT(*) as total_users')
+        )
+            ->when($teaches ,fn($q) => $q->where('role','teacher'))
+            ->when($students ,fn($q) => $q->where('role','student'))
+            ->whereYear('created_at', $year)
+            ->groupBy(DB::raw('MONTH(created_at)'))
+            ->orderBy(DB::raw('MONTH(created_at)'))
+            ->get();
+
+
+        $currentMonthUsers = $users->firstWhere('month', $currentMonth)?->total_users ?? 0;
+        $previousMonthUsers = $users->firstWhere('month', $previousMonth)?->total_users ?? 0;
+
+
+        if ($previousMonthUsers > 0) {
+            $changePercentage = (($currentMonthUsers - $previousMonthUsers) / $previousMonthUsers) * 100;
+        } else {
+            $changePercentage = $currentMonthUsers > 0 ? 100 : 0;
+        }
+
+        $totalUsers = User::query()
+            ->when($teaches ,fn($q) => $q->where('role','teacher'))
+            ->when($students ,fn($q) => $q->where('role','student'))
+            ->count();
+
+        return [
+            'data' => [
+                'year' => $year,
+                'statistics' => $users,
+                'total_value_in_this_year' => $users->sum('total_users'),
+                'total_value' =>$totalUsers,
+                'current_month_courses' => $currentMonthUsers,
+                'previous_month_courses' => $previousMonthUsers,
+                'change_percentage' => round($changePercentage, 2),
+            ],
+            'message' => 'get courses statistics successfully',
             'status' => 200
         ];
     }

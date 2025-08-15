@@ -109,7 +109,10 @@ class ProfileController extends Controller
         $ratingsCourseId = $request->input('ratings_course_id');
         $viewsLessonId = $request->input('views_lesson_id');
         $teachers = $request->input('teachers');
+        $students = $request->input('students');
         $studentsCompletedCourseId = $request->input('students_completed_course_id');
+        $orderBy = $request->input('order_by');
+        $onlyBanned = $request->input('only_banned');
 
 
         if($subscribersCourseId){
@@ -118,10 +121,11 @@ class ProfileController extends Controller
             })->with('profile')->get();
         }
 
+
        else if($ratingsCourseId){
             $users = User::query()->whereHas('ratings', function($query) use ($ratingsCourseId) {
                 $query->where('course_id', $ratingsCourseId);
-            })->with('profile','ratings')->get();
+            })->with('profile','ratings','ratingCourses')->get();
 
         }
 
@@ -138,11 +142,15 @@ class ProfileController extends Controller
        }
 
 
-        else if($teachers){
-            $users = User::query()->where('role', 'teacher')->with('profile')->get();
-        }
+        $users = User::query()
+            ->when($teachers , fn($q) => $q->where('role', 'teacher'))
+            ->when($students , fn($q) => $q->where('role', 'student'))
+            ->when($orderBy , fn($q) => $q->orderBy('created_at',$orderBy))
+            ->when($onlyBanned && auth()->user()->role=='admin',fn($q) => $q->where('isBanned','!=',null))
+            ->when(auth()->user()->role!='admin' ,fn($q) => $q->where('isBanned',null))
+            ->with('profile')->get();
 
-        else $users = User::query()->where('role','student')->get();
+
 
         if($users->isEmpty()){
             return [

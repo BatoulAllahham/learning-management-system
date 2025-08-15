@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -30,6 +31,8 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'role' => $this->faker->randomElement(['student', 'teacher']),
             'remember_token' => Str::random(10),
+            'created_at' => $time = Carbon::now()->subDays(rand(1, 960)),
+            'updated_at' => $time
         ];
     }
 
