@@ -11,17 +11,13 @@ class IndexCommentsRequest extends FormRequest
         return true;
     }
 
-    /**
-     * Map short type names to their fully-qualified model class names.
-     */
+
     protected array $typeMap = [
         'post'   => 'App\Models\Post',
         'lesson' => 'App\Models\Lesson',
     ];
 
-    /**
-     * Prepare data before validation.
-     */
+
     protected function prepareForValidation(): void
     {
         $type = $this->input('commentable_type');
@@ -53,9 +49,7 @@ class IndexCommentsRequest extends FormRequest
         ];
     }
 
-    /**
-     * After validation hooks (Laravel 10+ style)
-     */
+
     public function after(): array
     {
         return [
