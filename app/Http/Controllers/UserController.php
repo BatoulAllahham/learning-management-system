@@ -96,5 +96,16 @@ class UserController extends Controller
     }
 
 
+    public function manageBanUser($userId)
+    {
+        $data = [];
+        try {
+            $data = $this->userService->manageBanUser($userId);
+            return $this->apiResponse($data['data'], $data['message'], $data['status']);
+        } catch (Throwable $throwable) {
+            return $this->apiResponse(null, $throwable->getMessage(), 500);
+        }
+    }
+
 
 }

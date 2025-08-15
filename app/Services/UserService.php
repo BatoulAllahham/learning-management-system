@@ -117,4 +117,36 @@ class UserService
         ];
 
     }
+
+    public function manageBanUser($userId)
+    {
+        $user = User::find($userId);
+
+        if(!$user) {
+            return [
+                'data' => null,
+                'message' => 'User not found',
+                'status' => 404
+            ];
+        }
+
+            if($user->isBanned !=null){
+                User::query()->where('id',$userId)->update(['isBanned' => null]);
+                return [
+                    'data' => null,
+                    'message'=>'User has been unbanned successfully',
+                    'status' => 200
+                ];
+            }
+
+            User::query()->where('id',$userId)->update(['isBanned' => now()]);
+
+
+            return [
+                'data' => null,
+                'message'=>'User has been banned successfully',
+                'status' => 200
+            ];
+
+    }
 }
