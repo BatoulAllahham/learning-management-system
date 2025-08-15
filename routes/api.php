@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactingController;
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
@@ -125,5 +126,13 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 });
 
+
+//Like
+Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(LikeController::class)->group(function () {
+        Route::post('/like', 'like');
+        Route::delete('/unlike', 'unlike');
+    });
+});
 
 
