@@ -31,7 +31,7 @@ class ProfileController extends Controller
             $validatedData['user_id'] = $user->id;
 
             $profile = Profile:: create($validatedData);
-            return $this->apiResponse($data,'created successfully',201);
+            return $this->apiResponse($data, 'created successfully', 201);
 
         } catch (Throwable $throwable) {
             return $this->apiResponse(null, $throwable->getMessage(), 500);
@@ -74,19 +74,29 @@ class ProfileController extends Controller
     }
 
 
-    public function getUserProfile(GetUserProfile $getUserProfile):JsonResponse
+    public function getUserProfile(GetUserProfile $request): JsonResponse
     {
-        /** @var User $user */
-        $userId =$getUserProfile->user_id;
-        $user = User::query()->find($userId);
+        $userId = $request->validated('user_id');
+
+        /** @var User|null $user */
+        $user = User::find($userId);
+
         if (!$user) {
             return response()->json(['message' => 'User not found'], 404);
         }
-        $profile = $user->profile()->with('user')->first();
+
+        /** @var Profile|null $profile */
+        $profile = $user->profile()->with('user.categories')->first();
+
         if (!$profile) {
             return response()->json(['message' => 'Profile not found for this user'], 404);
         }
-        return response()->json(['profile' => new ProfilesResource($profile)], 200);
+
+        return $this->apiResponse(
+            ['profile' => new ProfilesResource($profile)],
+            'User profile retrieved successfully.',
+            200
+        );
     }
 
 
@@ -95,12 +105,21 @@ class ProfileController extends Controller
     {
         /** @var User $user */
         $user = auth()->user();
-        if (!$user)
-            return response()->json(['message', 'Unauthenticated'], 401);
-        $profile = $user->profile()->with('user')->first();
-        return response()->json(['profile' => new ProfilesResource($profile)], 200);
-    }
 
+        if (!$user) {
+            return response()->json(['message' => 'Unauthenticated'], 401);
+        }
+        $profile = $user->profile()->with('user.categories')->first();
+
+        if (!$profile) {
+            return response()->json(['message' => 'Profile not found for this user'], 404);
+        }
+        return $this->apiResponse(
+            ['profile' => new ProfilesResource($profile)],
+            'User profile retrieved successfully.',
+            200
+        );
+    }
 
 
 
