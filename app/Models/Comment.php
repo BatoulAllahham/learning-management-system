@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Comment extends Model
 {
@@ -21,35 +21,28 @@ class Comment extends Model
         'content',
     ];
 
-    /**
-     * Get the owning commentable model (Post or Lesson).
-     */
     public function commentable(): MorphTo
     {
         return $this->morphTo();
     }
 
-    /**
-     * Get the user who authored the comment.
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * Get the parent comment of this comment.
-     */
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Comment::class, 'comment_parent_id');
     }
 
-    /**
-     * Get all the replies for this comment.
-     */
     public function replies(): HasMany
     {
         return $this->hasMany(Comment::class, 'comment_parent_id');
+    }
+
+    public function likes(): MorphMany
+    {
+        return $this->morphMany(Like::class, 'likeable');
     }
 }
