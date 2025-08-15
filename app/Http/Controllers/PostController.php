@@ -19,7 +19,7 @@ class PostController extends Controller
     {
         $perPage = $request->input('per_page', 10);
         $posts = Post::query()
-            ->with('user')
+            ->with(['user', 'comments.user'])
             ->latest()
             ->paginate($perPage);
         return PostsResource::collection($posts)
@@ -32,7 +32,7 @@ class PostController extends Controller
         $perPage = $getTeacherPostsRequest->validated('per_page', 15);
         $posts = Post::query()
             ->where('user_id', $teacherId)
-            ->with('user')
+            ->with(['user', 'comments.user'])
             ->withCount('comments')
             ->latest()
             ->paginate($perPage);
