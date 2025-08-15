@@ -1,6 +1,7 @@
 <?php
 
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactingController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
@@ -109,6 +110,18 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/contact-us/messages', 'index')->middleware('auth.admin');
         Route::get('/contact-us/messages/details', 'getContactingMessage')->middleware('auth.admin');
 
+    });
+});
+
+
+//Comments
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(CommentController::class)->group(function () {
+        Route::post('/comments', 'storeComment'); //to create a comment or a reply
+        Route::get('/all-comments', 'index');
+        Route::patch('/comments/update', 'updateComment');
+        Route::delete('/comments/delete', 'destroy');
     });
 });
 
