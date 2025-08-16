@@ -17,6 +17,7 @@ class ReportResource extends JsonResource
         return [
             'id' => $this->id,
             'status' => $this->status,
+            'content'=>$this->content,
             'created_at' => $this->created_at ? $this->created_at->toDateTimeString() : null,
             'reporter_username' => $this->whenLoaded('user', function () {
                 return $this->user->username;}),
