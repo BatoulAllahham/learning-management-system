@@ -24,6 +24,7 @@ class PostsResource extends JsonResource
             'created_at' => $this->created_at ? $this->created_at->toDateTimeString() : null,
             'updated_at' => $this->updated_at ? $this->updated_at->toDateTimeString() : null,
             'comments_count' => $this->whenCounted('comments'),
+            'likes_count' => $this->whenCounted('likes'),
             'author' => new UserResource($this->whenLoaded('user')),
             'comments' => CommentResource::collection($this->whenLoaded('comments')),
         ];
