@@ -77,29 +77,24 @@ class ProfileController extends Controller
     public function getUserProfile(GetUserProfile $request): JsonResponse
     {
         $userId = $request->validated('user_id');
-
         /** @var User|null $user */
-        $user = User::find($userId);
-
+        $user = User::with(['profile', 'categories'])
+            ->withCount(['posts', 'courses'])
+            ->find($userId);
         if (!$user) {
             return response()->json(['message' => 'User not found'], 404);
         }
-
         /** @var Profile|null $profile */
         $profile = $user->profile()->with('user.categories')->first();
-
         if (!$profile) {
             return response()->json(['message' => 'Profile not found for this user'], 404);
         }
-
         return $this->apiResponse(
             ['profile' => new ProfilesResource($profile)],
             'User profile retrieved successfully.',
             200
         );
     }
-
-
 
     public function getMyProfile(Request $request): JsonResponse
     {
@@ -120,8 +115,6 @@ class ProfileController extends Controller
             200
         );
     }
-
-
 
 }
 
