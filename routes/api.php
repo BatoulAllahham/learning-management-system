@@ -1,7 +1,9 @@
 <?php
 
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactingController;
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
@@ -112,5 +114,25 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 });
 
+
+//Comments
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(CommentController::class)->group(function () {
+        Route::post('/comments', 'storeComment'); //to create a comment or a reply
+        Route::get('/all-comments', 'index');
+        Route::patch('/comments/update', 'updateComment');
+        Route::delete('/comments/delete', 'destroy');
+    });
+});
+
+
+//Like
+Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(LikeController::class)->group(function () {
+        Route::post('/like', 'like');
+        Route::delete('/unlike', 'unlike');
+    });
+});
 
 

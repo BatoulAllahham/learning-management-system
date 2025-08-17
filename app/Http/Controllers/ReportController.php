@@ -56,6 +56,9 @@ class ReportController extends Controller
         if (!$report) {
             return $this->apiResponse(null,'Report not found.', 404);
         }
+        if ($report->status === 'unread') {
+            $report->update(['status' => 'read']);
+        }
         $report->load('user', 'lesson');
         return $this->apiResponse(
             new ReportDetailsResource($report),

@@ -17,6 +17,7 @@ class LessonPdfResource extends JsonResource
         return [
             'id' => $this->id,
             'lesson_id' => $this->lesson_id,
+            'pdf_pages' => $this->when(isset($this->pdf_pages), $this->pdf_pages),
             'title' => $this->title,
             'pdf_url' => $this->pdf_url,
             'image_pdf_url' => $this->image_pdf_url,

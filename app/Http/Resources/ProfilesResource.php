@@ -31,6 +31,8 @@ class ProfilesResource extends JsonResource
                 'user_name' => $this->user->username,
                 'email' => $this->user->email,
                 'followers_counter' => $this->user->followers->count(),
+                'posts_count' => $this->user ? $this->user->posts()->count() : 0,
+                'courses_count' => $this->user ? $this->user->courses()->count() : 0,
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
                 'bio' => $this->bio,
@@ -49,7 +51,7 @@ class ProfilesResource extends JsonResource
             ]);
         }
 
-         if(auth()->user()->id == $this->user->id ){
+        if(auth()->user()->id == $this->user->id ){
             return ([
                 'id'=>$this->id,
                 'user_id'=>$this->user_id,

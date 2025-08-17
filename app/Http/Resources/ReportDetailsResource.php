@@ -17,14 +17,12 @@ class ReportDetailsResource extends JsonResource
         return [
             'id' => $this->id,
             'status' => $this->status,
-            'content'=>$this->content,
+            'content' => $this->content,
             'created_at' => $this->created_at ? $this->created_at->toDateTimeString() : null,
-            'reporter_username' => $this->whenLoaded('user', function () {
-                return $this->user->username;
-            }),
-            'lesson_title' => $this->whenLoaded('lesson', function () {
-                return $this->lesson->title;
-            }),
+            'reporter_username' => $this->whenLoaded('user', fn () => $this->user->username),
+            'lesson_id' => $this->whenLoaded('lesson', fn () => $this->lesson->id),
+            'lesson_title' => $this->whenLoaded('lesson', fn () => $this->lesson->title),
+            'course_id' => $this->whenLoaded('lesson', fn () => $this->lesson->course_id),
         ];
     }
 }
