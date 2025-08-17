@@ -131,40 +131,27 @@ class ProfileController extends Controller
         $onlyBanned = $request->input('only_banned');
 
 
-        if($subscribersCourseId){
-            $users = User::query()->whereHas('subscriptions', function($query) use ($subscribersCourseId) {
-                $query->where('course_id', $subscribersCourseId);
-            })->with('profile')->get();
-        }
-
-
-       else if($ratingsCourseId){
-            $users = User::query()->whereHas('ratings', function($query) use ($ratingsCourseId) {
-                $query->where('course_id', $ratingsCourseId);
-            })->with('profile','ratings','ratingCourses')->get();
-
-        }
-
-       else if ($viewsLessonId){
-           $users = User::query()->whereHas('viewLesson', function($query) use ($viewsLessonId) {
-               $query->where('lesson_id', $viewsLessonId);
-           })->with('profile')->get();
-       }
-
-       else if($studentsCompletedCourseId){
-           $users = User::query()->whereHas('completedCourses', function($query) use ($studentsCompletedCourseId) {
-               $query->where('course_id', $studentsCompletedCourseId);
-           })->with('profile')->get();
-       }
-
-
         $users = User::query()
-            ->when($teachers , fn($q) => $q->where('role', 'teacher'))
-            ->when($students , fn($q) => $q->where('role', 'student'))
-            ->when($orderBy , fn($q) => $q->orderBy('created_at',$orderBy))
-            ->when($onlyBanned && auth()->user()->role=='admin',fn($q) => $q->where('isBanned','!=',null))
-            ->when(auth()->user()->role!='admin' ,fn($q) => $q->where('isBanned',null))
-            ->with('profile')->get();
+            ->when($subscribersCourseId, function ($query) use ($subscribersCourseId) {
+                $query->whereHas('subscriptions', fn($query) => $query->where('course_id', $subscribersCourseId));
+            })
+            ->when($ratingsCourseId, function ($query) use ($ratingsCourseId) {
+                $query->whereHas('ratings', fn($query) => $query->where('course_id', $ratingsCourseId))
+                    ->with(['ratings','ratingCourses']);
+            })
+            ->when($viewsLessonId, function ($query) use ($viewsLessonId) {
+                $query->whereHas('viewLesson', fn($query) => $query->where('lesson_id', $viewsLessonId));
+            })
+            ->when($studentsCompletedCourseId, function ($query) use ($studentsCompletedCourseId) {
+                $query->whereHas('completedCourses', fn($query) => $query->where('course_id', $studentsCompletedCourseId));
+            })
+            ->when($teachers, fn($q) => $q->where('role', 'teacher'))
+            ->when($students, fn($q) => $q->where('role', 'student'))
+            ->when($orderBy, fn($q) => $q->orderBy('created_at', $orderBy))
+            ->when($onlyBanned && auth()->user()->role=='admin', fn($q) => $q->whereNotNull('isBanned'))
+            ->when(auth()->user()->role!='admin', fn($q) => $q->where('isBanned',null)->where('role','!=','admin'))
+            ->with('profile')
+            ->get();
 
 
 

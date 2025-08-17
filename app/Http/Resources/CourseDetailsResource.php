@@ -69,6 +69,7 @@ class CourseDetailsResource extends JsonResource
             'description' => $this->description,
             'requirements_to_start' => $this->requirements_to_start,
             'is_subscribed' => auth()->user()->subscribedCourses()->where('course_id',$this->id)->exists(),
+            'is_favorite' => auth()->user()->favoriteCourses()->where('course_id',$this->id)->exists(),
             'tags' => $this->tags->pluck('tagName')->toArray(),
             'quiz' => $this->quiz ? [
                 'id' => $this->quiz->id,
