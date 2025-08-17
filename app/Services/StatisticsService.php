@@ -291,5 +291,4 @@ class StatisticsService
             'status' => 200
         ];
     }
-
 }
