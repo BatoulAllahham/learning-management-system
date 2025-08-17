@@ -47,6 +47,7 @@ class OuterProfileResource extends JsonResource
         return ([
             'id'=>$this->id,
             'user_id'=>$this->user_id,
+            'role' => $this->user->role,
             'username' => $this->user->username,
             'email' => $this->user->email,
             'birth_date' => $this->birth_date,
