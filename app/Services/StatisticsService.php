@@ -159,7 +159,7 @@ class StatisticsService
         $totalLessons = $user->role == 'admin' ? Lesson::query()->count() :
             Lesson::query()->whereHas('course', function ($q) use ($user) {
                 $q->where('teacher_id', $user->id);
-            });
+            })->count();
 
         return [
             'data' => [
