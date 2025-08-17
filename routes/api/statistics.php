@@ -13,5 +13,6 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(functi
     Route::get('lesson/statistics', [StatisticsController::class, 'teacherLessonStatistics']);
     Route::get('teacher/follow/statistics', [StatisticsController::class, 'teacherFollowersStatistics']);
     Route::get('admin/user/statistics', [StatisticsController::class, 'usersStatistics']);
+    Route::get('admin/category/statistics', [StatisticsController::class, 'categoriesStatistics']);
 
 });

@@ -2,10 +2,12 @@
 
 namespace App\Services;
 
+use App\Models\Category;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Models\UserCategory;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -74,9 +76,6 @@ class StatisticsService
 
         )
             ->whereYear('subscribed_at', $year)
-//            ->whereHas('course', function ($q) use ($teacherId) {
-//                $q->where('teacher_id', $teacherId);
-//            })
             ->when($user->role == 'teacher', function ($q) use ($user) {
                 $q->whereHas('course', function ($q) use ($user) {
                     $q->where('teacher_id', $user->id);
@@ -132,9 +131,6 @@ class StatisticsService
             DB::raw('COUNT(*) as total_lessons')
         )
             ->whereYear('lessons.created_at', $year)
-//            ->whereHas('course', function ($query) use ($teacherId) {
-//                $query->where('teacher_id', $teacherId);
-//            })
             ->when($user->role == 'teacher', function ($q) use ($user) {
                 $q->whereHas('course', function ($q) use ($user) {
                     $q->where('teacher_id', $user->id);
@@ -153,9 +149,7 @@ class StatisticsService
             $changePercentage = $currentMonthLessons > 0 ? 100 : 0;
         }
 
-//        $totalLessons = Lesson::whereHas('course', function ($query) use ($teacherId) {
-//            $query->where('teacher_id', $teacherId);
-//        })->count();
+
         $totalLessons = $user->role == 'admin' ? Lesson::query()->count() :
             Lesson::query()->whereHas('course', function ($q) use ($user) {
                 $q->where('teacher_id', $user->id);
@@ -274,4 +268,28 @@ class StatisticsService
             'status' => 200
         ];
     }
+
+    public function categoriesStatistics($request)
+    {
+
+        $year = $request->input('year');
+
+        $statistics = DB::table('categories as c')
+            ->select('c.name',DB::raw('COUNT(DISTINCT uc.user_id) as total_users'),DB::raw('COUNT(DISTINCT co.id) as total_courses'))
+            ->leftJoin('user_category as uc', 'uc.category_id', '=', 'c.id')
+            ->leftJoin('courses as co', 'co.category_id', '=', 'c.id')
+            ->when($year, function ($query) use ($year) {
+                $query->whereYear('uc.created_at', $year);
+                $query->whereYear('co.created_at', $year);
+            })
+            ->groupBy('c.name')->get();
+
+
+        return [
+            'data' => $statistics,
+            'message' => 'get categories statistics successfully',
+            'status' => 200
+        ];
+    }
+
 }
