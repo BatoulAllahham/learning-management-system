@@ -58,7 +58,20 @@ class CourseService
             ->with(['lessons','subscriptions','teacher','category'])
             ->withCount('subscriptions')
             ->withAvg('ratings', 'rating')
-            ->get();
+            ->paginate(20);
+
+        $startPage = max(1, $result->currentPage() - 2);
+        $endPage = min($result->lastPage(), $startPage + 4);
+        $startPage = max(1, $endPage - 4);
+
+        $pageLinks = [];
+        for($i = $startPage; $i <= $endPage; $i++){
+            $pageLinks[] = [
+                'page' => $i,
+                'url' => $result->url($i)
+            ];
+        }
+
 
         if($result->isEmpty()){
             return [
@@ -69,7 +82,15 @@ class CourseService
         }
 
         return [
-            'data' => CourseResource::collection($result),
+            'data' => [
+                'pagination' => [
+                    'current_page' => $result->currentPage(),
+                    'prev_page'=> $result->previousPageUrl(),
+                    'next_page'=> $result->nextPageUrl(),
+                    'pages' => $pageLinks,
+                ],
+                'courses' => CourseResource::collection($result),
+            ],
             'message' => 'get courses successfully',
             'status' => 200
         ];

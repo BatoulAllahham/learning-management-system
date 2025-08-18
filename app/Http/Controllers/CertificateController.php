@@ -27,8 +27,8 @@ class CertificateController extends Controller
         }
     }
 
-    public function verifyCertificate($userID,$courseID)
+    public function verifyCertificate(Request $request,$courseID,$userID)
     {
-        return $this->certificateService->verifyCertificate($userID,$courseID);
+        return $this->certificateService->verifyCertificate($request,$courseID,$userID);
     }
 }

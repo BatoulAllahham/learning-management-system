@@ -151,8 +151,20 @@ class ProfileController extends Controller
             ->when($onlyBanned && auth()->user()->role=='admin', fn($q) => $q->whereNotNull('isBanned'))
             ->when(auth()->user()->role!='admin', fn($q) => $q->where('isBanned',null)->where('role','!=','admin'))
             ->with('profile')
-            ->get();
+            ->paginate(250);
 
+
+        $startPage = max(1, $users->currentPage() - 5);
+        $endPage = min($users->lastPage(), $startPage + 9);
+        $startPage = max(1, $endPage - 9);
+
+        $pageLinks = [];
+        for($i = $startPage; $i <= $endPage; $i++){
+            $pageLinks[] = [
+                'page' => $i,
+                'url' => $users->url($i)
+            ];
+        }
 
 
         if($users->isEmpty()){
@@ -164,13 +176,19 @@ class ProfileController extends Controller
         }
 
         return $this->apiResponse(
-            OuterProfileResource::collection($users->pluck('profile')),
+             [
+                 'pagination' => [
+                     'current_page' => $users->currentPage(),
+                     'prev_page'=> $users->previousPageUrl(),
+                     'next_page'=> $users->nextPageUrl(),
+                     'pages' => $pageLinks,
+                 ],
+                'users'=> OuterProfileResource::collection($users->pluck('profile')),
+             ],
             'Get user profiles successfully.',
             200
         );
     }
-
-
 
 
 

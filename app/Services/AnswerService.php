@@ -38,7 +38,7 @@ class AnswerService
 
         $certificateService = app(\App\Services\CertificateService::class);
 
-        $certificate_url = $certificateService->generateCertificate($quiz->course_id);
+        $certificate_url = $certificateService->generateCertificate($request,$quiz->course_id);
 
         foreach ($request->answers as $answer) {
             if(!auth()->user()->answers()->where('question_id', $answer['question_id'])->exists()){

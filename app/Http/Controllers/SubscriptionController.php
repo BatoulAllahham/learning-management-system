@@ -46,11 +46,17 @@ class SubscriptionController extends Controller
     {
         $data =[];
 
-       // try {
+        try {
             $data = $this->SubscriptionService->getOngoingCourses();
             return $this->apiResponse($data['data'], $data['message'],$data['status']);
-//        }catch (Throwable $throwable){
-//            return $this->apiResponse(null,$throwable->getMessage(),500);
-//        }
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
+    }
+
+
+    public function handleWebhook(Request $request)
+    {
+        return $this->SubscriptionService->handleWebhook($request);
     }
 }

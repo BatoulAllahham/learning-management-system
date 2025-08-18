@@ -29,7 +29,7 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(functi
 
 });
 
-Route::get('certificates/verify/{userID}/{courseId}',[CertificateController::class, 'verifyCertificate']);
+Route::get('certificate/verify/{userID}/{courseId}',[CertificateController::class, 'verifyCertificate']);
 
 
 

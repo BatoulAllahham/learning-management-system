@@ -11,3 +11,5 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class,StudentMiddlewa
     Route::get('user/payments', [SubscriptionController::class, 'myPayments']);
     Route::get('courses/ongoing', [SubscriptionController::class, 'getOngoingCourses']);
 });
+
+Route::post('/stripe/webhook', [SubscriptionController::class,'handleWebhook']);

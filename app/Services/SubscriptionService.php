@@ -7,6 +7,10 @@ use App\Http\Resources\PaymentsResource;
 use App\Models\Commission;
 use App\Models\CompletedCourse;
 use App\Models\Course;
+use App\Models\User;
+use Stripe\PaymentIntent;
+use Stripe\Stripe;
+use Stripe\Webhook;
 
 class SubscriptionService
 {
@@ -60,25 +64,28 @@ class SubscriptionService
 
         }
         else {
-            $amount = $course->price;
-            $teacherEarning = 0;
-            $platformEarning = 0;
 
-            if ($amount > 0) {
-                $commission = Commission::latest()->first();
-                $teacherEarning = $amount * ($commission->teacher_percentage / 100);
-                $platformEarning = $amount * ($commission->platform_percentage / 100);
-            }
+            Stripe::setApiKey(env('STRIPE_SECRET'));
 
-            auth()->user()->subscribedCourses()->attach($course_id, [
-                'amount' => $amount,
-                'teacher_earning' => $teacherEarning,
-                'platform_earning' => $platformEarning,
-                'subscribed_at' => now(),
+            $paymentIntent = PaymentIntent::create([
+                'amount' => $course->price * 100,
+                'currency' => 'usd',
+                'metadata' => [
+                    'user_id' => auth()->user()->id,
+                    'course_id' => $course_id,
+                    'amount' => $course->price
+                ],
+                'automatic_payment_methods' => [
+                    'enabled' => true,
+                ],
             ]);
+
+            return [
+                'data' => ['clientSecret' => $paymentIntent->client_secret],
+                'message' => 'Payment gateway has been created successfully',
+                'status' => 201
+            ];
         }
-
-
 
         return [
             'data' => null,
@@ -131,6 +138,51 @@ class SubscriptionService
             'status' => 200
         ];
     }
+
+
+    public function handleWebhook($request)
+    {
+        $payload = @file_get_contents('php://input');
+        $sig_header = $_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '';
+        $endpoint_secret = env('STRIPE_WEBHOOK_SECRET');
+
+        try {
+            $event = Webhook::constructEvent($payload, $sig_header, $endpoint_secret);
+        } catch (\Exception $e) {
+            return false;
+        }
+
+        if ($event->type === 'payment_intent.succeeded') {
+            $paymentIntent = $event->data->object;
+
+            $userId = $paymentIntent->metadata->user_id;
+            $courseId = $paymentIntent->metadata->course_id;
+
+            $user = User::query()->where('id',$userId)->first();
+
+
+            $amount = $paymentIntent->metadata->amount;
+            $teacherEarning = 0;
+            $platformEarning = 0;
+
+            if ($amount > 0) {
+                $commission = Commission::latest()->first();
+                $teacherEarning = $amount * ($commission->teacher_percentage / 100);
+                $platformEarning = $amount * ($commission->platform_percentage / 100);
+            }
+
+             $user->subscribedCourses()->attach($courseId, [
+                'amount' => $amount,
+                'teacher_earning' => $teacherEarning,
+                'platform_earning' => $platformEarning,
+                'subscribed_at' => now(),
+            ]);
+        }
+
+        return true;
+    }
+
+
 
 }
 

@@ -31,7 +31,7 @@ class CertificateService
     }
 
 
-    public function generateCertificate($courseId)
+    public function generateCertificate($request,$courseId)
     {
         $course = Course::find($courseId)->first();
 
@@ -45,7 +45,7 @@ class CertificateService
             'course_name' => $course->title,
             'date' => now()->format('F d, Y'),
             'teacher_name'   => $course->teacher->username,
-            'verification_url' => 'http://localhost:8000/api/certificate/verify/' . $courseId . '/' . auth()->user()->id,
+            'verification_url' => $request->getSchemeAndHttpHost().'/api/certificate/verify/' . $courseId . '/' . auth()->user()->id,
         ])->render();
 
         $imageBinary = Browsershot::html($html)
@@ -71,21 +71,21 @@ class CertificateService
 
     }
 
-    public function verifyCertificate($userId,$courseId)
+    public function verifyCertificate($request,$courseId,$userId)
     {
         $user = User::find($userId);
         if(!$user){
-            return response('Not fount', 404);
+            return response('Not found', 404);
         }
         $course = Course::find($courseId);
         if(!$course){
-            return response('Not fount', 404);
+            return response('Not found', 404);
         }
 
-        $completed = CompletedCourse::where('user_id', $userId)->where('course_id', $courseId)->first();
+        $completed = CompletedCourse::where('user_id', 11)->where('course_id', 415)->first();
 
         if(!$completed){
-            return response('Not fount', 404);
+            return response('Not found', 404);
         }
 
         return view('certificate', [
@@ -93,7 +93,7 @@ class CertificateService
             'course_name' => $course->title,
             'date' => $completed->created_at->format('Y-m-d'),
             'teacher_name'   => $course->teacher->username,
-            'verification_url' => 'http://localhost:8000/api/certificate/verify/' . $courseId . '/' . $userId,
+            'verification_url' =>$request->getSchemeAndHttpHost().'/api/certificate/verify/' . $courseId . '/' . $userId,
         ]);
     }
 }
