@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Http\Resources\CourseDetailsResource;
 use App\Http\Resources\CourseResource;
 use App\Http\Resources\LessonResource;
+use App\Jobs\NotificationJob;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\SearchHistory;
@@ -286,8 +287,8 @@ class CourseService
             "Your course \"$course->title\" was reviewed and rejected. Please make the necessary changes and resubmit" :
             "Your course \"$course->title\" was reviewed and approved. It's now live on the platform.";
 
-        $notification = $this->notificationService->send(
-            $course->teacher,
+        NotificationJob::dispatch(
+            collect([$course->teacher]),
             'course_review',
             'NEXORA Academy–Course review',
             $message,
@@ -296,17 +297,16 @@ class CourseService
 
         if($request->approval_status == 'approved'){
 
-            $students =User::whereBetween('id', [11, 30])->get();
+            $students = $course->teacher->followers;
 
-            foreach ($students as $student) {
-                $notification = $this->notificationService->send(
-                    $student,
-                    'new_course',
-                    'NEXORA Academy–New Course ',
-                    $course->teacher->username." has added new course: $course->title.",
-                    $course->id
-                );
-            }
+            NotificationJob::dispatch(
+                $students,
+                'new_course',
+                'NEXORA Academy–New Course ',
+                $course->teacher->username." has added new course: $course->title.",
+                $course->id
+            );
+
         }
 
 

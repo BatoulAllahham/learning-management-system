@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Http\Resources\CourseResource;
 use App\Http\Resources\PaymentsResource;
+use App\Jobs\NotificationJob;
 use App\Models\Commission;
 use App\Models\CompletedCourse;
 use App\Models\Course;
@@ -36,7 +37,16 @@ class SubscriptionService
             ];
         }
 
-        if($request->method_payment == 'points' && !$course->is_free){
+        if($course->is_free){
+            auth()->user()->subscribedCourses()->attach($course_id, [
+                'amount' => 0,
+                'teacher_earning' => 0,
+                'platform_earning' => 0,
+                'subscribed_at' => now(),
+            ]);
+        }
+
+        else if($request->method_payment == 'points' && !$course->is_free){
             $courses_id = auth()->user()->subscriptions()
                 ->where('platform_earning', '<', 0)->pluck('course_id')->toArray();
 
@@ -82,10 +92,18 @@ class SubscriptionService
 
             return [
                 'data' => ['clientSecret' => $paymentIntent->client_secret],
-                'message' => 'Payment gateway has been created successfully',
+                'message' => 'Payment gateway has ben created successfully',
                 'status' => 201
             ];
         }
+
+        NotificationJob::dispatch(
+            collect([$course->teacher]),
+            'new_subscriber',
+            'NEXORA Academy–New subscriber',
+            " New subscriber to ".$course->title." course",
+            $course->id
+        );
 
         return [
             'data' => null,
@@ -177,6 +195,16 @@ class SubscriptionService
                 'platform_earning' => $platformEarning,
                 'subscribed_at' => now(),
             ]);
+
+            $course = Course::query()->where('id',$courseId)->first();
+
+            NotificationJob::dispatch(
+                collect([$course->teacher]),
+                'new_subscriber',
+                'NEXORA Academy–New subscriber',
+                " New subscriber to ".$course->title." course",
+                $course->id
+            );
         }
 
         return true;

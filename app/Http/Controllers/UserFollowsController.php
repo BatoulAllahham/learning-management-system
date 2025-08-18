@@ -6,6 +6,7 @@ use App\Http\Requests\FollowUserRequest;
 use App\Http\Requests\GetUserFollowRequest;
 use App\Http\Requests\UnfollowUserRequest;
 use App\Http\Resources\OuterProfileResource;
+use App\Jobs\NotificationJob;
 use App\Models\User;
 use App\Responses\ApiResponse;
 use Illuminate\Http\Request;
@@ -42,6 +43,14 @@ class UserFollowsController extends Controller
             $followingUser->profile?->increment('following_counter');
             $followedUser->profile?->increment('followers_counter');
         });
+
+        NotificationJob::dispatch(
+            collect([$followedUser]),
+            'new_follower',
+            'NEXORA Academy–New follower',
+            " You have been followed by ".$followingUser->username,
+            $followingUser->id
+        );
 
         return $this->apiResponse(
             null,
