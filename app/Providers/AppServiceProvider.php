@@ -29,9 +29,14 @@ class AppServiceProvider extends ServiceProvider
             'rating.php',
             'notification.php',
         ];
-        foreach ($apiRouteFiles as $routeFile) {
-            Route::prefix('api')->middleware('api')->group(base_path("routes/Api/{$routeFile}"));
-        }
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->group(function () use ($apiRouteFiles) {
+                foreach ($apiRouteFiles as $routeFile) {
+                    require base_path("routes/api/{$routeFile}");
+                }
+            });
     }
 
     /**
