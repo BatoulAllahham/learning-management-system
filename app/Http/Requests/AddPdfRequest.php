@@ -28,8 +28,7 @@ class AddPdfRequest extends FormRequest
         return [
             'lesson_id' => ['required', 'integer', 'exists:lessons,id'],
             'title' => 'required|string|max:255',
-            'pdf_url' => 'required|string|url|max:2048',
-            'image_pdf_url' => 'nullable|string|url|max:2048',
+            'pdf_url' => 'required|url|ends_with:.pdf',
         ];
     }
 
@@ -46,8 +45,6 @@ class AddPdfRequest extends FormRequest
             'pdf_url.required' => 'The PDF URL is required.',
             'pdf_url.string' => 'The PDF URL must be a string.',
             'pdf_url.url' => 'The PDF URL must be a valid link.',
-            'image_pdf_url.string' => 'The image URL must be a string.',
-            'image_pdf_url.url' => 'The image URL must be a valid link.',
         ];
     }
 }

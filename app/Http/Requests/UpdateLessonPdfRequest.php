@@ -29,7 +29,6 @@ class UpdateLessonPdfRequest extends FormRequest
             'lesson_pdf_id' => ['required', 'integer', 'exists:lesson_pdfs,id'],
             'title' => 'sometimes|string|max:255',
             'pdf_url' => 'sometimes|string|url|max:2048',
-            'image_pdf_url' => 'sometimes|nullable|string|url|max:2048',
         ];
     }
     public function messages(): array
@@ -42,8 +41,6 @@ class UpdateLessonPdfRequest extends FormRequest
             'title.max' => 'The PDF title may not be longer than :max characters.',
             'pdf_url.string' => 'The PDF URL must be a string.',
             'pdf_url.url' => 'The PDF URL must be a valid link.',
-            'image_pdf_url.string' => 'The image URL must be a string.',
-            'image_pdf_url.url' => 'The image URL must be a valid link.',
         ];
     }
 }

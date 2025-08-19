@@ -120,7 +120,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::controller(CommentController::class)->group(function () {
         Route::post('/comments', 'storeComment'); //to create a comment or a reply
-        Route::get('/all-comments', 'index');
+        Route::get('/all-comments', 'index');//get all comments for a lesson or a post
         Route::patch('/comments/update', 'updateComment');
         Route::delete('/comments/delete', 'destroy');
     });
