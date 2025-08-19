@@ -29,8 +29,9 @@ class CommentController extends Controller
         }
         $comment = $commentable->comments()->create($validatedData);
         $commentable->increment('comments_count');
+        $comment->load('user.profile','replies.user.profile');
         return $this->apiResponse(
-            null,
+            new CommentResource($comment),
             'Comment created successfully.',
             201
         );
@@ -79,10 +80,10 @@ class CommentController extends Controller
         }
         $validatedData = $updateCommentRequest->except('comment_id');
         $comment->update($validatedData);
-        $comment->load('user');
+        $comment->load('user.profile','replies.user.profile');
 
         return $this->apiResponse(
-            null,
+            new CommentResource($comment),
             'Comment updated successfully.',
             200
         );
