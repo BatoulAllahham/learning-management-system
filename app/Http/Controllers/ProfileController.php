@@ -124,6 +124,9 @@ class ProfileController extends Controller
         $subscribersCourseId =$request->input('subscribers_course_id');
         $ratingsCourseId = $request->input('ratings_course_id');
         $viewsLessonId = $request->input('views_lesson_id');
+        $likesLessonId = $request->input('likes_lesson_id');
+        $likesPostId = $request->input('likes_post_id');
+        $likesCommentId = $request->input('likes_comment_id');
         $teachers = $request->input('teachers');
         $students = $request->input('students');
         $studentsCompletedCourseId = $request->input('students_completed_course_id');
@@ -144,6 +147,18 @@ class ProfileController extends Controller
             })
             ->when($studentsCompletedCourseId, function ($query) use ($studentsCompletedCourseId) {
                 $query->whereHas('completedCourses', fn($query) => $query->where('course_id', $studentsCompletedCourseId));
+            })
+            ->when($likesLessonId, function ($query) use ($likesLessonId) {
+                $query->whereHas('likes', fn($query) => $query->where('likeable_type','App\Models\Lesson')
+                    ->where('likeable_id',$likesLessonId));
+            })
+            ->when($likesPostId, function ($query) use ($likesPostId) {
+                $query->whereHas('likes', fn($query) => $query->where('likeable_type','App\Models\Post')
+                    ->where('likeable_id',$likesPostId));
+            })
+            ->when($likesCommentId, function ($query) use ($likesCommentId) {
+                $query->whereHas('likes', fn($query) => $query->where('likeable_type','App\Models\Comment')
+                    ->where('likeable_id',$likesCommentId));
             })
             ->when($teachers, fn($q) => $q->where('role', 'teacher'))
             ->when($students, fn($q) => $q->where('role', 'student'))
