@@ -28,7 +28,7 @@ class ProfilesResource extends JsonResource
             return ([
                 'id'=>$this->id,
                 'user_id'=>$this->user_id,
-                'user_name' => $this->user->username,
+                'username' => $this->user->username,
                 'email' => $this->user->email,
                 'followers_counter' => $this->user->followers->count(),
                 'posts_count' => $this->user ? $this->user->posts()->count() : 0,
@@ -43,7 +43,7 @@ class ProfilesResource extends JsonResource
             return ([
                 'id'=>$this->id,
                 'user_id'=>$this->user_id,
-                'user_name' => $this->user->username,
+                'username' => $this->user->username,
                 'email' => $this->user->email,
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
@@ -55,7 +55,7 @@ class ProfilesResource extends JsonResource
             return ([
                 'id'=>$this->id,
                 'user_id'=>$this->user_id,
-                'user_name' => $this->user->username,
+                'username' => $this->user->username,
                 'email' => $this->user->email,
                 'followers_counter' => $this->user->followers->count(),
                 'following_counter' => $this->user->followings->count(),
@@ -65,14 +65,13 @@ class ProfilesResource extends JsonResource
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
                 'bio' => $this->bio,
-                'user' => new UserResource($this->whenLoaded('user')),
             ]);
         }
 
         return ([
             'id'=>$this->id,
             'user_id'=>$this->user_id,
-            'user_name' => $this->user->username,
+            'username' => $this->user->username,
             'email' => $this->user->email,
             'followers_counter' => $this->user->followers->count(),
             'following_counter' => $this->user->followings->count(),
