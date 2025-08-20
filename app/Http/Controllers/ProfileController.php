@@ -43,13 +43,17 @@ class ProfileController extends Controller
 
     public function updateProfile(UpdateProfileRequest $updateProfileRequest): JsonResponse
     {
-        $data = [];
         try {
             /** @var User $user */
             $user = auth()->user();
-            $profile = $user->profile();
+            $profile = $user->profile;
+            $user->update($updateProfileRequest->validated());
             $profile->update($updateProfileRequest->validated());
-            return $this->apiResponse($data['data'], $data['message'], $data['status']);
+            return $this->apiResponse(
+                new ProfilesResource($profile),
+                'Updated profile successfully',
+                200
+            );
         } catch (Throwable $throwable) {
             return $this->apiResponse(null, $throwable->getMessage(), 500);
         }

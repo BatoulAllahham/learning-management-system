@@ -22,10 +22,17 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => 'string|required|min:3|regex:/^[\pL\s]+$/u',
+            'username' => 'required|string|regex:/^[\pL]{3,}\s+[\pL]{3,}$/u',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:6|confirmed',
             'fcm_token' => 'required|string'
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'username.regex' => 'The username must consist of exactly two words, and each word must be at least 3 letters long.',
         ];
     }
 

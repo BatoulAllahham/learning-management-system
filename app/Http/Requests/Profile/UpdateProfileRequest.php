@@ -20,6 +20,7 @@ class UpdateProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'username' => 'nullable|string|regex:/^[\pL]{3,}\s+[\pL]{3,}$/u',
             'avatar_url'=> 'string|nullable|url' ,
             'birth_date'=>'date|nullable',
             'bio'=>'string|nullable'
@@ -29,6 +30,7 @@ class UpdateProfileRequest extends FormRequest
     public function messages() : array
     {
         return ([
+            'username.regex' => 'The username must consist of exactly two words, and each word must be at least 3 letters long.',
             'avatar_url.string' =>' The avatar URL must be a string.',
             'avatar_url.url' =>' The avatar URL must be a valid link.',
             'birth_date.date'=>'The birth date must be a valid date format.',
