@@ -23,8 +23,8 @@ class CourseSeeder extends Seeder
             'description' => 'A practical course that introduces you to the fundamentals of PHP programming.',
             'is_free' => false,
             'price' => 49.99,
-            'student_completed_count' => 0,
-            'status' => 'incomplete',
+
+            'is_completed' => false,
             'approval_status' => 'approved',
             'image_url' => 'https://res.cloudinary.com/dqf3h5hcs/image/upload/v1751071735/Screenshot_167_sv4tba.png',
         ]);
@@ -78,8 +78,8 @@ class CourseSeeder extends Seeder
             'description' => 'This Digital Marketing course provides a comprehensive introduction to the world of online marketing. Learn how digital platforms like search engines, social media, and email are used to reach and engage customers effectively. Designed for beginners and professionals alike, this course explores key strategies and tools that make digital marketing the most accessible and powerful form of modern promotion.',
             'is_free' => true,
             'price' => 0,
-            'student_completed_count' => 0,
-            'status' => 'incomplete',
+
+            'is_completed' => false,
             'approval_status' => 'approved',
             'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753299485/Major_s3b7v7.jpg',
         ]);
@@ -107,7 +107,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753299817/Digital_Marketing_Roadmap_2024___How_to_Become_a_Digital_Marketer_in_2024____Roadmap___Simplilearn_720P_HD_r2zhpm.mp4',
                 'video_duration' => 618,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753356226/digitalmarketingroadmap-240702122853-48e66966-thumbnail_yicsmj.webp',
-                'is_free' => true,
+                'is_free' => false,
             ],
             [
                 'title' => 'Digital Marketing Tutorial For Beginners ',
@@ -115,7 +115,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753300349/Marketing_Automation_Tutorial___Digital_Marketing_Tutorial_For_Beginners___Simplilearn_480P_yk1b2f.mp4',
                 'video_duration' => 623,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753356266/hq720_mohkdn.jpg',
-                'is_free' => true,
+                'is_free' => false,
             ],
             [
                 'title' => 'how to generate leads ',
@@ -123,7 +123,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753300448/Lead_Generation_Strategies_In_Digital_Marketing___How_To_Generate_Leads_-_Tips___Tricks__Simplilearn_480P_iiceit.mp4',
                 'video_duration' => 578,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753356273/hq720_1_t3ijgt.jpg',
-                'is_free' => true,
+                'is_free' => false,
             ],
             [
                 'title' => 'how to make a digital marketing resume',
@@ -131,7 +131,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753300569/Digital_Marketing_Specialist_Resume_2024___How_To_Make_A_Digital_Marketing_Resume___Simplilearn_360P_ilizwt.mp4',
                 'video_duration' => 673,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753356288/hq720_2_wi2nzo.jpg',
-                'is_free' => true,
+                'is_free' => false,
             ],
             [
                 'title' => 'blogging for beginners',
@@ -139,9 +139,8 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753300711/How_To_Start_A_Blog_In_2024___Blogging_For_Beginners___Digital_Marketing_Tutorial___Simplilearn_360P_c7rxpb.mp4',
                 'video_duration' => 566,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753356301/hqdefault_ipdqxe.jpg',
-                'is_free' => true,
+                'is_free' => false,
             ],
-
         ];
 
         foreach ($lessons1 as $lesson) {
@@ -157,8 +156,8 @@ class CourseSeeder extends Seeder
             'description' => "'Start your video editing journey with one of the most trusted free Adobe Premiere Pro CC courses available on YouTube, taught in Urdu/Hindi by the popular instructor Imran Ali Dina (GFXMentor). This beginner-friendly course walks you through everything from why video editing matters to a full breakdown of Premiere Pro's interface, tools, and editing workflow.'",
             'is_free' => false,
             'price' => 60,
-            'student_completed_count' => 0,
-            'status' => 'incomplete',
+
+            'is_completed' => false,
             'approval_status' => 'approved',
             'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753358291/download_lqel05.jpg',
         ]);
@@ -170,7 +169,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753358795/Before_you_Start_Learning_Adobe_Premiere_Pro_CC_Class_1_-_Urdu___Hindi_480P_ohhvqb.mp4',
                 'video_duration' => 1340,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753358825/maxresdefault_kmiuxg.jpg',
-                'is_free' => false,
+                'is_free' => true,
             ],
             [
                 'title' => 'Video Details & Project Window',
@@ -212,8 +211,6 @@ class CourseSeeder extends Seeder
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753360028/hq720_pcnp8m.jpg',
                 'is_free' => false,
             ],
-
-
         ];
 
         foreach ($lessons2 as $lesson) {
@@ -229,8 +226,8 @@ class CourseSeeder extends Seeder
             'description' => "'Hey gang, in this full React tutorial series, I'll take you from novice to ninja. We'll cover all the basics - what React is, setting up, components & routing - before diving into state management, async code, built-in hooks & custom hooks too.'",
             'is_free' => false,
             'price' => 100,
-            'student_completed_count' => 0,
-            'status' => 'incomplete',
+
+            'is_completed' => false,
             'approval_status' => 'approved',
             'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753360346/1750823627870_flpwso.jpg',
         ]);
@@ -242,7 +239,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753361094/Full_React_Tutorial__1_-_Introduction_480P_vzys0v.mp4',
                 'video_duration' => 366,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753361209/maxresdefault_jb7e2n.jpg',
-                'is_free' => false,
+                'is_free' => true,
             ],
             [
                 'title' => 'Creating a React Application',
@@ -284,9 +281,6 @@ class CourseSeeder extends Seeder
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753362836/hqdefault_3_hvxlsi.jpg',
                 'is_free' => false,
             ],
-
-
-
         ];
 
         foreach ($lessons3 as $lesson) {
@@ -302,8 +296,8 @@ class CourseSeeder extends Seeder
             'description' => "'Welcome to the Tailwind CSS Tutorial, where you'll learn how to build beautiful, responsive websites using Tailwind CSS — a utility-first CSS framework. This tutorial covers everything from installation and setup to creating custom designs using Tailwind’s powerful utility classes. Whether you're a beginner or coming from traditional CSS, this guide will help you speed up your workflow and create clean, modern UIs with ease.'",
             'is_free' => false,
             'price' => 70,
-            'student_completed_count' => 0,
-            'status' => 'incomplete',
+
+            'is_completed' => false,
             'approval_status' => 'approved',
             'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753520900/tailwindcss-1633184775_jtfzab.webp',
         ]);
@@ -315,7 +309,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753367435/Tailwind_CSS_Tutorial__1_-_Intro___Setup_480P_ii54ns.mp4',
                 'video_duration' => 820,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753367516/maxresdefault_dcotkn.jpg',
-                'is_free' => false,
+                'is_free' => true,
             ],
             [
                 'title' => 'HTML',
@@ -357,9 +351,6 @@ class CourseSeeder extends Seeder
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753369349/hqdefault_zubj4w.jpg',
                 'is_free' => false,
             ],
-
-
-
         ];
 
         foreach ($lessons4 as $lesson) {
@@ -368,6 +359,7 @@ class CourseSeeder extends Seeder
 
         // course 5
         $course5 = Course::create([
+
             'teacher_id' => 10,
             'category_id' => 2,
             'title' => 'Bootstrap 5 Tutorial',
@@ -375,8 +367,8 @@ class CourseSeeder extends Seeder
             'description' => "'Welcome to the Bootstrap 5 Tutorial – a complete guide to building modern, responsive websites using the latest version of the world’s most popular front-end framework. Whether you're a beginner or upgrading from Bootstrap 4, this course will teach you how to use Bootstrap 5’s powerful components, grid system, utilities, and responsive features to build clean and mobile-friendly web pages.'",
             'is_free' => false,
             'price' => 50,
-            'student_completed_count' => 0,
-            'status' => 'incomplete',
+
+            'is_completed' => false,
             'approval_status' => 'approved',
             'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753384871/lets-talk-about-bootstrap_ocjedt.png',
         ]);
@@ -388,7 +380,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753426030/Bootstrap_5_Crash_Course_Tutorial__1_-_Intro___Setup_480P_lpmfyg.mp4',
                 'video_duration' => 427,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753426718/maxresdefault_xxzo7z.jpg',
-                'is_free' => false,
+                'is_free' => true,
             ],
             [
                 'title' => 'Bootstrap 5 New Features',
@@ -396,7 +388,7 @@ class CourseSeeder extends Seeder
                 'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753426774/Bootstrap_5_Crash_Course_Tutorial__2_-_Bootstrap_5_New_Features_480P_nvjfu4.mp4',
                 'video_duration' => 205,
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753426815/hq720_lc1sah.jpg',
-                'is_free' => false,
+                'is_free' => true,
             ],
             [
                 'title' => 'Colours & Typography',
@@ -542,13 +534,1093 @@ class CourseSeeder extends Seeder
                 'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753428334/maxresdefault_14_ioht45.jpg',
                 'is_free' => false,
             ],
-
-
-
         ];
 
         foreach ($lessons5 as $lesson) {
             Lesson::create(array_merge($lesson, ['course_id' => $course5->id]));
+        }
+
+        // course 6
+        $course6 = Course::create([
+            'teacher_id' => 3,
+            'category_id' => 2,
+            'title' => 'SASS Tutorial',
+            'requirements_to_start' => 'Basic HTML/CSS, CSS concepts (box model, flexbox), command line basics, code editor, Node.js/npm for SASS, and understanding folder structure. Git knowledge is a plus.',
+            'description' => "'Learn how to use SASS to write cleaner, reusable, and modular CSS. In this hands-on course, you'll build your own custom CSS library using powerful SASS features like variables, nesting, mixins, and partials. By the end, you’ll understand how to organize scalable stylesheets and create a maintainable front-end codebase ready for any project.'",
+            'is_free' => true,
+            'price' => 0,
+
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753467997/dS3YxpCOTR6YQriTs3po_complete-sass-cover_yvlxqj.png',
+        ]);
+
+        $lessons6 = [
+            [
+                'title' => 'Introduction',
+                'description' => " Hey gang, in this SASS tutorial series you'll learn how to make your own CSS library with SASS. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753467228/SASS_Tutorial_build_your_own_CSS_library__1_-_Introduction_480P_y3qcxe.mp4',
+                'video_duration' => 278,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716339/maxresdefault_dxbakg.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Compiling SASS',
+                'description' => " In this second video of the SASS tutorial series, we dive into compiling SASS into CSS. Learn how to set up your development environment, install SASS, and use the SASS compiler to convert .scss files into browser-ready .css. Whether you're building a custom CSS library or just want to streamline your stylesheets, this step-by-step guide will help you master the fundamentals of SASS compilation.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753467326/SASS_Tutorial_build_your_own_CSS_library__2_-_Compiling_SASS_480P_720P_HD_vvd87w.mp4',
+                'video_duration' => 961,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716361/hq720_ei5bqn.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Variables',
+                'description' => " Hey gang, in this SASS tutorial we'll learn about SASS variables. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753467471/SASS_Tutorial_build_your_own_CSS_library__3_-_Variables_480P_720P_HD_nq6di3.mp4',
+                'video_duration' => 481,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716392/hqdefault_kjdxcg.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Partials & @import',
+                'description' => " Hey gang, in this SASS tutorial you'll learn how to use partials to organize our code using the @import rule. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753467572/SASS_Tutorial_build_your_own_CSS_library__4_-_Partials____import_480P_720P_HD_mieqqv.mp4',
+                'video_duration' => 275,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716412/hq720_7_jmiqv4.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Project Structure',
+                'description' => " In this SASS tutorial we'll start work on the CSS library by mapping out our project structure. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753467674/SASS_Tutorial_build_your_own_CSS_library__5_-_Project_Structure_480P_720P_HD_wsm5ul.mp4',
+                'video_duration' => 416,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716442/maxresdefault_1_l63gi2.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Nested Rules',
+                'description' => " Hey gang, in this SASS tutorial we'll take a look at nested rules. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753467741/SASS_Tutorial_build_your_own_CSS_library__6_-_Nested_Rules_480P_720P_HD_d6z80a.mp4',
+                'video_duration' => 461,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716461/maxresdefault_2_xcenzf.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Using Math',
+                'description' => " Hey Gang, in this SASS tutorial we'll see how to use math to calculate CSS property values. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753467840/SASS_Tutorial_build_your_own_CSS_library__7_-_Using_Math_480P_720P_HD_haihep.mp4',
+                'video_duration' => 391,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716475/hq720_1_by37pe.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Maps',
+                'description' => "Hey gang, in this SASS tutorial we'll be talking a look at maps and how we can use them to group together several values.  ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753467947/SASS_Tutorial_build_your_own_CSS_library__8_-_Maps_480P_720P_HD_jcgose.mp4',
+                'video_duration' => 418,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716525/hq720_3_icenfz.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Loops',
+                'description' => "In this SASS tutorial you'll learn how to use loops to generate CSS classes.  ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753472055/SASS_Tutorial_build_your_own_CSS_library__9_-_Loops_480P_720P_HD_isiova.mp4',
+                'video_duration' => 682,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716551/hq720_4_ss3k75.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Conditionals (@if)',
+                'description' => " Hey gang, you'll learn about conditionals (if checks) & how to use them in this SASS tutorial. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753472100/SASS_Tutorial_build_your_own_CSS_library__10_-_Conditionals__if_480P_720P_HD_ogfnbv.mp4',
+                'video_duration' => 267,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716580/hqdefault_1_ovpb9m.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Parent Selectors',
+                'description' => " Hey gang, in this SASS tutorial we'll be taking a look at parent selectors. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753472156/SASS_Tutorial_build_your_own_CSS_library__11_-_Parent_Selectors_480P_720P_HD_rvomgl.mp4',
+                'video_duration' => 313,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716585/images_cmztpn.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Mixins',
+                'description' => "Hey gang, in this SASS tutorial we'll learn how to use mixins to reuse a collection of css properties in other rules.  ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753472248/SASS_Tutorial_build_your_own_CSS_library__12_-_Mixins_480P_720P_HD_bmheqh.mp4',
+                'video_duration' => 718,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716593/maxresdefault_3_ifsd1v.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Functions',
+                'description' => " Hey gang, in this SASS tutorial you'll learn how to use SASS functions. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753472327/SASS_Tutorial_build_your_own_CSS_library__13_-_Functions_480P_720P_HD_q4ishm.mp4',
+                'video_duration' => 353,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716600/maxresdefault_4_qorje2.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Making Utility Classes',
+                'description' => " In episode 14 of the SASS tutorial series, we focus on creating utility classes to build a flexible and reusable CSS library. Utility classes let you apply common styles like margin, padding, text alignment, and more — directly in your HTML — for faster development and better consistency.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753472474/SASS_Tutorial_build_your_own_CSS_library__14_-_Making_Utility_Classes_480P_720P_HD_ecrulh.mp4',
+                'video_duration' => 849,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716609/maxresdefault_5_tu9tdc.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Media Queries',
+                'description' => " Hey gang, in this SASS tutorial you'll learn about breakpoints & responsive styles using media queries & mixins. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753472565/SASS_Tutorial_build_your_own_CSS_library__15_-_Media_Queries_480P_720P_HD_uhafme.mp4',
+                'video_duration' => 581,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716615/mqdefault_hekzhw.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Making a Grid System (part 1)',
+                'description' => " Hey gang, in this SASS tutorial we'll start to use our media queries to make a simple grid system. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753719073/SASS_Tutorial_build_your_own_CSS_library__16_-_Making_a_Grid_System_part_1_480P_720P_HD_bepxot.mp4',
+                'video_duration' => 890,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716620/hq720_5_q6gutd.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Making a Grid System (part 2)',
+                'description' => " Hey gang, in this SASS tutorial we'll carry on with our grid system. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753719761/SASS_Tutorial_build_your_own_CSS_library__17_-_Making_a_Grid_System_part_2_480P_720P_HD_cdgpyw.mp4',
+                'video_duration' => 548,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716624/images_1_fwmsrv.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Using @extend',
+                'description' => " Hey gang, in this SASS tutorial you'll learn how to use the @extend rule. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753719878/SASS_Tutorial_build_your_own_CSS_library__18_-_Using__extend_480P_720P_HD_p1s8jw.mp4',
+                'video_duration' => 635,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716631/maxresdefault_6_z4fqxx.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Using the CSS Library',
+                'description' => " Hey gang, in this video we'll have a little go at using the CSS library that we have so far. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753719919/SASS_Tutorial_build_your_own_CSS_library__19_-_Using_the_CSS_Library_480P_360P_t47uvk.mp4',
+                'video_duration' => 607,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716637/hq720_6_epjder.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Purging CSS',
+                'description' => " Hey gang, in this SASS tutorial I'll show you how you can purge any unused CSS from the final compiled CSS file. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753720106/SASS_Tutorial_build_your_own_CSS_library__20_-_Purging_CSS_480P_360P_ezeycs.mp4',
+                'video_duration' => 382,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716645/maxresdefault_7_fmlmxv.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Customizing the Library',
+                'description' => " Hey gang, in this SASS tutorial I'll show you how to customize the library theme colours and variables. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753720211/SASS_Tutorial_build_your_own_CSS_library__21_-_Customizing_the_Library_480P_360P_nnlr84.mp4',
+                'video_duration' => 479,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716649/maxresdefault_8_gaasmt.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Extending the Library Yourself',
+                'description' => " In episode 22 of the SASS tutorial series, you'll learn how to extend your CSS library by adding your own custom components, utilities, and design tokens. This video is all about making the library truly yours — scalable, modular, and tailored to your project needs.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753720326/SASS_Tutorial_build_your_own_CSS_library__22_-_Extending_the_Library_Yourself_480P_720P_HD_dcl786.mp4',
+                'video_duration' => 225,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753716652/maxresdefault_9_gywico.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons6 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course6->id]));
+        }
+
+
+
+        // course 7
+        $course7 = Course::create([
+            'teacher_id' => 10,
+            'category_id' => 2,
+            'title' => 'Getting started with Sass',
+            'requirements_to_start' => 'Basic Knowledge: HTML & CSS , Basic terminal/command line use',
+            'description' => 'All the videos in this series look at getting up and running use Dart Sass, including the module system, @forward, @use, and more.',
+            'is_free' => false,
+            'price' => 40,
+
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753799069/TTgVoW3Q5WPkMBHi2VD59Q_kqueja.jpg',
+        ]);
+
+        $lessons7 = [
+            [
+                'title' => 'Sass with auto-refresh (and more) made easy',
+                'description' => " Wanting to start using Sass, but the command line stuff seems scary? Thanks to Parcel, we can get it all up and running pretty painlessly. We will be diving into the command line here, but we're keeping it really easy! ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753798971/Sass_with_auto-refresh_and_more_made_easy_480P_720P_HD_bkizrb.mp4',
+                'video_duration' => 1065,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753799520/maxresdefault_1_qcn7ug.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Get your stylesheets more organized with Sass partials',
+                'description' => " In this video, learn how to organize your CSS using Sass partials — a powerful feature that helps you break your styles into smaller, manageable files. Say goodbye to messy, monolithic stylesheets and hello to clean, modular code!",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753799797/Get_your_stylesheets_more_organized_with_Sass_partials_480P_720P_HD_arcdtr.mp4',
+                'video_duration' => 439,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753799811/hq720_urqmqc.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Stop using @import with Sass | @use and @forward explained',
+                'description' => " The use of @import has been deprecated in Sass for quite a while now, but a lot of people still use it. In this video, I take a quick look at the replacements you should be using instead, @use and @forward. I just scratch the surface in this one, but it should be enough to get you started!",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753800493/Stop_using__import_with_Sass____use_and__forward_explained_480P_sznldr.mp4',
+                'video_duration' => 793,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753800512/maxresdefault_mttdmn.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => '5 Sass features that make it better than vanilla CSS',
+                'description' => " A look at nesting, including the parent selector (&), and nesting media queries, as well as mixins, partials, functions, loops, and more. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753801203/5_Sass_features_that_make_it_better_than_vanilla_CSS_480P_720P_HD_fyq3sd.mp4',
+                'video_duration' => 1709,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753847047/maxresdefault_2_rytpwd.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Generate custom props & utility classes with Sass',
+                'description' => " In this video, you'll learn how to generate custom CSS properties and utility classes using Sass to speed up your workflow and create a flexible design system. Automate repetitive code and make your styles more scalable with Sass features like maps, loops, and mixins.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753847135/Generate_custom_props___utility_classes_with_Sass_480P_720P_HD_hfmiz2.mp4',
+                'video_duration' => 1019,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753847174/maxresdefault_3_fa6r7f.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => '5 tips to learn Sass quickly',
+                'description' => " Want to master Sass fast? In this video, discover 5 practical tips to learn Sass more efficiently and start writing smarter, cleaner CSS in no time. Whether you're just getting started or looking to level up your skills, these tips will help you get comfortable with Sass quickly.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753847367/5_tips_to_learn_Sass_quickly_480P_720P_HD_wwcztp.mp4',
+                'video_duration' => 609,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753847379/hqdefault_wzgcyn.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons7 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course7->id]));
+        }
+
+
+
+        // course 8
+        $course8 = Course::create([
+            'teacher_id' => 3,
+            'category_id' => 2,
+            'title' => 'JavaScript Tutorials for Beginners in Hindi',
+            'requirements_to_start' => 'Basic Understanding of HTML/CSS (optional, but helpful) , Know what are: HTML tags like <h1>, <p>, <a>, etc. CSS styling like color, font-size, margin, etc.',
+            'description' => 'You will learn what JavaScript is, how it works in web browsers, and how it’s used to make websites dynamic and user-friendly. Every concept is explained in simple Hindi language, with practical examples and live coding',
+            'is_free' => false,
+            'price' => 40,
+
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753847895/4e29570a-bb6f-4e23-9065-c8d594ab99a9_pocs2i.jpg',
+        ]);
+
+        $lessons8 = [
+            [
+                'title' => 'Introduction to JavaScript + Setup ',
+                'description' => " In this video, we’ll cover the Introduction to JavaScript and walk you through the basic setup you need to start coding right away. Whether you’re a beginner or someone transitioning into web development, this video is your perfect starting point.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753848327/Introduction_to_JavaScript_Setup___JavaScript_Tutorial_in_Hindi__1_480P_npc55f.mp4',
+                'video_duration' => 826,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753848435/hqdefault_mob4vr.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Variables in JavaScript',
+                'description' => " In this video, you’ll learn all about Variables in JavaScript — one of the most fundamental building blocks in any programming language. We’ll explain what variables are, how to use them, and the differences between var, let, and const — all in simple Hindi with clear coding examples.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753848634/Variables_in_JavaScript___JavaScript_Tutorial_in_Hindi__2_480P_byvlgq.mp4',
+                'video_duration' => 814,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753848841/maxresdefault_retven.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'const, let and var in JavaScript',
+                'description' =>  "In this video, we’ll focus on one of the most commonly asked and misunderstood topics in JavaScript — the difference between var, let, and const. Understanding how variable declarations work in JavaScript is crucial to avoiding bugs and writing clean, efficient code.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753849080/const__let_and_var_in_JavaScript___JavaScript_Tutorial_in_Hindi__3_480P_b94vze.mp4',
+                'video_duration' => 778,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753849112/maxresdefault_1_xxjwhe.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Primitives and Objects in JavaScript',
+                'description' => "In this video, we will explore one of the core concepts of JavaScript: Primitives vs Objects.JavaScript has two main categories of data types — Primitive values and Objects. Understanding the difference between these is essential to mastering how JavaScript stores, compares, and manipulates data.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753849185/Primitives_and_Objects_in_JavaScript___JavaScript_Tutorial_in_Hindi__4_480P_i09a1w.mp4',
+                'video_duration' => 692,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753849247/hqdefault_1_qqbbef.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'JavaScript Chapter 1 - Practice Set',
+                'description' => "In this video, we’ll tackle a Practice Set based on Chapter 1 — covering everything you've learned so far about JavaScript basics.This hands-on coding session is designed to help you strengthen your fundamentals like variables, data types, var, let, const, and primitive vs object data types.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753849438/JavaScript_Chapter_1_-_Practice_Set___JavaScript_Tutorial_in_Hindi__5_480P_nfzmmn.mp4',
+                'video_duration' => 745,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753849549/maxresdefault_2_fpjvss.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'JavaScript Operators and Expressions',
+                'description' => "In this video, we’ll cover an essential topic in JavaScript programming — Operators and Expressions.Operators are the core of any programming logic. You’ll learn how JavaScript handles different types of operations, from basic arithmetic to comparisons and logical decisions.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753849725/JavaScript_Operators_and_Expressions___JavaScript_Tutorial_in_Hindi__6_480P_ljda0s.mp4',
+                'video_duration' => 1406,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753849741/maxresdefault_3_kst8vy.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons8 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course8->id]));
+        }
+
+
+        // course 9
+        $course9 = Course::create([
+            'teacher_id' => 10,
+            'category_id' => 2,
+            'title' => 'Typescript Tutorial for Beginners in Hindi',
+            'requirements_to_start' => 'Basic knowledge of JavaScript (variables, functions, objects) , Familiarity with HTML and CSS (optional but helpful) , Basic understanding of programming concepts (like variables, data types)',
+            'description' => 'Learn TypeScript, a JavaScript superset that adds static typing to catch errors early and write better, more reliable code. Ideal for beginners and JavaScript developers.',
+            'is_free' => false,
+            'price' => 60,
+
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753850489/3339f6c27e55de8125e406fc55a4f793_sx9uox.jpg',
+        ]);
+
+        $lessons9 = [
+            [
+                'title' => 'Introduction to Typescript with Advantages & Disadvantages',
+                'description' => " Welcome to our Typescript tutorial series for beginners in Hindi! In our first video, We will see a comprehensive introduction to Typescript along with its advantages and disadvantages.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753850545/Typescript_Tutorial_in_Hindi__1__Introduction_to_Typescript_with_Advantages___Disadvantages_480P_ewparx.mp4',
+                'video_duration' => 647,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753850669/hq720_qonjzy.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Prerequisites, Installation and First Program in Typescript',
+                'description' => " Welcome to Part 2 of our TypeScript tutorial series! In this video, we'll guide you through the installation process for TypeScript, show you how to set up your very first TypeScript project, and demonstrate how to run a TypeScript code file",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753851260/TypeScript_Tutorial_in_Hindi__2__Prerequisites__Installation_and_First_Program_in_Typescript_480P_qsrjqf.mp4',
+                'video_duration' => 679,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753851405/hqdefault_aj4yl2.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Code Deep Dive, Error Handling & TS Config',
+                'description' => " Welcome, Dive deep into TypeScript as we explore code examples, error handling techniques, and the TypeScript configuration file in this comprehensive tutorial. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753851474/TypeScript_Tutorial_in_Hindi__3__Deep_Dive_into_TS_Code__Catching_Errors___Solving___TS_Config_File_480P_lhtczs.mp4',
+                'video_duration' => 772,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753851644/hqdefault_1_bjy5xb.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Mastering Type Annotations in TS with Practical Examples and In-depth Q&A',
+                'description' => " Enhance your TypeScript skills with our comprehensive video tutorial on type annotations. Discover practical examples and learn the best practices for utilizing type annotations effectively. From variable annotations to function parameters and return types, we cover it all.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753851794/Typescript_Tutorial__4__Mastering_Type_Annotations_in_TS_with_Practical_Examples_and_In-depth_Q_A_480P_m6d2k8.mp4',
+                'video_duration' => 1480,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753851858/hqdefault_2_jvfby1.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Typescript Boolean and Bigint Types with Practical Examples',
+                'description' => " Throughout the tutorial, we highlight important considerations and limitations when working with Bigint values in Typescript, ensuring you have a comprehensive understanding of their implications.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753851988/_5__Typescript_Boolean_and_Bigint_Types_with_Practical_Examples_Typescript_Tutorial_in_Hindi_480P_feqbyy.mp4',
+                'video_duration' => 1059,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753852128/hqdefault_3_eesdyk.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Differences ANY vs UNKOWN Types with Practical Examples',
+                'description' => " In this TypeScript tutorial, we will dive into the differences between the any and unknown types in TypeScript. Understanding these differences is crucial for writing robust and type-safe code.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753852230/Typescript_Tutorial__6__Differences_ANY_vs_UNKOWN_Types_with_Practical_Examples_480P_zmxz8w.mp4',
+                'video_duration' => 822,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753852297/maxresdefault_yuykjr.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons9 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course9->id]));
+        }
+
+
+
+        // course 10
+        $course10 = Course::create([
+            'teacher_id' => 3,
+            'category_id' => 2,
+            'title' => 'Chakra UI Tutorial',
+            'requirements_to_start' => 'Basic knowledge of React and JavaScript/TypeScript',
+            'description' => "'Welcome to this Chakra UI tutorial in Hindi!  In this video, you'll learn how to get started with Chakra UI — a powerful, accessible, and customizable component library for React.'",
+            'is_free' => false,
+            'price' => 80,
+
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853750/https___dev-to-uploads.s3.amazonaws.com_uploads_articles_vyqalkjqgs6hiud7ogxf_wsxi2w.webp',
+        ]);
+
+        $lessons10 = [
+            [
+                'title' => 'Introduction & Chakra UI Setup',
+                'description' => " In this series, you'll learn all about Chakra UI - a component library for React - and how to use it in your own React applications. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753853897/Chakra_UI_Crash_Course__1_-_Introduction___Chakra_UI_Setup_480P_s6dluk.mp4',
+                'video_duration' => 580,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853782/maxresdefault_t73cxr.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => ' Components & Style Props',
+                'description' => " Learn how to use some of the basic Chakra components & how to style them using style props.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854049/Chakra_UI_Crash_Course__2_-_Components___Style_Props_720P_HD_lelkjq.mp4',
+                'video_duration' => 881,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853787/hq720_nbtluy.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Flex Layouts',
+                'description' => " In this lesson you'll learn how to use the Flex component to create flexbox layouts using Chakra UI. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753853948/Chakra_UI_Crash_Course__3_-_Flex_Layouts_720P_HD_auazme.mp4',
+                'video_duration' => 713,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853795/hqdefault_setjxc.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Grid Layouts',
+                'description' => " In this lesson we'll take a look at two components Chakra gives us to make grid layouts - Grid & SimpleGrid. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753853911/Chakra_UI_Crash_Course__4_-_Grid_Layouts_720P_HD_szmign.mp4',
+                'video_duration' => 680,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853806/maxresdefault_1_t5h7dy.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Responsive Styles',
+                'description' => " In this lesson we'll take a look at how to apply some responsive styles in Chakra UI. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854001/Chakra_UI_Crash_Course__5_-_Responsive_Styles_720P_HD_yij5zz.mp4',
+                'video_duration' => 448,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853813/maxresdefault_2_vdxuje.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Lists & List Icons',
+                'description' => " In this video, we explore how to create beautiful and accessible lists using Chakra UI in React. You’ll learn how to use the List, ListItem, and ListIcon components to create feature-rich UI elements with ease.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854038/Chakra_UI_Crash_Course__6_-_Lists___List_Icons_720P_HD_ypbjfk.mp4',
+                'video_duration' => 419,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853823/maxresdefault_3_fwl6ih.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Card Component',
+                'description' => " In this Chakra UI lesson we'll use the Card Component to make a list of tasks on the dashboard page. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854174/Chakra_UI_Crash_Course__7_-_Card_Component_720P_HD_czpw9g.mp4',
+                'video_duration' => 989,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853835/maxresdefault_4_pxkjlo.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Tabs Component',
+                'description' => " In this video, you'll learn how to use the Tabs component in Chakra UI to create clean, interactive tabbed interfaces in your React application. Chakra UI makes it super easy to build accessible and responsive tabs with minimal code",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854050/Chakra_UI_Crash_Course__8_-_Tabs_Component_720P_HD_a3amii.mp4',
+                'video_duration' => 387,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853834/maxresdefault_5_b5d2tf.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Form Fields',
+                'description' => " In this Chakra UI lesson we'll take a look at some of the form field components & how to use them inside a form. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854202/Chakra_UI_Crash_Course__9_-_Form_Fields_720P_HD_htwbuh.mp4',
+                'video_duration' => 704,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853849/maxresdefault_6_b0v3vv.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Toast Component',
+                'description' => " In this video, you’ll learn how to use the Toast component in Chakra UI to display beautiful and customizable notifications in your React app. Toasts are perfect for showing success messages, errors, warnings, or any user feedback.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854183/Chakra_UI_Crash_Course__10_-_Toast_Component_720P_HD_fh63hl.mp4',
+                'video_duration' => 310,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853848/hqdefault_1_nbb2ma.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Avatars',
+                'description' => "In this lesson, we'll take a look at how to use the Avatar component in Chakra UI.  ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854109/Chakra_UI_Crash_Course__11_-_Avatars_720P_HD_czapph.mp4',
+                'video_duration' => 314,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853850/maxresdefault_7_k49awe.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Customizing the Theme',
+                'description' => " Hey all, in this last Chakra UI tutorial we'll look at how we can customize the default theme values (things like fonts, sizes, colours, etc). ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1753854212/Chakra_UI_Crash_Course__12_-_Customizing_the_Theme_720P_HD_hyt06r.mp4',
+                'video_duration' => 404,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1753853849/hq720_1_tkr26a.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons10 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course10->id]));
+        }
+
+        // course 11
+        $course11 = Course::create([
+            'teacher_id' => 5,
+            'category_id' => 5,
+            'title' => 'Beginners guide to Graphic Design | 45 Episode FREE Series',
+            'requirements_to_start' => 'Basic computer skills , Any design tool: Canva, Photopea, Figma, or Adobe apps , No prior design experience needed!',
+            'description' => 'Welcome to this beginners guide series to Graphic Design.Join me as I discuss a series of graphic design topics.From what graphic design is, Skills to be a graphic designer, Design theory, Education you need, equipment you need, to the graphic design portfolio and interview advice, this series is for anyone at any level.',
+            'is_free' => true,
+            'price' => 0,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021879/mini_magick20190129-23060-1ustubt2_thjqhe.png',
+        ]);
+
+        $lessons11 = [
+            [
+                'title' => 'Beginners Guide to Graphic Design',
+                'description' => " Welcome to this beginners guide series to Graphic Design. If you're interested in Graphic Design and considering becoming a graphic designer then join me as I discuss a series of graphic design topics across 45 episodes.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021924/Beginners_Guide_to_Graphic_Design___45_Episode_FREE_Series_480P_t41een.mp4',
+                'video_duration' => 210,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/hqdefault_dotpjq.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'What is Graphic Design?',
+                'description' => " In this video I am going to attempt to answer this question and give you my take on it from my experience. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021930/What_is_Graphic_Design__Ep1_45_Beginners_Guide_to_Graphic_Design_480P_f2c5qb.mp4',
+                'video_duration' => 407,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/default_uflkhg.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '‘Line’ Visual element of Graphic Design ',
+                'description' => " In this video I am going to discuss the first key visual element, and discuss ‘Line’ as a visual element in Graphic design. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021942/_Line__Visual_element_of_Graphic_Design___Design_theory_Ep2_45_Beginners_guide_to_Graphic_Design_480P_kr2wfe.mp4',
+                'video_duration' => 462,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021879/hqdefault_1_bwoj5o.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '‘Colour’ Visual element of Graphic Design',
+                'description' => " In this video I am going to discuss the second key visual element, and discuss ‘Colour’ as a visual element in Graphic design. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021945/_Colour__Visual_element_of_Graphic_Design___Design_theory_Ep3_45_Beginners_guide_to_Graphic_Design_480P_vnlfua.mp4',
+                'video_duration' => 443,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/hq720_uwt0ni.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '‘Shape’ Visual element of Graphic Design',
+                'description' => " In this video I am going to discuss the third key visual element, and discuss ‘Shape’ as a visual element in Graphic Design. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021936/_Shape__Visual_element_of_Graphic_Design___Design_theory_Ep4_45_Beginners_guide_to_Graphic_Design_480P_hfpgcd.mp4',
+                'video_duration' => 562,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/sddefault_ezzp2p.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '‘Texture’ Visual element of Graphic Design',
+                'description' => " In this video I am going to discuss the fourth key visual element, and discuss ‘Texture’ as a visual element in Graphic Design. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754021942/_Texture__Visual_element_of_Graphic_Design_Ep5_45_Beginners_guide_to_Graphic_Design_480P_zgwu3n.mp4',
+                'video_duration' => 378,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754021878/hqdefault_2_nxdwdy.jpg',
+                'is_free' => true,
+            ],
+
+        ];
+
+        foreach ($lessons11 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course11->id]));
+        }
+
+
+        // course 12
+        $course12 = Course::create([
+            'teacher_id' => 4,
+            'category_id' => 3,
+            'title' => 'Dart Crash Course',
+            'requirements_to_start' => 'Basic Programming Knowledge (Optional but Helpful) , Variables and data types , Loops and conditionals , Functions and basic OOP concepts (classes, objects)',
+            'description' => 'A fast-paced introduction to Dart — Google’s modern, object-oriented language used in Flutter. Perfect for beginners or developers looking to learn Dart quickly.',
+            'is_free' => false,
+            'price' => 80,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068647/featured_bjokyt.png',
+        ]);
+
+        $lessons12 = [
+            [
+                'title' => 'What is Dart?',
+                'description' => " Learn what Dart is, why it was created by Google, and where it’s used today — especially in Flutter development.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754069152/Dart_Crash_Course__1_-_What_is_Dart__480P__1_eotjkt.mp4',
+                'video_duration' => 338,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/mqdefault_hkykoq.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Dart Basics',
+                'description' =>  "Get hands-on with the core building blocks of Dart. Learn how to write basic code using variables, data types, functions, and control flow.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754069410/Dart_Crash_Course__2_-_Dart_Basics_480P_rqdizd.mp4',
+                'video_duration' => 694,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068947/hqdefault_lmmtza.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Type Annotations',
+                'description' => " Learn how Dart uses type annotations to make your code safer and more predictable.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754069635/Dart_Crash_Course__3_-_Type_Annotations_720P_HD_gklqzc.mp4',
+                'video_duration' => 432,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068660/hqdefault_1_dtzgwu.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Functions',
+                'description' => " Understand how functions work in Dart and how to use them to organize and reuse code.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754070030/Dart_Crash_Course__4_-_Functions_720P_HD_odbf8b.mp4',
+                'video_duration' => 547,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068944/hqdefault_2_hzd236.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Lists & Sets',
+                'description' => " Learn how to work with collections in Dart using Lists and Sets to store and manage groups of data.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754070304/Dart_Crash_Course__5_-_Lists___Sets_720P_HD_alqmsg.mp4',
+                'video_duration' => 620,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/maxresdefault_lduudv.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Control Flow',
+                'description' => " Master Dart's control flow tools to make decisions and repeat actions in your programs.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754070917/Dart_Crash_Course__6_-_Control_Flow_720P_HD_g7p4i7.mp4',
+                'video_duration' => 452,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068646/download_tqbqit.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Maps',
+                'description' => " Explore how to use Maps in Dart to store key-value pairs and efficiently organize data.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754071297/Dart_Crash_Course__7_-_Maps_720P_HD_hdbmxg.mp4',
+                'video_duration' => 534,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/download_1_enjbwt.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Classes',
+                'description' => " Learn how to create and use classes in Dart to build reusable, organized, and modular code with object-oriented programming.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754071542/Dart_Crash_Course__8_-_Classes_720P_HD_sk5fas.mp4',
+                'video_duration' => 847,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/download_2_xfcvhs.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Method Overriding',
+                'description' => " Understand how to customize behavior in Dart by overriding methods from a parent class in subclasses.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754071998/Dart_Crash_Course__9_-_Method_Overriding_720P_HD_butphi.mp4',
+                'video_duration' => 395,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068642/download_3_nz5p9s.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Generics',
+                'description' => " Learn how to write flexible, type-safe code using generics in Dart to work with different data types while avoiding duplication.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754072393/Dart_Crash_Course__10_-_Generics_720P_HD_k900tf.mp4',
+                'video_duration' => 487,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068641/maxresdefault_1_mo7nxp.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Async, Await & Futures',
+                'description' => " Dive into asynchronous programming in Dart to handle tasks like I/O and network calls without blocking your app.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754072479/Dart_Crash_Course__11_-_Async__Await___Futures_720P_HD_zxpiqm.mp4',
+                'video_duration' => 500,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068646/download_uejyvk.png',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Fetching Data',
+                'description' => " Learn how to retrieve data from the web or APIs in Dart using asynchronous programming techniques.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754072990/Dart_Crash_Course__12_-_Fetching_Data_720P_HD_ogoh9k.mp4',
+                'video_duration' => 810,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754068643/download_4_woynw1.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons12 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course12->id]));
+        }
+
+
+        // course 13
+        $course13 = Course::create([
+            'teacher_id' => 9,
+            'category_id' => 1,
+            'title' => 'Django Tutorial ',
+            'requirements_to_start' => 'Basic Python knowledge (variables, functions, loops, classes) , Basic HTML/CSS knowledge (for templating and styling) , Familiarity with the command line/terminal',
+            'description' => "'Hey gang, in this Django tutorial series, I'll take you right from the start - installing django and setting up a project, right through to creating a blog with user authentication.'",
+            'is_free' => false,
+            'price' => 60,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159937/75553e863f4071e6567bf5ad9ea967e6_b78h0y.jpg',
+        ]);
+
+        $lessons13 = [
+            [
+                'title' => 'What is Django?',
+                'description' => " Hey gang, in this Django tutorial I'll introduce you to what exactly Django isand why we would want to use it as web developers. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159137/Django_Tutorial__1_-_What_is_Django__720P_HD_s44dob.mp4',
+                'video_duration' => 228,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159931/download_5_sd0bnx.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Creating a Django Blog',
+                'description' => " Hey ninjas, in this tutorial I'll show you how to install django, as well as create a new django project using a django-admin startproject command. We'll also have a quick tour of the starting files in this project. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159207/Django_Tutorial__2_-_Creating_a_Django_Blog_720P_HD_yiikym.mp4',
+                'video_duration' => 316,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159937/maxresdefault_x90z4w.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' URLs and Views',
+                'description' => " Hey all, in this django tutorial for beginners we'll take a look at the urls.py and the views.py files. Both of these files work in tandem to decipher a URL request made by a browser and to react to it to send a response. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159308/Django_Tutorial__3_-_URLs_and_Views_720P_HD_n230o0.mp4',
+                'video_duration' => 699,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159936/hq720_eibo8x.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'HTML Templates',
+                'description' => " Hey gang, in this Django tutorial I'll introduce you to django HTML templates, instead of a standard text HttpResponse. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159361/Django_Tutorial__4_-_HTML_Templates_720P_HD_tbhzpv.mp4',
+                'video_duration' => 354,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159936/sddefault_ltdofa.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Django Apps',
+                'description' => " Hey ninjas, in this Django tutorial I'll explain exactly what django apps are and we we should use them in our project. Apps allow us to split our project up into modular sections. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159524/Django_Tutorial__5_-_Django_Apps_720P_HD_qd7yiu.mp4',
+                'video_duration' => 920,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159935/hq720_1_tbwlot.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Django Models',
+                'description' => " Hey gang, in this django tutorial I'll introduce you to django models. Models in django are a way for us to define the data which will be stored in our database. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754159601/Django_Tutorial__6_-_Django_Models_720P_HD_wjy5kr.mp4',
+                'video_duration' => 547,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754159932/hq720_2_bvnnjr.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons13 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course13->id]));
+        }
+
+
+        // course 14
+        $course14 = Course::create([
+            'teacher_id' => 5,
+            'category_id' => 6,
+            'title' => 'Figma & Astro Static Site Build',
+            'requirements_to_start' => 'Figma Requirements : Free Figma account , Basic design skills (frames, text, images) , Your site design (from scratch or template) .  Astro Requirements : Basic HTML/CSS/JS knowledge',
+            'description' => 'This project involves designing a static website in Figma and developing it using Astro, a modern static site generator. You’ll create a responsive, fast-loading site by converting visual designs into clean, optimized code.',
+            'is_free' => false,
+            'price' => 90,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302733/0f1a2e6e6757851adccb32838bbecf07_nnddml.jpg',
+        ]);
+
+        $lessons14 = [
+            [
+                'title' => 'Introduction',
+                'description' => " In this first part of the series, we introduce the full workflow of building a fast, modern static website using Figma for design and Astro for development.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754160929/Build_a_Static_Site_with_Figma___Astro__1_-_Introduction_480P_g5e1vf.mp4',
+                'video_duration' => 214,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302732/sddefault_acaoul.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Design System',
+                'description' => " In this part, we’ll create a design system in Figma to establish a solid visual foundation for the site. A design system ensures consistency and speeds up both the design and development process.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754160995/Build_a_Static_Site_with_Figma___Astro__2_-_Design_System_480P_lzt4bd.mp4',
+                'video_duration' => 1231,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302731/maxresdefault_s93rms.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Designing the Layout',
+                'description' => " In this part, we’ll use the design system created earlier to craft the overall page layout in Figma. This step focuses on visual structure and user flow, laying the foundation for clean, semantic code in Astro.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161073/Build_a_Static_Site_with_Figma___Astro__3_-_Designing_the_Layout_480P_odow08.mp4',
+                'video_duration' => 1624,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302729/download_sou5fn.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Figma Plugins & Final Design',
+                'description' => " In this part, we’ll explore powerful Figma plugins that streamline the design-to-development workflow and wrap up the final design of the site. You'll optimize your layout, export assets, and prepare everything for a smooth transition to Astro.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161207/Build_a_Static_Site_with_Figma___Astro__4_-_Figma_Plugins___Final_Design_480P_flocr9.mp4',
+                'video_duration' => 1277,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302728/download_1_txwwt9.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Astro Intro & Setup',
+                'description' => " In this part, we shift from design to development by diving into Astro, a blazing-fast static site generator. You’ll get an introduction to how Astro works and set up your local development environment to start building.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161261/Build_a_Static_Site_with_Figma___Astro__5_-_Astro_Intro___Setup_480P_mtpg1d.mp4',
+                'video_duration' => 495,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302726/download_2_vpvhye.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Astro Structure & Components',
+                'description' => " Now that your Astro project is set up, it’s time to start building! In this part, we’ll explore Astro’s file structure and begin creating reusable components based on your Figma design.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161375/Build_a_Static_Site_with_Figma___Astro__6_-_Astro_Structure___Components_480P_c4jthw.mp4',
+                'video_duration' => 1413,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302725/download_3_epajl2.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'CSS Setup & Open Props',
+                'description' => " In this part, we’ll set up the styling system for your Astro project. You’ll learn how to integrate CSS and use Open Props, a modern, utility-first CSS variables library that simplifies design token management.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754302251/Build_a_Static_Site_with_Figma___Astro__7_-_CSS_Setup___Open_Props_360P_gdwuff.mp4',
+                'video_duration' => 2780,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302724/download_4_nqagfq.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Infinite Slider',
+                'description' => " In this episode, we dive into creating an infinite slider component for our static site using Astro and designs from Figma. Learn how to seamlessly loop slider items to give users a smooth, continuous scrolling experience. We'll cover:",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754161563/Build_a_Static_Site_with_Figma___Astro__8_-_Infinite_Slider_480P_zl3nmm.mp4',
+                'video_duration' => 2123,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302737/download_5_goiemk.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Finishing up & Deployment',
+                'description' => " In this final episode of the series, we wrap up our static site project by polishing the last details and preparing everything for deployment. You’ll learn how to:",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754163337/Build_a_Static_Site_with_Figma___Astro__9_-_Finishing_up___Deployment_480P_r4rpmk.mp4',
+                'video_duration' => 1440,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754302735/download_6_nk2qpl.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons14 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course14->id]));
+        }
+
+
+        // course 15
+        $course15 = Course::create([
+            'teacher_id' => 4,
+            'category_id' => 3,
+            'title' => 'Flutter & Firebase App Build',
+            'requirements_to_start' => 'Learn Dart, Flutter UI, state management, Firebase auth, Firestore, storage, async code, NoSQL, mobile lifecycle, and security rules.',
+            'description' => "'Hey gang, in this series we'll build a Flutter app from scratch, using Firebase Firestore (a real-time database) and Firebase authentication.'",
+            'is_free' => false,
+            'price' => 40,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/7b0eb7749e7e76b4db9f8ff43a4b769f.jpg',
+        ]);
+
+        $lessons15 = [
+            [
+                'title' => 'Introduction',
+                'description' => " You'll learn what the app will do, the tools we'll use (Flutter, Firebase, Dart), and how Firebase enhances mobile development with features like authentication, database, and cloud storage. Perfect for beginners starting cross-platform app development",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754421320/Flutter___Firebase_App_Tutorial__1_-_Introduction_480P.mp4',
+                'video_duration' => 511,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/download_7.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Firebase Setup',
+                'description' => " Learn how to create a Firebase project, add config files, and connect to Flutter.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754421601/Flutter___Firebase_App_Tutorial__2_-_Firebase_Setup_720P_HD.mp4',
+                'video_duration' => 550,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/download.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Basic App Structure',
+                'description' => " Set up main files, widgets, navigation, and prepare your app for Firebase integration.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754421818/Flutter___Firebase_App_Tutorial__3_-_Basic_App_Structure_720P_HD.mp4',
+                'video_duration' => 562,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/download_1.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Firebase Auth',
+                'description' => " Learn to set up user sign-up, login, and logout using Firebase Auth in your Flutter app.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754421963/Flutter___Firebase_App_Tutorial__4_-_Firebase_Auth_720P_HD.mp4',
+                'video_duration' => 654,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/hqdefault.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Anonymous Sign In',
+                'description' => " Learn how to enable and implement anonymous user authentication using Firebase in your Flutter app.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422112/Flutter___Firebase_App_Tutorial__5_-_Anonymous_Sign_In_720P_HD.mp4',
+                'video_duration' => 562,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418781/download_2.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Custom User Model',
+                'description' => " Learn to define and manage a user model in Flutter for storing additional user data from Firebase.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422152/Flutter___Firebase_App_Tutorial__6_-_Custom_User_Model_720P_HD.mp4',
+                'video_duration' => 443,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754418782/hqdefault_1.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons15 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course15->id]));
+        }
+
+
+        // course 16
+        $course16 = Course::create([
+            'teacher_id' => 2,
+            'category_id' => 1,
+            'title' => 'Next.js & Netlify Identity (auth) Tutorial',
+            'requirements_to_start' => 'JavaScript (ES6+) , React basics , Basic understanding of:Components , Props and state , Hooks (especially useState, useEffect) , Familiarity with async/await and HTTP requests (fetch)',
+            'description' => 'Learn how to build a modern web app with Next.js and implement user authentication using Netlify Identity. This course covers setting up a Netlify project, enabling Identity, handling sign-up/login, and protecting routes. ',
+            'is_free' => true,
+            'price' => 0,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422962/2789f100-124f-11eb-867c-530684abd464.png',
+        ]);
+
+        $lessons16 = [
+            [
+                'title' => 'Intro & Setup',
+                'description' => " Hey gang, in this Next.js tutorial series we'll make a Next.js site complete with authentication using Netlify Identity. We'll also be using Netlify Functions & we'll deploy the app to Netlify using continuous deployment. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422466/Next.js___Identity_auth_Tutorial__1_Intro___Setup_720P_HD.mp4',
+                'video_duration' => 478,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422963/download_3.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => ' Installing Identity & Deploying',
+                'description' => " Hey gang, in this tutorial we'll install the Netlify Identity package locally into our project and also set up continuous deployment. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422582/Next.js___Identity_auth_Tutorial__2_-_Installing_Identity___Deploying_720P_HD.mp4',
+                'video_duration' => 355,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754423271/download_glhxwf.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Creating an Auth Context',
+                'description' => " Hey gang, in this tutorial we'll create a global auth context for our user state, so that it can be accessed by any other page components in our application. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422672/Next.js___Identity_auth_Tutorial__3_-_Creating_an_Auth_Context_720P_HD.mp4',
+                'video_duration' => 802,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754423270/download_1_pqamed.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Signing Up & Logging In',
+                'description' => " Hey gang, in this tutorial we'll walk through the sign up & log in flow using the Netlify Identity widget. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422758/Next.js___Identity_auth_Tutorial__4_-_Signing_Up___Logging_In_720P_HD.mp4',
+                'video_duration' => 795,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754423271/download_2_w0e3h8.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Logging Out',
+                'description' => " Hey gang, in this tutorial we'll see how to log users out of the application. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422600/Next.js___Identity_auth_Tutorial__5_-_Logging_Out_720P_HD.mp4',
+                'video_duration' => 407,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422965/download_4.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Conditional Navbar Links',
+                'description' => "Hey gang, in this tutorial we'll assess the auth status of the current user and use that to conditionally display either a \"log in\" or \"log out\" link in the navbar.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422707/Next.js___Identity_auth_Tutorial__6_-_Conditional_Navbar_Links_720P_HD.mp4',
+                'video_duration' => 531,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422969/download_5.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Netlify Functions',
+                'description' => " Hey gang, in this tutorial we'll learn how to use a Netlify function to authenticate a user's request for site data. Netlify functions are cloud functions that can be triggered using an endpoint or other events. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422746/Next.js___Identity_auth_Tutorial__7_-_Netlify_Functions_720P_HD.mp4',
+                'video_duration' => 562,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422969/download_6.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Netlify Dev',
+                'description' => " Hey gang, in this Next.js & Netlify tutorial we'll explore netlify dev using the netlify CLI. This will allow us to test our serverless functions locally. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422735/Next.js___Identity_auth_Tutorial__8_-_Netlify_Dev_720P_HD.mp4',
+                'video_duration' => 452,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754423271/download_7_igtkkf.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Netlify Functions with Identity',
+                'description' => " Hey gang, in this tutorial we'll see how netlify functions and netlify identity can work together, so that we can restrict access to data to users not authenticated. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422750/Next.js___Identity_auth_Tutorial__9_-_Netlify_Functions_with_Identity_720P_HD.mp4',
+                'video_duration' => 900,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422973/download_8.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Client Side Content Guard',
+                'description' => " Hey gang, in this Next.js tutorial we'll put a client-side content guard in place to protect content intended only for authenticated users. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422741/Next.js___Identity_auth_Tutorial__10_-_Client_Side_Content_Guard_720P_HD.mp4',
+                'video_duration' => 629,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422975/download_9.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => ' Invite-Only Registration',
+                'description' => " Hey gang, in this tutorial I'll show you how to limit your site registrations to only users who ave been sent an invite link. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422405/Next.js___Identity_auth_Tutorial__11_-_Invite-Only_Registration_720P_HD.mp4',
+                'video_duration' => 158,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422986/download_10.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Wrap Up',
+                'description' => " Thanks for watching! ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754422397/Next.js___Identity_auth_Tutorial__12_-_Wrap_Up_720P_HD.mp4',
+                'video_duration' => 133,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754422986/download_11.jpg',
+                'is_free' => true,
+            ],
+
+        ];
+
+        foreach ($lessons16 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course16->id]));
         }
 
 

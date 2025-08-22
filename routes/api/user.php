@@ -8,6 +8,7 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(functi
 
     Route::post('/reset/password',[UserController::class,'resetPassword']);
     Route::post('logout', [UserController::class, 'logout']);
+    Route::post('user/ban/{userId}', [UserController::class, 'manageBanUser']);
 });
 Route::post('student/register',[UserController::class,'register']);
 Route::post('teacher/register',[UserController::class,'register']);

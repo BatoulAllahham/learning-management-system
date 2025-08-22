@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\SearchHistoryController;
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\StudentMiddleware;
 use App\Http\Middleware\TeacherMiddleware;
 use App\Http\Middleware\VerifiedEmailMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -19,8 +21,15 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(functi
     Route::get('course/details/{courseID}', [CourseController::class, 'getCourseDetails']);
     Route::post('course/review/{courseId}', [CourseController::class, 'reviewCourse'])->middleware(AdminMiddleware::class);
 
+    Route::get('completedCourses',[\App\Http\Controllers\CompletedCourseController::class, 'CompletedCourses']);
+
+    Route::get('certificates',[CertificateController::class, 'certificates'])->middleware(StudentMiddleware::class);
+
+
 
 });
+
+Route::get('certificate/verify/{userID}/{courseId}',[CertificateController::class, 'verifyCertificate']);
 
 
 

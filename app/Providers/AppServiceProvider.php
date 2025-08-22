@@ -28,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
             'category.php',
             'rating.php',
             'notification.php',
+            'quiz.php',
+            'statistics.php'
         ];
 
         Route::prefix('api')

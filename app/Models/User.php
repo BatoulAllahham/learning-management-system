@@ -115,6 +115,41 @@ class User extends Authenticatable
     }
 
 
+    public function viewLesson()
+    {
+        return $this->belongsToMany(
+            Lesson::class,
+            'views',
+            'user_id',
+            'lesson_id'
+        )->withTimestamps();
+    }
+
+
+    public function completedCourses()
+    {
+        return $this->belongsToMany(
+            Course::class,
+            'completed_courses',
+            'user_id',
+            'course_id'
+        )->withTimestamps();
+    }
+
+
+//    public function certificates()
+//    {
+//        return $this->belongsToMany(
+//            Certificate::class,
+//            'certificates',
+//            'user_id',
+//            'course_id'
+//        )->withTimestamps();
+//    }
+    public function certificates()
+    {
+        return $this->hasMany(Certificate::class);
+    }
 
 
 
@@ -222,6 +257,21 @@ class User extends Authenticatable
         return $this->hasMany(ContactUsMessage::class);
     }
 
+
+    public function answers()
+    {
+        return $this->hasMany(Answer::class);
+    }
+
+    public function results()
+    {
+        return $this->hasMany(Result::class);
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(Like::class);
+    }
 
 
 }

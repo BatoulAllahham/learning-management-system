@@ -7,6 +7,7 @@ use App\Http\Requests\DeletePostRequest;
 use App\Http\Requests\GetTeacherPostsRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Http\Resources\PostsResource;
+use App\Jobs\NotificationJob;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -52,6 +53,16 @@ class PostController extends Controller
         $validatedData['user_id'] = $user->id;
 
         $post = Post::create($validatedData);
+
+
+        NotificationJob::dispatch(
+            $user->followers,
+            'new_post',
+            'NEXORA Academy–New post',
+            $user->username." has added new post .",
+            $post->id
+        );
+
         return response()->json([
             'message' => 'created successfully',
             'post' => $post

@@ -63,6 +63,23 @@ class Course extends Model
         return $this->hasMany(Subscription::class);
     }
 
+    public function quiz()
+    {
+        return $this->hasOne(Quiz::class);
+    }
+
+
+    public function completedStudents()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'completed_courses',
+            'course_id',
+            'user_id'
+        )->withTimestamps();
+    }
+
+
     public function scopeCompleted($query)
     {
         return $query->where('status', 'complete');

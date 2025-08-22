@@ -68,7 +68,8 @@ class LessonService
         if(
             !$lesson->is_free &&
             !auth()->user()->subscriptions()->where('course_id', $lesson->course->id)->exists() &&
-            !auth()->user()->courses()->where('id', $lesson->course->id)->exists()
+            !auth()->user()->courses()->where('id', $lesson->course->id)->exists()&&
+            !auth()->user()->role =='admin'
         ){
             return [
                 'data' => 'null',

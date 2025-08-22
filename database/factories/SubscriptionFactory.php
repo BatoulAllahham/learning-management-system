@@ -36,7 +36,9 @@ class SubscriptionFactory extends Factory
             'amount' => $amount,
             'teacher_earning' => $teacher_earning,
             'platform_earning' => $platform_earning,
-            'subscribed_at' => Carbon::now()->subDays(rand(1, 30)),
+            'subscribed_at' => $time = Carbon::now()->subDays(rand(1, 960)),
+            'created_at' => $time,
+            'updated_at' => $time
         ];
     }
 }

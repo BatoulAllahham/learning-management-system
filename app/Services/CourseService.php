@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Http\Resources\CourseDetailsResource;
 use App\Http\Resources\CourseResource;
 use App\Http\Resources\LessonResource;
+use App\Jobs\NotificationJob;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\SearchHistory;
@@ -33,17 +34,20 @@ class CourseService
         $orderByOldest = $request->input('order_by_oldest');
 
         if($search_key) $courses = Course::query()->whereIn('id',$this->searchCourse($request)['search_filter']->pluck('id'));
-        else $courses = Course::query();
+        else $courses = Course::query()->withCount('ratings') ;
 
         $result = $courses
             ->when($teacherId, fn($q) => $q->ofTeacher($teacherId))
             ->when($categoryId, fn($q) => $q->ofCategory($categoryId))
-            ->when($orderByRating, fn($q) => $q->orderBy('ratings_avg_rating', $orderByRating))
+            ->when($orderByRating, function ($q) use ($orderByRating) {
+                $q->orderBy('ratings_count', $orderByRating)
+                ->orderBy('ratings_avg_rating', $orderByRating);
+            })
             ->when($orderBySubscribers, fn($q) => $q->orderBy('subscriptions_count', $orderBySubscribers))
             ->when($orderByPrice, fn($q) => $q->orderByPrice($orderByPrice))
             ->when(!$orderByRating && !$orderBySubscribers && !$orderByPrice && !$orderByOldest, fn($q) => $q->latest())
             ->when($onlyFree, fn($q) => $q->free())
-            ->when($onlyCompleted, fn($q) => $q->where('status', 'completed'))
+            ->when($onlyCompleted, fn($q) => $q->where('is_completed', true))
             ->when(auth()->user()->role !== 'student', function ($q) use ($approvalStatus) {
                 if ($approvalStatus) {
                     $q->where('approval_status', $approvalStatus);
@@ -55,7 +59,20 @@ class CourseService
             ->with(['lessons','subscriptions','teacher','category'])
             ->withCount('subscriptions')
             ->withAvg('ratings', 'rating')
-            ->get();
+            ->paginate(20);
+
+        $startPage = max(1, $result->currentPage() - 2);
+        $endPage = min($result->lastPage(), $startPage + 4);
+        $startPage = max(1, $endPage - 4);
+
+        $pageLinks = [];
+        for($i = $startPage; $i <= $endPage; $i++){
+            $pageLinks[] = [
+                'page' => $i,
+                'url' => $result->url($i)
+            ];
+        }
+
 
         if($result->isEmpty()){
             return [
@@ -66,7 +83,15 @@ class CourseService
         }
 
         return [
-            'data' => CourseResource::collection($result),
+            'data' => [
+                'pagination' => [
+                    'current_page' => $result->currentPage(),
+                    'prev_page'=> $result->previousPageUrl(),
+                    'next_page'=> $result->nextPageUrl(),
+                    'pages' => $pageLinks,
+                ],
+                'courses' => CourseResource::collection($result),
+            ],
             'message' => 'get courses successfully',
             'status' => 200
         ];
@@ -152,7 +177,7 @@ class CourseService
             'description' => $request->description ?? $course->description,
             'price' => $request->price ?? $course->price,
             'is_free' => isset($request->price) ? ($request->price == 0 ? 1 : 0) : $course->is_free,
-            'status' => $request->status ?? $course->status,
+            'is_completed' => $request->is_completed ?? $course->is_completed,
             'image_url' => $request->image_url ?? $course->image_url ,
         ]);
 
@@ -262,8 +287,8 @@ class CourseService
             "Your course \"$course->title\" was reviewed and rejected. Please make the necessary changes and resubmit" :
             "Your course \"$course->title\" was reviewed and approved. It's now live on the platform.";
 
-        $notification = $this->notificationService->send(
-            $course->teacher,
+        NotificationJob::dispatch(
+            collect([$course->teacher]),
             'course_review',
             'NEXORA Academy–Course review',
             $message,
@@ -272,17 +297,16 @@ class CourseService
 
         if($request->approval_status == 'approved'){
 
-            $students =User::whereBetween('id', [11, 30])->get();
+            $students = $course->teacher->followers;
 
-            foreach ($students as $student) {
-                $notification = $this->notificationService->send(
-                    $student,
-                    'new_course',
-                    'NEXORA Academy–New Course ',
-                    $course->teacher->username." has added new course: $course->title.",
-                    $course->id
-                );
-            }
+            NotificationJob::dispatch(
+                $students,
+                'new_course',
+                'NEXORA Academy–New Course ',
+                $course->teacher->username." has added new course: $course->title.",
+                $course->id
+            );
+
         }
 
 

@@ -90,6 +90,8 @@ class NotificationService
     {
         $courseService = app(\App\Services\CourseService::class);
         $lessonService = app(\App\Services\LessonService::class);
+        $postService = app(\App\Services\PostService::class);
+        $profileService = app(\App\Services\ProfileService::class);
         $notification = auth()->user()->notifications()->find($notificationId);
 
         if (!$notification) {
@@ -108,7 +110,16 @@ class NotificationService
         elseif ($notification->type == 'new_lesson'){
             return $lessonService->getLessonDetails($notification->data['object_id']);
         }
-        // $notification->type == 'course_review'
+        elseif ($notification->type == 'new_post'){
+            return $postService->post($notification->data['object_id']);
+        }
+        elseif ($notification->type == 'new_follower'){
+            return $profileService->profile($notification->data['object_id']);
+        }
+        elseif ($notification->type == 'new_subscriber'){
+            return $courseService->getCourseDetails($notification->data['object_id']);
+        }
+        // $notification->type == 'course_review'  new_follower
         else{
             return $courseService->getCourseDetails($notification->data['object_id']);
         }

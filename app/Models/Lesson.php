@@ -32,10 +32,21 @@ class Lesson extends Model
     {
         return $this->hasMany(Report::class);
     }
+
+
+
+    public function views()
+    {
+        return $this->hasMany(View::class);
+    }
+
     public function lessonPdfs(): HasMany
     {
         return $this->hasMany(LessonPdf::class);
     }
+
+
+
     public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'commentable');
@@ -45,4 +56,5 @@ class Lesson extends Model
     {
         return $this->morphMany(Like::class, 'likeable');
     }
+
 }

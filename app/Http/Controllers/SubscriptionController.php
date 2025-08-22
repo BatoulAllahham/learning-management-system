@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SubscribeRequest;
 use App\Responses\ApiResponse;
 use App\Services\SubscriptionService;
 use Illuminate\Http\Request;
@@ -17,12 +18,12 @@ class SubscriptionController extends Controller
     {
         $this->SubscriptionService = $SubscriptionService;
     }
-    public function SubscribeCourse($courseId)
+    public function SubscribeCourse(SubscribeRequest $request)
     {
         $data =[];
 
         try {
-            $data = $this->SubscriptionService->subscribeCourse($courseId);
+            $data = $this->SubscriptionService->subscribeCourse($request);
             return $this->apiResponse($data['data'], $data['message'],$data['status']);
         }catch (Throwable $throwable){
             return $this->apiResponse(null,$throwable->getMessage(),500);
@@ -51,5 +52,11 @@ class SubscriptionController extends Controller
         }catch (Throwable $throwable){
             return $this->apiResponse(null,$throwable->getMessage(),500);
         }
+    }
+
+
+    public function handleWebhook(Request $request)
+    {
+        return $this->SubscriptionService->handleWebhook($request);
     }
 }
