@@ -20,11 +20,16 @@ class PostsResource extends JsonResource
             'title' => $this->title,
             'content' => $this->content,
             'media_url' => $this->media_url,
-            'App\Enums\media_types' => $this->media_types,
-            'created_at' => $this->created_at ? $this->created_at->toDateTimeString() : null,
-            'updated_at' => $this->updated_at ? $this->updated_at->toDateTimeString() : null,
+            'media_type' => $this->media_types?->value, // cast enum properly
+            'created_at' => $this->created_at?->toDateTimeString(),
+            'updated_at' => $this->updated_at?->toDateTimeString(),
             'comments_count' => $this->whenCounted('comments'),
             'likes_count' => $this->whenCounted('likes'),
+            'is_liked' => auth()->check()
+                ? $this->likes()
+                    ->where('user_id', auth()->id())
+                    ->exists()
+                : false,
             'author' => new UserResource($this->whenLoaded('user')),
             'comments' => CommentResource::collection($this->whenLoaded('comments')),
         ];
