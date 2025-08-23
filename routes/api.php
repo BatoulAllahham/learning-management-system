@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactingController;
+use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\FcmTokenController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\MessageController;
@@ -139,14 +140,23 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 
+//Conversation
+Route::middleware('auth:sanctum')->group(function () {
+    Route::controller(ConversationController::class)->group(function () {
+        Route::get('/chats', 'index');
+        Route::get('/chats/chat', 'getChatById');
+        Route::delete('chats/chat/delete','destroy');
+
+    });
+});
+
+
 //Message
 Route::middleware('auth:sanctum')->group(function () {
     Route::controller(MessageController::class)->group(function () {
         Route::post('/send-message', 'sendMessage');
-        Route::put('/messages/{message}', [MessageController::class, 'markAsRead']);
-        Route::get('/chats/{user}', [MessageController::class, 'getChat']);
-
-
+        Route::patch('/message/update','update');
+        Route::delete('/message/delete','destroy');
     });
 });
 
