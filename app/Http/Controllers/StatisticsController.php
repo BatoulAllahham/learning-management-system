@@ -90,4 +90,16 @@ class StatisticsController extends Controller
         }
     }
 
+
+    public function subscriptionStatistics(Request $request)
+    {
+        $data =[];
+        try {
+            $data = $this->statisticsService->subscriptionStatistics($request);
+            return $this->apiResponse($data['data'], $data['message'],$data['status']);
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
+    }
+
 }
