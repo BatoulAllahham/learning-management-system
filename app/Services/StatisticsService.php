@@ -299,7 +299,7 @@ class StatisticsService
         $date = $request->date ?? now()->toDateString();
 
         $subscriptions = Subscription::with(['student', 'course.teacher'])
-            ->whereDate('subscribed_at', $date)
+            ->whereDate('subscribed_at', $date)->latest()
             ->get();
 
         $data = [];
