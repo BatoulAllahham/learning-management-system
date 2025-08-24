@@ -21,25 +21,25 @@ class ProfileController extends Controller
 {
     use ApiResponse;
 
-    public function createProfile(CreateProfileRequest $createProfileRequest): JsonResponse
-    {
-        $data = [];
-        try {
-            /** @var User $user */
-            $user = auth()->user();
-
-            $validatedData = $createProfileRequest->validated();
-            $validatedData['user_id'] = $user->id;
-
-            $profile = Profile:: create($validatedData);
-            return $this->apiResponse($data, 'created successfully', 201);
-
-        } catch (Throwable $throwable) {
-            return $this->apiResponse(null, $throwable->getMessage(), 500);
-
-        }
-
-    }
+//    public function createProfile(CreateProfileRequest $createProfileRequest): JsonResponse
+//    {
+//        $data = [];
+//        try {
+//            /** @var User $user */
+//            $user = auth()->user();
+//
+//            $validatedData = $createProfileRequest->validated();
+//            $validatedData['user_id'] = $user->id;
+//
+//            $profile = Profile:: create($validatedData);
+//            return $this->apiResponse($data, 'created successfully', 201);
+//
+//        } catch (Throwable $throwable) {
+//            return $this->apiResponse(null, $throwable->getMessage(), 500);
+//
+//        }
+//
+//    }
 
     public function updateProfile(UpdateProfileRequest $updateProfileRequest): JsonResponse
     {
