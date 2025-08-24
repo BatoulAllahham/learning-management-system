@@ -137,6 +137,15 @@ class CourseService
             Lesson::create($lesson);
         }
 
+        NotificationJob::dispatch(
+            collect([User::query()->where('role','admin')->first()]),
+            'course_review',
+            'NEXORA Academy–Course review',
+            $course->teacher->username." has added new course: $course->title.",
+            $course->id
+        );
+
+
         return [
             'data' =>[
                 'course' => new CourseDetailsResource($course->fresh()),

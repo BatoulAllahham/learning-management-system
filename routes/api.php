@@ -59,7 +59,7 @@ Route::middleware('auth:sanctum')->group(function () {
 //Profile Actions
 Route::middleware('auth:sanctum')->group(function () {
     Route::controller(ProfileController::class)->group(function () {
-        Route::post('/profile', 'createProfile');
+       //Route::post('/profile', 'createProfile');
         Route::get('/my-profile', 'getMyProfile');
         Route::get('/users/profile', 'getUserProfile');
         Route::patch('/profile/update_profile', 'updateProfile');
