@@ -9,20 +9,20 @@ use App\Http\Resources\OuterProfileResource;
 use App\Jobs\NotificationJob;
 use App\Models\User;
 use App\Responses\ApiResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-
 
 class UserFollowsController extends Controller
 {
     use ApiResponse;
 
-
-
+    /**
+     * Follow a user.
+     */
     public function followUser(FollowUserRequest $followUserRequest)
     {
-
         /** @var User $followingUser */
         $followingUser = Auth::user();
         $followedUserId = $followUserRequest->validated('followed_user_id');
@@ -57,7 +57,6 @@ class UserFollowsController extends Controller
             'User followed successfully.',
             200
         );
-
     }
 
 
@@ -95,87 +94,156 @@ class UserFollowsController extends Controller
     }
 
 
-    public function getMyFollowings(Request $request)
+    public function getMyFollowings(Request $request): JsonResponse
     {
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        if (!$currentUser)
+        if (!$currentUser) {
             return $this->apiResponse(null, 'Unauthenticated', 401);
+        }
 
-        $perPage = $request->input('per_page', 6);
+        $perPage = (int) $request->input('per_page', 2);
+        $paginated = $currentUser->followings()->with('profile.user')->paginate($perPage);
+        $paginated->getCollection()->transform(function ($item) {
 
+            return $item->profile;
+        });
+        $transformed = $paginated->getCollection()->filter()->values();
+        $paginated->setCollection($transformed);
 
-        $myFollowings = $currentUser->followings()->with('profile.user')->paginate($perPage);
-        $profiles = $myFollowings->getCollection()->pluck('profile')->filter();
-
-
-        return $this->apiResponse(
-            OuterProfileResource::collection($profiles),
-            'followed users retrieved successfully.',
-            200
-        );
+        return response()->json([
+            'data' => OuterProfileResource::collection($paginated->getCollection()),
+            'meta' => [
+                'current_page' => $paginated->currentPage(),
+                'per_page'     => $paginated->perPage(),
+                'total'        => $paginated->total(),
+                'last_page'    => $paginated->lastPage(),
+            ],
+            'links' => [
+                'first' => $paginated->url(1),
+                'last'  => $paginated->url($paginated->lastPage()),
+                'prev'  => $paginated->previousPageUrl(),
+                'next'  => $paginated->nextPageUrl(),
+            ],
+            'message' => 'Followings retrieved successfully.',
+            'status'  => 200
+        ]);
     }
 
 
-    public
-    function getMyFollowers(Request $request)
+    public function getMyFollowers(Request $request): JsonResponse
     {
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        if (!$currentUser)
+        if (!$currentUser) {
             return $this->apiResponse(null, 'Unauthenticated', 401);
-        $perPage = $request->input('per_page', 6);
+        }
 
-        $myFollowers = $currentUser->followers()->with('profile.user')->paginate($perPage);
-        $profiles = $myFollowers->getCollection()->pluck('profile')->filter();
+        $perPage = (int) $request->input('per_page', 6);
 
-        return $this->apiResponse(
-            OuterProfileResource::collection($profiles),
-            'Your followers retrieved successfully.',
-            200
-        );
+        $paginated = $currentUser->followers()->with('profile.user')->paginate($perPage);
+
+        // Transform items to only include the profile
+        $paginated->getCollection()->transform(function ($item) {
+            return $item->profile;
+        });
+
+        // Filter out null profiles
+        $transformed = $paginated->getCollection()->filter()->values();
+        $paginated->setCollection($transformed);
+
+        return response()->json([
+            'data' => OuterProfileResource::collection($paginated->getCollection()),
+            'meta' => [
+                'current_page' => $paginated->currentPage(),
+                'per_page'     => $paginated->perPage(),
+                'total'        => $paginated->total(),
+                'last_page'    => $paginated->lastPage(),
+            ],
+            'links' => [
+                'first' => $paginated->url(1),
+                'last'  => $paginated->url($paginated->lastPage()),
+                'prev'  => $paginated->previousPageUrl(),
+                'next'  => $paginated->nextPageUrl(),
+            ],
+            'message' => 'Your followers retrieved successfully.',
+            'status'  => 200
+        ]);
     }
 
 
-    public function getUserFollowings(GetUserFollowRequest $getUserFollowRequest)
+    public function getUserFollowings(GetUserFollowRequest $getUserFollowRequest): JsonResponse
     {
         $userId = $getUserFollowRequest->user_id;
         $perPage = $getUserFollowRequest->input('per_page', 6);
+
         $user = User::with('profile')->find($userId);
         if (!$user) {
             return $this->apiResponse(null, 'User not found.', 404);
         }
-        $followings = $user->followings()->with('profile.user')->paginate($perPage);
-        $profiles = $followings->getCollection()->pluck('profile')->filter();
 
-        return $this->apiResponse(
-            OuterProfileResource::collection($profiles),
-            'Followed retrieved successfully.',
-            200
-        );
+        $followings = $user->followings()
+            ->with('profile.user')
+            ->paginate($perPage);
+
+        $profiles = $followings->getCollection()->pluck('profile')->filter();
+        $followings->setCollection($profiles->values());
+
+        return response()->json([
+            'data' => OuterProfileResource::collection($followings->getCollection()),
+            'meta' => [
+                'current_page' => $followings->currentPage(),
+                'per_page'     => $followings->perPage(),
+                'total'        => $followings->total(),
+                'last_page'    => $followings->lastPage(),
+            ],
+            'links' => [
+                'first' => $followings->url(1),
+                'last'  => $followings->url($followings->lastPage()),
+                'prev'  => $followings->previousPageUrl(),
+                'next'  => $followings->nextPageUrl(),
+            ],
+            'message' => 'Followings retrieved successfully.',
+            'status'  => 200
+        ]);
     }
 
-    public
-    function getUserFollowers(GetUserFollowRequest $getUserFollowRequest)
+    /**
+     * Get followers for a specific user with pagination.
+     */
+    public function getUserFollowers(GetUserFollowRequest $getUserFollowRequest): JsonResponse
     {
         $userId = $getUserFollowRequest->user_id;
         $perPage = $getUserFollowRequest->input('per_page', 15);
 
         $user = User::with('profile')->find($userId);
-
         if (!$user) {
             return $this->apiResponse(null, 'User not found.', 404);
         }
-        $followers = $user->followers()->with('profile.user')->paginate($perPage);
+
+        $followers = $user->followers()
+            ->with('profile.user')
+            ->paginate($perPage);
+
         $profiles = $followers->getCollection()->pluck('profile')->filter();
+        $followers->setCollection($profiles->values());
 
-
-        return $this->apiResponse(
-            OuterProfileResource::collection($profiles),
-            "Followers retrieved successfully.",
-            200
-        );
+        return response()->json([
+            'data' => OuterProfileResource::collection($followers->getCollection()),
+            'meta' => [
+                'current_page' => $followers->currentPage(),
+                'per_page'     => $followers->perPage(),
+                'total'        => $followers->total(),
+                'last_page'    => $followers->lastPage(),
+            ],
+            'links' => [
+                'first' => $followers->url(1),
+                'last'  => $followers->url($followers->lastPage()),
+                'prev'  => $followers->previousPageUrl(),
+                'next'  => $followers->nextPageUrl(),
+            ],
+            'message' => 'Followers retrieved successfully.',
+            'status'  => 200
+        ]);
     }
-
-
 }
