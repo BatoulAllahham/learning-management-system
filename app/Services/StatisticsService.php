@@ -291,4 +291,60 @@ class StatisticsService
             'status' => 200
         ];
     }
+
+
+    public function subscriptionStatistics($request)
+    {
+
+        $date = $request->date ?? now()->toDateString();
+
+        $subscriptions = Subscription::with(['student', 'course.teacher'])
+            ->whereDate('subscribed_at', $date)
+            ->get();
+
+        $data = [];
+        $totalPlatformEarnings = 0;
+
+        foreach ($subscriptions as $sub) {
+            $data[] = [
+                'time'=> Carbon::parse($sub->subscribed_at)->format('H:i:s'),
+                'student'   => [
+                    'id' => $sub->student->id,
+                    'username' => $sub->student->username
+                ],
+                'teacher'   => [
+                    'id' => $sub->course->teacher->id,
+                    'username' => $sub->course->teacher->username
+                ],
+                'course' => [
+                    'id' => $sub->course->id,
+                    'title' => $sub->course->title,
+                ],
+                'amount'         => $sub->amount,
+                'teacher_earning'  => $sub->teacher_earning,
+                'platform_earning' => $sub->platform_earning,
+            ];
+            $totalPlatformEarnings += $sub->platform_earning;
+        }
+
+        if (empty($data)) {
+            return [
+                'data' => null,
+                'message' => 'no thing to show',
+                'status' => 200
+            ];
+        }
+
+
+        return [
+            'data' => [
+                'date' => $date,
+                'total_subscriptions' => count($data),
+                'total_platform_earnings' => round($totalPlatformEarnings,2),
+                'Statistics' => $data,
+            ],
+            'message' => 'get subscription statistics successfully',
+            'status' => 200
+        ];
+    }
 }
