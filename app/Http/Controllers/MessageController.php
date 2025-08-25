@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
+
 use App\Http\Requests\DeleteMessageRequest;
 use App\Http\Requests\UpdateMessageRequest;
-use App\Http\Resources\MessageResource;
 use App\Models\Conversation;
 use App\Models\Message;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\MessageRequest;
 use App\Responses\ApiResponse;
 use Kreait\Firebase\Factory;
@@ -26,13 +26,11 @@ class MessageController extends Controller
         $receiverId = $sendMessageRequest->validated('receiver_id');
         /** @var User|null $receiver */
         $receiver = User::query()->find($receiverId);
-
-        if (!$receiver) {
-            return $this->apiResponse(null, 'Receiver not found.', 404);
-        }
-        $conversation = Conversation::where(function ($query) use ($sender, $receiverId) {
+        $conversation = Conversation::query()->where(
+            function ($query) use ($sender, $receiverId) {
             $query->where('sender_id', $sender->id)->where('receiver_id', $receiverId);
-        })->orWhere(function ($query) use ($sender, $receiverId) {
+            })
+            ->orWhere(function ($query) use ($sender, $receiverId) {
             $query->where('sender_id', $receiverId)->where('receiver_id', $sender->id);
         })->first();
         if (!$conversation) {
@@ -89,9 +87,6 @@ class MessageController extends Controller
     {
         $messageId = $updateMessageRequest->validated('message_id');
         $message = Message::query()->find($messageId);
-        if (!$message) {
-            return $this->apiResponse(null, 'Message not found.', 404);
-        }
         $message->update(['content' => $updateMessageRequest->validated('content')]);
 
         return $this->apiResponse(
@@ -105,9 +100,6 @@ class MessageController extends Controller
     {
         $messageId = $deleteMessageRequest->validated('message_id');
         $message = Message::query()->find($messageId);
-        if (!$message) {
-            return $this->apiResponse(null, 'Message not found.', 404);
-        }
         $message->delete();
         return $this->apiResponse(
             null,
