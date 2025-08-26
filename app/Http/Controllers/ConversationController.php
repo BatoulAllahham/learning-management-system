@@ -30,18 +30,30 @@ class ConversationController extends Controller
     public function getChatById(GetChatByIdRequest $getChatByIdRequest)
     {
         $conversationId = $getChatByIdRequest->validated('conversation_id');
-        $conversation = Conversation::query()->with('messages')
+        $conversation = Conversation::query()
+            ->with('messages')
             ->find($conversationId);
-
         if (!$conversation) {
             return $this->apiResponse(null, 'Conversation not found.', 404);
         }
+        $currentUserId = auth()->id();
+        if ($conversation->sender_id !== $currentUserId && $conversation->receiver_id !== $currentUserId) {
+            return $this->apiResponse(null, 'Unauthorized access to this conversation.', 403);
+        }
+        $conversation->messages()
+            ->where('sender_id', $currentUserId)
+            ->where('status', 'unread')
+            ->update(['status' => 'read']);
+        $conversation->load('messages');
+
         return $this->apiResponse(
             new ConversationResource($conversation),
             'Conversation retrieved successfully.',
             200
         );
     }
+
+
 
     public function destroy(DeleteConversationRequest $deleteConversationRequest)
     {

@@ -56,7 +56,6 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 });
 
-
 //Profile Actions
 Route::middleware('auth:sanctum')->group(function () {
     Route::controller(ProfileController::class)->group(function () {
