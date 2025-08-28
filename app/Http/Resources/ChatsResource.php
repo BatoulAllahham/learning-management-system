@@ -19,7 +19,7 @@ class ChatsResource extends JsonResource
             'sender_id' => $this->sender_id,
             'receiver_id' => $this->receiver_id,
             'receiver_name' => $this->whenLoaded('receiver', function () {
-                return $this->receiver->name;
+                return $this->receiver->username;
             }),
             'receiver_avatar' => $this->whenLoaded('receiver', function () {
                 return $this->receiver->profile->avatar_url ?? null;
