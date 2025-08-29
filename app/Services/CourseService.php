@@ -64,6 +64,17 @@ class CourseService
             })
             ->when(auth()->user()->role == 'student', fn($q) => $q->where('approval_status','approved'))
             ->when( auth()->user()->role == 'teacher' , fn($q) => $q->where('teacher_id',auth()->user()->id))
+            ->when(true, function($q) {
+                $user = auth()->user();
+                if($user->role !== 'admin') {
+                    $q->where(function($q2) use ($user) {
+                        $q2->whereNull('deleted_at')
+                        ->orWhereHas('subscriptions', function($q3) use ($user) {
+                            $q3->where('student_id', $user->id);
+                        });
+                    });
+                }
+            })
             ->with(['lessons','subscriptions','teacher','category'])
             ->withCount('subscriptions')
             ->withAvg('ratings', 'rating')
@@ -341,6 +352,26 @@ class CourseService
             'data' => new CourseDetailsResource($course->fresh()),
             'message' => 'Course reviewed successfully',
             'status' => 200,
+        ];
+    }
+
+    public function destroy($courseId)
+    {
+        $course = Course::query()->find($courseId);
+
+        if (!$course) {
+            return [
+                'data' => null,
+                'message' => 'Course not found',
+                'status' => 404
+            ];
+        }
+        Course::query()->where('id', $courseId)->update(['deleted_at'=>now()]);
+
+        return [
+            'data' => null,
+            'message' => 'Course deleted successfully',
+            'status' => 200
         ];
     }
 

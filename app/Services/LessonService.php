@@ -26,9 +26,26 @@ class LessonService
             ];
         }
 
-        $lessons = $course->lessons()->orderByDesc('is_free')->get() ;
 
-        if($lessons->isEmpty())
+
+        $lessons = $course->lessons()->orderByDesc('is_free') ;
+
+        if (auth()->user()->role != 'teacher') {
+            $subscription = $course->subscriptions()->where('student_id', auth()->user()->id)->first();
+            if($subscription){
+                $lessons->where(function($q) use ($subscription) {
+                    $q->whereNull('deleted_at')
+                    ->orWhere('deleted_at', '>', $subscription->subscribed_at);
+                });
+            }
+        }else {
+
+            $lessons->whereNull('deleted_at');
+        }
+
+        $result = $lessons->get();
+
+        if($result->isEmpty())
             return [
                 'data' =>null,
                 'message' => 'This course currently has no lessons.',
@@ -36,7 +53,7 @@ class LessonService
             ];
 
         return [
-            'data' => LessonResource::collection($lessons),
+            'data' => LessonResource::collection($result),
             'message' => 'Get lessons successfully',
             'status' => 200
             ];
@@ -162,6 +179,27 @@ class LessonService
         return [
             'data' => new LessonResource($lesson->fresh()),
             'message' => 'Lesson updated successfully',
+            'status' => 200
+        ];
+    }
+
+
+    public function destroy($lessonId)
+    {
+        $lesson = Lesson::query()->find($lessonId);
+
+        if (!$lesson) {
+            return [
+                'data' => null,
+                'message' => 'Lesson not found',
+                'status' => 404
+            ];
+        }
+        Lesson::query()->where('id', $lessonId)->update(['deleted_at'=>now()]);
+
+        return [
+            'data' => null,
+            'message' => 'Lesson deleted successfully',
             'status' => 200
         ];
     }

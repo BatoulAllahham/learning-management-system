@@ -97,5 +97,16 @@ class CourseController extends Controller
         }
     }
 
+    public function destroy($courseID)
+    {
+        $data =[];
+        try {
+            $data = $this->courseService->destroy($courseID);
+            return $this->apiResponse($data['data'], $data['message'],$data['status']);
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
+    }
+
 
 }

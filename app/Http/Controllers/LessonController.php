@@ -74,6 +74,22 @@ class LessonController extends Controller
         }
     }
 
+    public function destroy($lessonID)
+    {
+        $data =[];
+
+        try {
+            $data = $this->lessonService->destroy($lessonID);
+            return $this->apiResponse($data['data'], $data['message'],$data['status']);
+        }catch (Throwable $throwable){
+            return $this->apiResponse(null,$throwable->getMessage(),500);
+        }
+    }
+
+
+
+
+
 
 
 
