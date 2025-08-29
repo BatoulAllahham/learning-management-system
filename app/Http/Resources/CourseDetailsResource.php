@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -41,7 +42,8 @@ class CourseDetailsResource extends JsonResource
                 'description' => $this->description,
                 'requirements_to_start' => $this->requirements_to_start,
                 'tags' => $this->tags->pluck('tagName')->toArray(),
-                'created_at' => $this->created_at->format('d M Y, H:i')
+                'created_at' => $this->created_at->format('d M Y, H:i'),
+                'deleted_at' => Carbon::parse($this->deleted_at)
             ];
         }
 
@@ -80,7 +82,8 @@ class CourseDetailsResource extends JsonResource
                     'id' => $this->quiz->id,
                     'is_solved' => $this->quiz->results()->where('user_id',auth()->user()->id)->first() ? true : false,
                 ] : null ,
-                'created_at' => $this->created_at->format('d M Y, H:i')
+                'created_at' => $this->created_at->format('d M Y, H:i'),
+                'deleted_at' => Carbon::parse($this->deleted_at)
             ];
         }
 
@@ -115,7 +118,8 @@ class CourseDetailsResource extends JsonResource
                 'id' => $this->quiz->id,
                 'is_solved' => $this->quiz->results()->where('user_id',auth()->user()->id)->first() ? true : false,
             ] : null ,
-            'created_at' => $this->created_at->format('d M Y, H:i')
+            'created_at' => $this->created_at->format('d M Y, H:i'),
+            'deleted_at' => Carbon::parse($this->deleted_at)
         ];
     }
 }

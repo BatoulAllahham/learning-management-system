@@ -16,4 +16,6 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class,BannedMiddlewar
     Route::post('lesson/create', [LessonController::class, 'createLesson'])->middleware(TeacherMiddleware::class);
     Route::post('lesson/update/{lessonId}', [LessonController::class, 'updateLesson'])->middleware(TeacherMiddleware::class);
     Route::post('lesson/view/{lessonId}', [ViewController::class, 'viewLesson'])->middleware(StudentMiddleware::class);
+
+    Route::delete('lesson/{lessonId}', [LessonController::class, 'destroy']);;
 });

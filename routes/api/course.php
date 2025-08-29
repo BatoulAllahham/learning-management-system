@@ -26,7 +26,7 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class,BannedMiddlewar
 
     Route::get('certificates',[CertificateController::class, 'certificates'])->middleware(StudentMiddleware::class);
 
-
+    Route::delete('course/{courseID}', [CourseController::class, 'destroy']);
 
 });
 
