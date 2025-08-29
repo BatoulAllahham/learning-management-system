@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\GetReportDetailsRequest;
 use App\Http\Requests\GetReportsRequest;
+use App\Http\Requests\MarkAllAsReadRequest;
 use App\Http\Requests\SendReportRequest;
 use App\Http\Resources\ReportDetailsResource;
 use App\Http\Resources\ReportResource;
@@ -65,6 +66,18 @@ class ReportController extends Controller
             'Report details retrieved successfully.',
             200
         );
+    }
+
+
+    public function markAllAsRead(MarkAllAsReadRequest $markAllAsReadRequest)
+    {
+        Report::query()->update(['status' => 'read']);
+        return $this->apiResponse(
+            null,
+            'All reports marked as read successfully.',
+            200
+        );
+
     }
 
 

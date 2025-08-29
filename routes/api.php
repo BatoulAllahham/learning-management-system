@@ -100,6 +100,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/send-report', 'sendReport');
         Route::get('/reports', 'index')->middleware('auth.admin');
         Route::get('/reports/details', 'getReportDetails')->middleware('auth.admin');
+        Route::post('/reports/mark-all-as-read','markAllAsRead')->middleware('auth.admin');
     });
 });
 
