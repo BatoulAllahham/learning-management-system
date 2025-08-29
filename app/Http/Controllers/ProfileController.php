@@ -64,10 +64,16 @@ class ProfileController extends Controller
     {
 
         $input = $request->input('input_data');
+
         $profiles = Profile::query()
-            ->where('bio', 'LIKE', "%$input%")
-            ->orWhereHas('user', function (Builder $query) use ($input) {
-                $query->where('username', 'LIKE', "%{$input}%");
+            ->where(function (Builder $query) use ($input) {
+                $query->where('bio', 'LIKE', "%{$input}%")
+                    ->orWhereHas('user', function (Builder $q) use ($input) {
+                        $q->where('username', 'LIKE', "%{$input}%");
+                    });
+            })
+            ->whereHas('user', function (Builder $q) {
+                $q->where('role', '!=', 'admin');
             })
             ->with('user')
             ->get();

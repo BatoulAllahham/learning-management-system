@@ -10,6 +10,7 @@ use App\Http\Resources\LessonPdfResource;
 use App\Models\Lesson;
 use App\Models\LessonPdf;
 use App\Responses\ApiResponse;
+use Illuminate\Support\Facades\Http;
 use Spatie\PdfToImage\Exceptions\PdfDoesNotExist;
 use Spatie\PdfToImage\Pdf;
 use Illuminate\Support\Facades\Storage;
@@ -47,7 +48,6 @@ class LessonPdfController extends Controller
         $pdfFileName = uniqid() . '.' . pathinfo($pdfUrl, PATHINFO_EXTENSION);
         $imageFileName = pathinfo($pdfFileName, PATHINFO_FILENAME) . '.jpg';
         $pdfContents = file_get_contents($pdfUrl);
-        $pdfContents = file_get_contents($pdfUrl);
         if ($pdfContents === false || empty($pdfContents)) {
             return $this->apiResponse(null, 'Could not download the PDF or PDF is empty.', 400);
         }
@@ -57,9 +57,10 @@ class LessonPdfController extends Controller
         $pdf = new Pdf(Storage::disk('public')->path($pdfPath));
         $pagesCount = $pdf->getNumberOfPages();
         $imagePath = 'images/' . $imageFileName;
+        Storage::disk('public')->makeDirectory('images');
         $pdf->saveImage(Storage::disk('public')->path($imagePath));
-
         $validatedData['pdf_url'] = Storage::disk('public')->url($pdfPath);
+
         $validatedData['image_pdf_url'] = Storage::disk('public')->url($imagePath);
         $validatedData['pdf_pages'] = $pagesCount;
 
@@ -67,6 +68,7 @@ class LessonPdfController extends Controller
 
         return $this->apiResponse($lessonPdf, 'Lesson PDF added successfully.', 201);
     }
+
 
 
     public function update(UpdateLessonPdfRequest $updateLessonPdfRequest)
