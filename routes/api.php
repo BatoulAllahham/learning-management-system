@@ -13,7 +13,9 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserBlocksController;
 use App\Http\Controllers\UserCategoryController;
 use App\Http\Controllers\UserFollowsController;
-Use App\Http\Controllers\LessonPdfController;
+use App\Http\Controllers\LessonPdfController;
+use App\Models\User;
+use App\Notifications\NewMessageNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -92,7 +94,6 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 
-
 //Reports
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -100,7 +101,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/send-report', 'sendReport');
         Route::get('/reports', 'index')->middleware('auth.admin');
         Route::get('/reports/details', 'getReportDetails')->middleware('auth.admin');
-        Route::post('/reports/mark-all-as-read','markAllAsRead')->middleware('auth.admin');
+        Route::post('/reports/mark-all-as-read', 'markAllAsRead')->middleware('auth.admin');
     });
 });
 
@@ -139,13 +140,12 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 
-
 //Conversation
 Route::middleware('auth:sanctum')->group(function () {
     Route::controller(ConversationController::class)->group(function () {
         Route::get('/chats', 'index');
         Route::get('/chats/chat', 'getChatById');
-        Route::delete('chats/chat/delete','destroy');
+        Route::delete('chats/chat/delete', 'destroy');
 
     });
 });
@@ -155,8 +155,10 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::controller(MessageController::class)->group(function () {
         Route::post('/send-message', 'sendMessage');
-        Route::patch('/message/update','update');
-        Route::delete('/message/delete','destroy');
+        Route::patch('/message/update', 'update');
+        Route::delete('/message/delete', 'destroy');
     });
 });
+
+
 
