@@ -71,9 +71,8 @@ class ContactingController extends Controller
         if (!$message) {
             return $this->apiResponse(null,'Contact message not found.', 404);
         }
-        if ($message->status === MessageStatus::Unread) {
-            $message->status = MessageStatus::Read;
-            $message->save();
+        if ($message->status === 'unread') {
+            $message->update(['status' => 'read']);
         }
 
         $message->load('user');
