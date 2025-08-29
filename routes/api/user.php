@@ -10,6 +10,7 @@ Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class,BannedMiddlewar
     Route::post('/reset/password',[UserController::class,'resetPassword']);
     Route::post('logout', [UserController::class, 'logout']);
     Route::post('user/ban/{userId}', [UserController::class, 'manageBanUser']);
+    Route::delete('user/delete', [UserController::class, 'destroy']);
 });
 Route::post('student/register',[UserController::class,'register']);
 Route::post('teacher/register',[UserController::class,'register']);

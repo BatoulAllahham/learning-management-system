@@ -107,5 +107,18 @@ class UserController extends Controller
         }
     }
 
+    public function destroy()
+    {
+        $data = [];
+        try {
+            $data = $this->userService->destroy();
+            return $this->apiResponse($data['data'], $data['message'], $data['status']);
+        } catch (Throwable $throwable) {
+            return $this->apiResponse(null, $throwable->getMessage(), 500);
+        }
+    }
+
+
+
 
 }
