@@ -24,6 +24,7 @@ class ProfilesResource extends JsonResource
         $total_points = auth()->user()->viewLesson()->count() * 20;
         $current_points = $total_points - $previous_point_payments;
 
+
         if($this->user->role == 'teacher'){
             return ([
                 'id'=>$this->id,
@@ -36,7 +37,11 @@ class ProfilesResource extends JsonResource
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
                 'bio' => $this->bio,
-                'role' => $this->user->role,
+                'categories' => $this->whenLoaded('user', function () {
+                    return CategoryResource::collection($this->user->categories);
+                }),
+                'role' => $this->user->role
+
             ]);
         }
 
@@ -49,8 +54,12 @@ class ProfilesResource extends JsonResource
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
                 'bio' => $this->bio,
-                'role' => $this->user->role,
+                'categories' => $this->whenLoaded('user', function () {
+                    return CategoryResource::collection($this->user->categories);
+                }),
+                'role' => $this->user->role
             ]);
+
         }
 
         if(auth()->user()->id == $this->user->id ){
@@ -67,8 +76,12 @@ class ProfilesResource extends JsonResource
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
                 'bio' => $this->bio,
-                'role' => $this->user->role,
+                'categories' => $this->whenLoaded('user', function () {
+                    return CategoryResource::collection($this->user->categories);
+                }),
+                'role' => $this->user->role
             ]);
+
         }
 
         return ([
@@ -83,7 +96,10 @@ class ProfilesResource extends JsonResource
             'avatar_url' => $this->avatar_url,
             'birth_date' => $this->birth_date,
             'bio' => $this->bio,
-            'role' => $this->user->role,
+            'categories' => $this->whenLoaded('user', function () {
+                return CategoryResource::collection($this->user->categories);
+            }),
+            'role' => $this->user->role
 
         ]);
     }
