@@ -4,12 +4,13 @@ use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\SearchHistoryController;
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\BannedMiddleware;
 use App\Http\Middleware\StudentMiddleware;
 use App\Http\Middleware\TeacherMiddleware;
 use App\Http\Middleware\VerifiedEmailMiddleware;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class])->group(function () {
+Route::middleware(['auth:sanctum',VerifiedEmailMiddleware::class,BannedMiddleware::class])->group(function () {
 
     Route::get('courses', [CourseController::class, 'getCourses']);
     Route::post('course/create', [CourseController::class, 'createCourse'])->middleware(TeacherMiddleware::class);

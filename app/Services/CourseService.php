@@ -33,6 +33,15 @@ class CourseService
         $search_key = $request->input('search_key');
         $orderByOldest = $request->input('order_by_oldest');
 
+       if($search_key) $searchFilter = data_get($this->searchCourse($request), 'search_filter', collect());
+
+        if ($search_key && $searchFilter->pluck('id')->isEmpty()) {
+            return [
+                'data' => null,
+                'message' => 'Nothing to show.',
+                'status' => 200
+            ];
+        }
         if($search_key) $courses = Course::query()->whereIn('id',$this->searchCourse($request)['search_filter']->pluck('id'));
         else $courses = Course::query()->withCount('ratings') ;
 
@@ -55,7 +64,6 @@ class CourseService
             })
             ->when(auth()->user()->role == 'student', fn($q) => $q->where('approval_status','approved'))
             ->when( auth()->user()->role == 'teacher' , fn($q) => $q->where('teacher_id',auth()->user()->id))
-            ->whereDoesntHave('subscriptions', fn($q) => $q->where('student_id', auth()->user()->id))
             ->with(['lessons','subscriptions','teacher','category'])
             ->withCount('subscriptions')
             ->withAvg('ratings', 'rating')
@@ -137,8 +145,9 @@ class CourseService
             Lesson::create($lesson);
         }
 
+        $admin = User::query()->where('role','admin')->first();
         NotificationJob::dispatch(
-            collect([User::query()->where('role','admin')->first()]),
+            collect([$admin]),
             'course_review',
             'NEXORA Academy–Course review',
             $course->teacher->username." has added new course: $course->title.",
@@ -201,6 +210,15 @@ class CourseService
         if($course->approval_status != 'approved'){
             $course->approval_status = 'pending';
             $course->save();
+
+            $admin = User::query()->where('role','admin')->first();
+            NotificationJob::dispatch(
+                collect([$admin]),
+                'course_review',
+                'NEXORA Academy–Course review',
+                $course->teacher->username." has added new course: $course->title.",
+                $course->id
+            );
         }
 
 

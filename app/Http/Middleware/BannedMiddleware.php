@@ -19,10 +19,7 @@ class BannedMiddleware
     {
         if(auth()->user()->isBanned){
             return $this->apiResponse(
-                [
-                    'email' => 'maherhalaky@gmail.com',
-                    'link'  => 'mailto:maherhalaky@gmail.com'
-                ],
+               null,
                 "Your account has been banned.",
                 403
             );
