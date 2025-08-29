@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Log;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -51,6 +52,11 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function routeNotificationForFcm()
+    {
+        return $this->fcm_token;
     }
 
     public function subscriptions()
@@ -271,10 +277,6 @@ class User extends Authenticatable
     public function likes()
     {
         return $this->hasMany(Like::class);
-    }
-    public function routeNotificationForFcm()
-    {
-        return $this->fcm_token;
     }
 
 
