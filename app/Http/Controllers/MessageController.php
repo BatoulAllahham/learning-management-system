@@ -57,9 +57,7 @@ class MessageController extends Controller
             'content' => $sendMessageRequest->validated('content'),
             'status' => 'unread',
         ]);
-//        if ($receiver && $receiver->fcm_token) {
-//            $receiver->notify(new NewMessageNotification($sender, $message->content, $message->id));
-//        }
+
         NotificationJob::dispatch(
             collect([$receiver]),
             'course_message',
