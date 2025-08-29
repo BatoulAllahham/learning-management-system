@@ -21,20 +21,29 @@ class StatisticsService
         $year = $request->year ? $request->year : Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
         $previousMonth = $currentMonth - 1;
+        function courses($year)
+       {
+           $user = auth()->user();
 
-        $courses = Course::select(
-            DB::raw('MONTH(created_at) as month'),
-            DB::raw('COUNT(*) as total_courses')
-        )
-            ->when($user->role != 'admin', fn($q) => $q->where('teacher_id', $user->id))
-            ->whereYear('created_at', $year)
-            ->groupBy(DB::raw('MONTH(created_at)'))
-            ->orderBy(DB::raw('MONTH(created_at)'))
-            ->get();
+           $courses = Course::select(
+               DB::raw('MONTH(created_at) as month'),
+               DB::raw('COUNT(*) as total_courses')
+           )
+               ->when($user->role != 'admin', fn($q) => $q->where('teacher_id', $user->id))
+               ->whereYear('created_at', $year)
+               ->groupBy(DB::raw('MONTH(created_at)'))
+               ->orderBy(DB::raw('MONTH(created_at)'))
+               ->get();
+
+           return $courses;
+       }
+
+        $courses = courses($year);
+        $coursesInCurrentYear = courses(Carbon::now()->year);
 
 
-        $currentMonthCourses = $courses->firstWhere('month', $currentMonth)?->total_courses ?? 0;
-        $previousMonthCourses = $courses->firstWhere('month', $previousMonth)?->total_courses ?? 0;
+        $currentMonthCourses = $coursesInCurrentYear->firstWhere('month',  $currentMonth)?->total_courses ?? 0;
+        $previousMonthCourses = $coursesInCurrentYear->firstWhere('month',  $previousMonth)?->total_courses ?? 0;
 
 
         if ($previousMonthCourses > 0) {
@@ -63,31 +72,37 @@ class StatisticsService
     public function teacherEarningsStatistics($request)
     {
         $user = auth()->user();
-       // $teacherId = auth()->user()->id;
         $year = $request->year ? $request->year : Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
         $previousMonth = $currentMonth - 1;
 
+        function earnings($year)
+        {
+            $user = auth()->user();
+            $earnings = Subscription::select(
+                DB::raw('MONTH(subscribed_at) as month'),
+                $user->role == 'teacher' ? DB::raw('SUM(teacher_earning) as total_earning') :
+                    DB::raw('SUM(platform_earning) as total_earning')
 
-        $earnings = Subscription::select(
-            DB::raw('MONTH(subscribed_at) as month'),
-            $user->role == 'teacher' ? DB::raw('SUM(teacher_earning) as total_earning') :
-            DB::raw('SUM(platform_earning) as total_earning')
+            )
+                ->whereYear('subscribed_at', $year)
+                ->when($user->role == 'teacher', function ($q) use ($user) {
+                    $q->whereHas('course', function ($q) use ($user) {
+                        $q->where('teacher_id', $user->id);
+                    });
+                })
+                ->groupBy(DB::raw('MONTH(subscribed_at)'))
+                ->orderBy(DB::raw('MONTH(subscribed_at)'))
+                ->get();
+            return $earnings;
+        }
 
-        )
-            ->whereYear('subscribed_at', $year)
-            ->when($user->role == 'teacher', function ($q) use ($user) {
-                $q->whereHas('course', function ($q) use ($user) {
-                    $q->where('teacher_id', $user->id);
-                });
-            })
-            ->groupBy(DB::raw('MONTH(subscribed_at)'))
-            ->orderBy(DB::raw('MONTH(subscribed_at)'))
-            ->get();
+        $earnings = earnings($year);
+        $earningsInCurrentYear = earnings(Carbon::now()->year);
 
 
-        $currentMonthEarning = $earnings->firstWhere('month', $currentMonth)?->total_earning ?? 0;
-        $previousMonthEarning = $earnings->firstWhere('month', $previousMonth)?->total_earning ?? 0;
+        $currentMonthEarning = $earningsInCurrentYear->firstWhere('month',  $currentMonth)?->total_earning ?? 0;
+        $previousMonthEarning = $earningsInCurrentYear->firstWhere('month', $previousMonth)?->total_earning ?? 0;
 
 
         if ($previousMonthEarning > 0) {
@@ -96,7 +111,7 @@ class StatisticsService
             $changePercentage = $currentMonthEarning > 0 ? 100 : 0;
         }
 
-        $totalErning = $user->role == 'admin' ? Subscription::query()->sum('platform_earning'):
+        $totalEarning = $user->role == 'admin' ? Subscription::query()->sum('platform_earning'):
         Subscription::whereHas('course', function ($q) use ($user) {
             $q->where('teacher_id', $user->id);
         })->sum('teacher_earning');
@@ -106,7 +121,7 @@ class StatisticsService
                 'year' => $year,
                 'statistics' => $earnings,
                 'total_value_in_this_year' => round($earnings->sum('total_earning'), 2),
-                'total_value' => round($totalErning, 2),
+                'total_value' => round($totalEarning, 2),
                 'current_month_earning' => round($currentMonthEarning, 2),
                 'previous_month_earning' => round($previousMonthEarning, 2),
                 'change_percentage' => round($changePercentage, 2),
@@ -120,28 +135,39 @@ class StatisticsService
 
     public function teacherLessonStatistics($request)
     {
+
         $user = auth()->user();
-        $teacherId = auth()->user()->id;
         $year = $request->year ? $request->year : Carbon::now()->year;
         $currentMonth = Carbon::now()->month;
         $previousMonth = $currentMonth - 1;
 
-        $lessons = Lesson::select(
-            DB::raw('MONTH(lessons.created_at) as month'),
-            DB::raw('COUNT(*) as total_lessons')
-        )
-            ->whereYear('lessons.created_at', $year)
-            ->when($user->role == 'teacher', function ($q) use ($user) {
-                $q->whereHas('course', function ($q) use ($user) {
-                    $q->where('teacher_id', $user->id);
-                });
-            })
-            ->groupBy(DB::raw('MONTH(lessons.created_at)'))
-            ->orderBy(DB::raw('MONTH(lessons.created_at)'))
-            ->get();
+        function lessons($year)
+        {
+            $user = auth()->user();
 
-        $currentMonthLessons = $lessons->firstWhere('month', $currentMonth)?->total_lessons ?? 0;
-        $previousMonthLessons = $lessons->firstWhere('month', $previousMonth)?->total_lessons ?? 0;
+            $lessons = Lesson::select(
+                DB::raw('MONTH(lessons.created_at) as month'),
+                DB::raw('COUNT(*) as total_lessons')
+            )
+                ->whereYear('lessons.created_at', $year)
+                ->when($user->role == 'teacher', function ($q) use ($user) {
+                    $q->whereHas('course', function ($q) use ($user) {
+                        $q->where('teacher_id', $user->id);
+                    });
+                })
+                ->groupBy(DB::raw('MONTH(lessons.created_at)'))
+                ->orderBy(DB::raw('MONTH(lessons.created_at)'))
+                ->get();
+
+            return $lessons;
+        }
+
+        $lessons = lessons($year);
+        $lessonsInCurrentYear = lessons(Carbon::now()->year);
+
+
+        $currentMonthLessons = $lessonsInCurrentYear->firstWhere('month',  $currentMonth)?->total_lessons ?? 0;
+        $previousMonthLessons = $lessonsInCurrentYear->firstWhere('month',  $previousMonth)?->total_lessons ?? 0;
 
         if ($previousMonthLessons > 0) {
             $changePercentage = (($currentMonthLessons - $previousMonthLessons) / $previousMonthLessons) * 100;
@@ -180,20 +206,29 @@ class StatisticsService
         $currentMonth = Carbon::now()->month;
         $previousMonth = $currentMonth - 1;
 
+        function followers($year)
+        {
+            $teacherId = auth()->id();
+            $followers = DB::table('follows')
+                ->select(
+                    DB::raw('MONTH(created_at) as month'),
+                    DB::raw('COUNT(*) as total_followers')
+                )
+                ->where('followed_id', $teacherId)
+                ->whereYear('created_at', $year)
+                ->groupBy(DB::raw('MONTH(created_at)'))
+                ->orderBy(DB::raw('MONTH(created_at)'))
+                ->get();
 
-        $followers = DB::table('follows')
-            ->select(
-                DB::raw('MONTH(created_at) as month'),
-                DB::raw('COUNT(*) as total_followers')
-            )
-            ->where('followed_id', $teacherId)
-            ->whereYear('created_at', $year)
-            ->groupBy(DB::raw('MONTH(created_at)'))
-            ->orderBy(DB::raw('MONTH(created_at)'))
-            ->get();
+            return $followers;
+        }
 
-        $currentMonthFollowers = $followers->firstWhere('month', $currentMonth)?->total_followers ?? 0;
-        $previousMonthFollowers = $followers->firstWhere('month', $previousMonth)?->total_followers ?? 0;
+        $followers = followers($year);
+        $followersInCurrentYear = followers(Carbon::now()->year);
+
+
+        $currentMonthFollowers = $followersInCurrentYear->firstWhere('month',  $currentMonth)?->total_followers ?? 0;
+        $previousMonthFollowers = $followersInCurrentYear->firstWhere('month',  $previousMonth)?->total_followers ?? 0;
 
         if ($previousMonthFollowers > 0) {
             $changePercentage = (($currentMonthFollowers - $previousMonthFollowers) / $previousMonthFollowers) * 100;
@@ -227,20 +262,31 @@ class StatisticsService
         $currentMonth = Carbon::now()->month;
         $previousMonth = $currentMonth - 1;
 
-        $users = User::select(
-            DB::raw('MONTH(created_at) as month'),
-            DB::raw('COUNT(*) as total_users')
-        )
-            ->when($teaches ,fn($q) => $q->where('role','teacher'))
-            ->when($students ,fn($q) => $q->where('role','student'))
-            ->whereYear('created_at', $year)
-            ->groupBy(DB::raw('MONTH(created_at)'))
-            ->orderBy(DB::raw('MONTH(created_at)'))
-            ->get();
+        function users($request,$year)
+        {
+            $teaches = $request->input('teachers');
+            $students = $request->input('students');
+            $users = User::select(
+                DB::raw('MONTH(created_at) as month'),
+                DB::raw('COUNT(*) as total_users')
+            )
+                ->when($teaches ,fn($q) => $q->where('role','teacher'))
+                ->when($students ,fn($q) => $q->where('role','student'))
+                ->whereYear('created_at', $year)
+                ->groupBy(DB::raw('MONTH(created_at)'))
+                ->orderBy(DB::raw('MONTH(created_at)'))
+                ->get();
+
+            return $users;
+        }
+
+        $users =users($request,$year);
+        $usersInCurrentYear =users($request,Carbon::now()->year);
 
 
-        $currentMonthUsers = $users->firstWhere('month', $currentMonth)?->total_users ?? 0;
-        $previousMonthUsers = $users->firstWhere('month', $previousMonth)?->total_users ?? 0;
+
+        $currentMonthUsers = $usersInCurrentYear->firstWhere('month',  $currentMonth)?->total_users ?? 0;
+        $previousMonthUsers = $usersInCurrentYear->firstWhere('month',  $previousMonth)?->total_users ?? 0;
 
 
         if ($previousMonthUsers > 0) {
