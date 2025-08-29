@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\NotificationJob;
 use App\Notifications\NewMessageNotification;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,8 +26,17 @@ class MessageController extends Controller
         /** @var User $sender */
         $sender = Auth::user();
         $receiverId = $sendMessageRequest->validated('receiver_id');
+
+
         /** @var User|null $receiver */
         $receiver = User::query()->find($receiverId);
+
+        if(!$receiver){
+            return $this->apiResponse(
+                null,
+                'User not found.',
+                400);
+        }
 
         $conversation = Conversation::query()->where(
             fn($query) => $query->where('sender_id', $sender->id)->where('receiver_id', $receiverId)
@@ -47,9 +57,14 @@ class MessageController extends Controller
             'content' => $sendMessageRequest->validated('content'),
             'status' => 'unread',
         ]);
-        if ($receiver && $receiver->fcm_token) {
-            $receiver->notify(new NewMessageNotification($sender, $message->content, $message->id));
-        }
+
+        NotificationJob::dispatch(
+            collect([$receiver]),
+            'course_message',
+            $sender->username,
+            $message,
+            $conversation->id
+        );
 
         return $this->apiResponse(
             $message,

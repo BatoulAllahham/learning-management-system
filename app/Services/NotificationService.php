@@ -59,18 +59,21 @@ class NotificationService
         }
 
         try {
+            if($type != 'new_message')
+            {
+                NotificationModel::query()->create([
+                    'type' => $type,
+                    'notifiable_type' => 'App\Models\User',
+                    'notifiable_id' => $user['id'],
+                    'data' => json_encode([
+                        'user' => $user['username'],
+                        'title' => $title,
+                        'message' => $message,
+                        'object_id' => $object_id,
+                    ]),
+                ]);
+            }
 
-            NotificationModel::query()->create([
-                'type' => $type,
-                'notifiable_type' => 'App\Models\User',
-                'notifiable_id' => $user['id'],
-                'data' => json_encode([
-                    'user' => $user['username'],
-                    'title' => $title,
-                    'message' => $message,
-                    'object_id' => $object_id,
-                ]),
-            ]);
 
             if($user->fcm_token){
                 $messaging->send($cloudMessage);
