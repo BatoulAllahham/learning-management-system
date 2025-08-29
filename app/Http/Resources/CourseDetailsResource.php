@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Rating;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -49,7 +50,7 @@ class CourseDetailsResource extends JsonResource
 
         $myEarnings = auth()->user()->role == 'admin'? $this->subscriptions->sum('platform_earning') :
             $this->subscriptions->sum('teacher_earning') ;
-        if(auth()->user()->role != 'user'){
+        if(auth()->user()->role != 'student'){
             return [
                 'id' => $this->id,
                 'category' =>[
@@ -83,7 +84,7 @@ class CourseDetailsResource extends JsonResource
                     'is_solved' => $this->quiz->results()->where('user_id',auth()->user()->id)->first() ? true : false,
                 ] : null ,
                 'created_at' => $this->created_at->format('d M Y, H:i'),
-                'deleted_at' => Carbon::parse($this->deleted_at)
+                'deleted_at' => Carbon::parse($this->deleted_at),
             ];
         }
 
@@ -119,7 +120,8 @@ class CourseDetailsResource extends JsonResource
                 'is_solved' => $this->quiz->results()->where('user_id',auth()->user()->id)->first() ? true : false,
             ] : null ,
             'created_at' => $this->created_at->format('d M Y, H:i'),
-            'deleted_at' => Carbon::parse($this->deleted_at)
+            'deleted_at' => Carbon::parse($this->deleted_at),
+            'my_rating' => Rating::where('student_id', auth()->id())->where('course_id', $this->id)->first()->rating ?? 'add rating',
         ];
     }
 }

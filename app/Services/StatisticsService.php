@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\DB;
 class StatisticsService
 {
 
+
+
     public function teacherCourseStatistics($request)
     {
 
@@ -199,6 +201,8 @@ class StatisticsService
 
 
 
+
+
     public function teacherFollowersStatistics($request)
     {
         $teacherId = auth()->id();
@@ -250,6 +254,8 @@ class StatisticsService
             'status' => 200
         ];
     }
+
+
 
 
 
@@ -337,6 +343,7 @@ class StatisticsService
             'status' => 200
         ];
     }
+
 
 
     public function subscriptionStatistics($request)
