@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Http\Resources\UserResource;
 use App\Jobs\SendVerificationCodeJob;
+use App\Models\Course;
 use App\Models\Profile;
 use App\Models\User;
 use App\Notifications\VerificationCode;
@@ -19,7 +20,7 @@ class UserService
     public function register($request){
         $user = User::create($request->all());
         $code = $this->otp->generate($user->email,'numeric',6,50);
-        SendVerificationCodeJob::dispatch($user,$code);
+       // SendVerificationCodeJob::dispatch($user,$code);
         $user->notify(new VerificationCode($code->token));
         $token = $user->createToken('auth_token')->plainTextToken;
         Profile::create([
@@ -78,7 +79,8 @@ class UserService
         $token = $user->createToken('auth_token')->plainTextToken;
         User::where('id',$user->id)->update(['email_verified_at'=>null]);
         $code = $this->otp->generate($user->email,'numeric',6,50);
-        SendVerificationCodeJob::dispatch($user,$code);
+        $user->notify(new VerificationCode($code->token));
+       // SendVerificationCodeJob::dispatch($user,$code);
         return [
             'data' =>[
                 'token' => $token
@@ -108,7 +110,8 @@ class UserService
         $user = auth()->user();
         User::where('id',$user->id)->update(['email_verified_at'=>null]);
         $code = $this->otp->generate($user->email,'numeric',6,50);
-        SendVerificationCodeJob::dispatch($user,$code);
+        $user->notify(new VerificationCode($code->token));
+        //SendVerificationCodeJob::dispatch($user,$code);
         return [
             'data' =>null,
             'message' => 'Send verification code successfully',
@@ -160,9 +163,43 @@ class UserService
 
     }
 
-    public function desrtoy()
+    public function destroy()
     {
         $user = auth()->user();
 
+        if($user->role == 'teacher')
+        {
+            Course::query()->where('teacher_id', $user->id)->update(['deleted_at' => now()]);
+            $user->update([
+                'username' => 'Nx Academy',
+                'email' => "NxAcademy$user->id@gmail.com",
+                'password' =>bcrypt("555555"),
+            ]);
+
+        }else{
+
+            $user->update([
+                'username' => 'Delete Account',
+                'email' => "deleteAccount$user->id@gmail.com",
+                'password' =>bcrypt("666666"),
+                'deleted_at' => now()
+            ]);
+        }
+
+        $user->fcm_token = null;
+        $user->tokens()->delete();
+        $user->save();
+
+        $user->profile->update([
+            'avatar_url' => null,
+            'birth_date' => null,
+        ]);
+
+
+        return [
+            'data' => null,
+            'message' => 'User deleted successfully',
+            'status' => 200
+        ];
     }
 }

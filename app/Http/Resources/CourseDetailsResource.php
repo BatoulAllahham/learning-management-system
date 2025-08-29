@@ -44,7 +44,7 @@ class CourseDetailsResource extends JsonResource
                 'requirements_to_start' => $this->requirements_to_start,
                 'tags' => $this->tags->pluck('tagName')->toArray(),
                 'created_at' => $this->created_at->format('d M Y, H:i'),
-                'deleted_at' => Carbon::parse($this->deleted_at)
+                'deleted_at' => $this->deleted_at,
             ];
         }
 
@@ -84,7 +84,7 @@ class CourseDetailsResource extends JsonResource
                     'is_solved' => $this->quiz->results()->where('user_id',auth()->user()->id)->first() ? true : false,
                 ] : null ,
                 'created_at' => $this->created_at->format('d M Y, H:i'),
-                'deleted_at' => Carbon::parse($this->deleted_at),
+                'deleted_at' => $this->deleted_at,
             ];
         }
 
@@ -120,7 +120,7 @@ class CourseDetailsResource extends JsonResource
                 'is_solved' => $this->quiz->results()->where('user_id',auth()->user()->id)->first() ? true : false,
             ] : null ,
             'created_at' => $this->created_at->format('d M Y, H:i'),
-            'deleted_at' => Carbon::parse($this->deleted_at),
+            'deleted_at' => $this->deleted_at,
             'my_rating' => Rating::where('student_id', auth()->id())->where('course_id', $this->id)->first()->rating ?? 'add rating',
         ];
     }

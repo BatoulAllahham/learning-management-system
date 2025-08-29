@@ -34,7 +34,7 @@ class LessonResource extends JsonResource
                 'is_viewed' => auth()->user()->viewLesson()->where('lesson_id',$this->id)->exists() ? true : false,
                 'is_liked' => auth()->user()->likes()->where('likeable_type','App\Models\Lesson')
                     ->where('likeable_id',$this->id)->exists() ? true : false,
-                'deleted_at' => Carbon::parse($this->deleted_at)
+                'deleted_at' => $this->deleted_at,
             ];
         }
 
@@ -61,7 +61,7 @@ class LessonResource extends JsonResource
                 'likes_count' => $this->likes->count(),
                 'comment_count' => $this->comments->count(),
                 'report_count' => $this->reports->count(),
-                'deleted_at' => Carbon::parse($this->deleted_at)
+                'deleted_at' => $this->deleted_at,
             ];
         }
 
@@ -74,7 +74,7 @@ class LessonResource extends JsonResource
             'video_duration' => gmdate('H:i:s', $this->video_duration),
             'is_free' => $this->is_free,
             'is_viewed' => auth()->user()->viewLesson()->where('lesson_id',$this->id)->exists() ? true : false,
-            'deleted_at' => Carbon::parse($this->deleted_at)
+            'deleted_at' => $this->deleted_at,
         ];
     }
 }
