@@ -60,7 +60,7 @@ class MessageController extends Controller
 
         NotificationJob::dispatch(
             collect([$receiver]),
-            'course_message',
+            'new_message',
             $sender->username,
             $message,
             $conversation->id
