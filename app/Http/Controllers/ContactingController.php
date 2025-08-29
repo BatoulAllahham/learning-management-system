@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\MessageStatus;
 use App\Http\Requests\ContactingMessageRequest;
 use App\Http\Requests\IndexContactMessagesRequest;
 use App\Http\Requests\ShowContactMessageRequest;
@@ -70,8 +71,8 @@ class ContactingController extends Controller
         if (!$message) {
             return $this->apiResponse(null,'Contact message not found.', 404);
         }
-        if ($message->status === 'unread') {
-            $message->status = 'read';
+        if ($message->status === MessageStatus::Unread) {
+            $message->status = MessageStatus::Read;
             $message->save();
         }
 
@@ -82,7 +83,7 @@ class ContactingController extends Controller
             'Contact message details retrieved successfully.',
             200
         );
-}
+    }
 
 
 

@@ -9,30 +9,36 @@ use Illuminate\Support\Facades\Auth;
 class AddPdfRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Only teachers are allowed to upload PDFs.
      */
     public function authorize(): bool
     {
-        /** @var User $currentUser */
+        /** @var User|null $currentUser */
         $currentUser = Auth::user();
-        return $currentUser && $currentUser->role === 'teacher' ;
+        return $currentUser && $currentUser->role === 'teacher';
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Validation rules.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, mixed>
      */
     public function rules(): array
     {
         return [
             'lesson_id' => ['required', 'integer', 'exists:lessons,id'],
-            'title' => 'required|string|max:255',
-            'pdf_url' => 'required|url|ends_with:.pdf',
+            'title' => ['required', 'string', 'max:255'],
+            'pdf_url' => ['required', 'url', 'regex:/\.pdf(\?.*)?$/i'],
+//            'pdf_file'  => ['required', 'file', 'mimetypes:application/pdf', 'max:10240'],
+
         ];
     }
 
-
+    /**
+     * Custom error messages.
+     *
+     * @return array<string, string>
+     */
     public function messages(): array
     {
         return [
@@ -43,8 +49,8 @@ class AddPdfRequest extends FormRequest
             'title.string' => 'The PDF title must be text.',
             'title.max' => 'The PDF title may not be longer than :max characters.',
             'pdf_url.required' => 'The PDF URL is required.',
-            'pdf_url.string' => 'The PDF URL must be a string.',
             'pdf_url.url' => 'The PDF URL must be a valid link.',
+            'pdf_url.regex' => 'The file must have a .pdf extension.',
         ];
     }
 }
