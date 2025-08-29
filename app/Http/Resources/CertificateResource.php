@@ -22,6 +22,7 @@ class CertificateResource extends JsonResource
             'course' => [
                 'id' => $course->id,
                 'title' => $course->title,
+                'image_url' => $course->image_url,
             ],
             'certificate_url' => $this->certificate_url,
             'teacher_name' => $this->teacher_name,
