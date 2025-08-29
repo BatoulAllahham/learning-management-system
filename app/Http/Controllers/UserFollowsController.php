@@ -142,8 +142,6 @@ class UserFollowsController extends Controller
         $perPage = (int) $request->input('per_page', 6);
 
         $paginated = $currentUser->followers()->with('profile.user')->paginate($perPage);
-
-        // Transform items to only include the profile
         $paginated->getCollection()->transform(function ($item) {
             return $item->profile;
         });

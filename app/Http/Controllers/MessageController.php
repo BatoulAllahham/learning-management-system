@@ -19,6 +19,7 @@ use Kreait\Firebase\Messaging\Notification;
 class MessageController extends Controller
 {
     use ApiResponse;
+
     public function sendMessage(MessageRequest $sendMessageRequest)
     {
         /** @var User $sender */
@@ -47,15 +48,14 @@ class MessageController extends Controller
             'status' => 'unread',
         ]);
         if ($receiver && $receiver->fcm_token) {
-            $receiver->notify(new NewMessageNotification($sender->username, $message->content, $message->id));
+            $receiver->notify(new NewMessageNotification($sender, $message->content, $message->id));
         }
 
         return $this->apiResponse(
             $message,
             'Message sent successfully.',
-            201
-        );
-    }
+            200);
+        }
 
 
     public function update(UpdateMessageRequest $updateMessageRequest)
