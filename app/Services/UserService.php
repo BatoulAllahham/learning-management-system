@@ -6,6 +6,7 @@ use App\Http\Resources\UserResource;
 use App\Jobs\SendVerificationCodeJob;
 use App\Models\Profile;
 use App\Models\User;
+use App\Notifications\VerificationCode;
 use Ichtrojan\Otp\Otp;
 
 class UserService
@@ -19,6 +20,7 @@ class UserService
         $user = User::create($request->all());
         $code = $this->otp->generate($user->email,'numeric',6,50);
         SendVerificationCodeJob::dispatch($user,$code);
+        $user->notify(new VerificationCode($code->token));
         $token = $user->createToken('auth_token')->plainTextToken;
         Profile::create([
             'user_id' => $user->id,
@@ -155,6 +157,12 @@ class UserService
                 'message'=>'User has been banned successfully',
                 'status' => 200
             ];
+
+    }
+
+    public function desrtoy()
+    {
+        $user = auth()->user();
 
     }
 }
