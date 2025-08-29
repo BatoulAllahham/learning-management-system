@@ -40,6 +40,7 @@ class ProfilesResource extends JsonResource
                 'categories' => $this->whenLoaded('user', function () {
                     return CategoryResource::collection($this->user->categories);
                 }),
+                'role' => $this->user->role
 
             ]);
         }
@@ -56,6 +57,7 @@ class ProfilesResource extends JsonResource
                 'categories' => $this->whenLoaded('user', function () {
                     return CategoryResource::collection($this->user->categories);
                 }),
+                'role' => $this->user->role
             ]);
         }
 
@@ -76,6 +78,7 @@ class ProfilesResource extends JsonResource
                 'categories' => $this->whenLoaded('user', function () {
                     return CategoryResource::collection($this->user->categories);
                 }),
+                'role' => $this->user->role
             ]);
         }
 
@@ -94,6 +97,7 @@ class ProfilesResource extends JsonResource
             'categories' => $this->whenLoaded('user', function () {
                 return CategoryResource::collection($this->user->categories);
             }),
+            'role' => $this->user->role
 
         ]);
     }
