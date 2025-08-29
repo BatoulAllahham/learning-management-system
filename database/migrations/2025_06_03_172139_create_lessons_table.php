@@ -20,6 +20,7 @@ return new class extends Migration
             $table->float('video_duration');
             $table->string('image_url');
             $table->boolean('is_free')->default(false);
+            $table->softDeletes();
             $table->timestamps();
         });
     }

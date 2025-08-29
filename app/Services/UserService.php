@@ -38,6 +38,14 @@ class UserService
         }
         $user = User::where('email',$request->email)->first();
 
+        if($user->isBanned){
+            return [
+                'data' => null,
+                'message'=>"Your account has been banned.",
+                'status' => 403
+            ];
+        }
+
         if (!($request->is('api/login') && $user->role == 'student'||
             $request->is('api/teacher/login') && $user->role == 'teacher' ||
             $request->is('api/admin/login') && $user->role == 'admin'

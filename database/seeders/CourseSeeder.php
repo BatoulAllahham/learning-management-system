@@ -1623,6 +1623,527 @@ class CourseSeeder extends Seeder
             Lesson::create(array_merge($lesson, ['course_id' => $course16->id]));
         }
 
+        // course 17
+        $course17 = Course::create([
+            'teacher_id' => 8,
+            'category_id' => 9,
+            'title' => 'OpenAI Tutorial (the Basics)',
+            'requirements_to_start' => 'No advanced skills are required, but you should have : Basic computer literacy – navigating the web, copy/pasting text, creating files.',
+            'description' => "'In this OpenAI tutorial series you'll learn the basics of how to leverage AI to make small application that generates text and images'",
+            'is_free' => false,
+            'price' => 70,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754936635/0_nQqimEZCsX6UfdPu_fjur1x.png',
+        ]);
+
+        $lessons17 = [
+            [
+                'title' => 'Intro & Setup',
+                'description' => " This lesson walks you through creating an OpenAI account, accessing the platform, and preparing your workspace so you’re ready for hands-on AI experiments.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754936984/OpenAI_Tutorial__1_-_Intro___Setup_480P_ba18qm.mp4',
+                'video_duration' => 572,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754936633/download_12_fefmiw.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Chat Completion',
+                'description' => " In this lesson we'll look at chat completion to replicate a similar behaviour to ChatGPT. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754937473/OpenAI_Tutorial__2_-_Chat_Completion_720P_HD_mlhv1m.mp4',
+                'video_duration' => 746,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754936634/download_ftf5cw.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Image Generation',
+                'description' => " Learn how to create stunning AI-generated images using OpenAI’s image tools. This lesson covers choosing the right prompts, adjusting styles and sizes, and refining results to bring your ideas to life visually.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754937858/OpenAI_Tutorial__3_-_Image_Generation_720P_HD_xlu8fn.mp4',
+                'video_duration' => 299,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754936634/download_1_xfcgmb.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Making an Express API',
+                'description' => " Learn how to build a simple API with Express.js that connects to OpenAI. This lesson walks you through setting up your server, handling requests, and sending AI-generated responses to your application.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1754937011/OpenAI_Tutorial__4_-_Making_an_Express_API_720P_HD_kykowv.mp4',
+                'video_duration' => 573,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754936634/download_2_elknfq.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Adding a Frontend',
+                'description' => " Discover how to create a user-friendly interface for your OpenAI-powered app. This lesson shows you how to connect your frontend to your Express API, send user input to OpenAI, and display AI responses in a clean, interactive design.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755078122/OpenAI_Tutorial__5_-_Adding_a_Frontend_720P_HD_vrqil3.mp4',
+                'video_duration' => 869,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1754936634/images_rryba3.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons17 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course17->id]));
+        }
+
+
+
+        // course 18
+        $course18 = Course::create([
+            'teacher_id' => 4,
+            'category_id' => 3,
+            'title' => 'React Native Tutorial for Beginners',
+            'requirements_to_start' => 'Basic JavaScript knowledge – understanding variables, functions, and objects.',
+            'description' => "'Hey gang, and welcome to your first React Native tutorial for beginners. In this series we'll go from novice to ninja and create a React Native app from scratch.'",
+            'is_free' => false,
+            'price' => 80,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755086529/e92891dc883c4553c9d11bd6f64e1283_sexgm7.jpg',
+        ]);
+
+        $lessons18 = [
+            [
+                'title' => 'Introduction',
+                'description' => " first though, we'll get set up and talk about what React Native actually is.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755088503/React_Native_Tutorial__1_-_Introduction_480P_neic8w.mp4',
+                'video_duration' => 507,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755086532/maxresdefault_di4jfk.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Creating a React Native App',
+                'description' => " Hey gang, in this React Native tutorial we'll talk about the different way to create aReact Native app, and use Expo to create ours. I'll also show you how to run the app on a real device & android emulator. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755088559/React_Native_Tutorial__2_-_Creating_a_React_Native_App_720P_HD_y8potr.mp4',
+                'video_duration' => 1128,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755086531/download_das1sk.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Views, Text & Styles',
+                'description' => " Hey gang, in this React Native tutorial for beginners we'll take a look at 2 buil-in components - the View component and the Text component. We'll also see how to create a 'stylesheet' in React Native too, to style our components. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755088751/React_Native_Tutorial__3_-_Views__Text___Styles_720P_HD_ol8zos.mp4',
+                'video_duration' => 554,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755086529/images_yb9btj.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Using State',
+                'description' => " Hey gang, in this React Native tutorial I'll show you how we can use tate in our components. This is very similar to how we would use state in a standard React web app. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755088767/React_Native_Tutorial__4_-_Using_State_720P_HD_ydue4r.mp4',
+                'video_duration' => 578,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755086531/maxresdefault_1_rswlpf.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Text Inputs',
+                'description' => " Hey gang, in this React Native tutorial we'll take a look at capturing user input by using Text Input components. These come baked into the React Native library. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755088727/React_Native_Tutorial__5_-_Text_Inputs_720P_HD_mbb5os.mp4',
+                'video_duration' => 514,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755086530/hqdefault_tedlbi.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Lists & ScrollView',
+                'description' => " Hey gang, in this React Native tutorial we'll talk about how to display lists of data in our apps. To do this we also need to look at a component called ScrollView, which allows us to scroll through long lists that are bigger than the area available on the screen ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755088754/React_Native_Tutorial__6_-_Lists___ScrollView_720P_HD_e6flcn.mp4',
+                'video_duration' => 474,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755086530/download_1_uks9km.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons18 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course18->id]));
+        }
+
+
+        // course 19
+        $course19 = Course::create([
+            'teacher_id' => 7,
+            'category_id' => 7,
+            'title' => 'Photography Made Easy - Complete Course by Geographic Photographer',
+            'requirements_to_start' => 'Any camera with manual settings , No prior experience needed , Willingness to learn & practice',
+            'description' => 'Learn to move beyond Auto mode with award-winning Geographic photographer Chris Bray. Master composition, exposure, aperture, shutter speed, ISO, lighting & more to capture stunning photos with confidence.',
+            'is_free' => false,
+            'price' => 100,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098151/photography_stock-770x365_nhpgqt.jpg',
+        ]);
+
+        $lessons19 = [
+            [
+                'title' => 'Learn Photography - Simple, Practical',
+                'description' => " Intro to my free 10-part photography course! I’ll quickly share how I went from zero to shooting for National Geographic, Australian Geographic, and Discovery. This is your first look at my journey—and what’s coming in the next 9 videos. Like, subscribe, and let’s get started!",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755099083/Learn_Photography_-_Simple__Practical_-_Free_Photography_Course_1_10_480P_hxfxyd.mp4',
+                'video_duration' => 803,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098153/download_uhmeit.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => "'Get off 'Auto' mode - Photography Basics'",
+                'description' => " Get off 'Auto' mode and take control of your camera! Learn everything from the basics of how your camera works and correct technique through to setting your AF mode, AF points, resolution and more.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755099034/Get_off__Auto__mode_-_Photography_Basics__Photography_Course_2_10_720P_HD_buerzd.mp4',
+                'video_duration' => 766,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098151/download_7_ug2mlg.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Top 10 Composition Tips',
+                'description' => " Ten easy but powerful rules that'll make your photos look ten times better! Rule of thirds, leading lines, what to look for in a background and more! ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755422080/Top_10_Composition_Tips_-_Photography_Course_3_10_480P_vhh9sf.mp4',
+                'video_duration' => 1011,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098152/download_4_pq094v.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Perfect Exposure & Metering made EASY',
+                'description' => " Are your photos too dark or too bright? What metering mode should you use? What's a Histogram? Learn how to get perfect exposure every time with exposure compensation and so much more ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755426185/Perfect_Exposure___Metering_made_EASY_-_Photography_Course_4_10_360P_cwyxrj.mp4',
+                'video_duration' => 1234,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098151/download_2_dtjdcv.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Aperture & Depth of Field made EASY',
+                'description' => " At last! Aperture, f/numbers and depth of field explained in a way that makes sense! We look at understanding 'Av mode' / 'A mode' on your camera, some common issues and problems, how to get the best blurry background for portrait photos and a deep depth of field for landscapes, finishing with practical session #2. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755423969/Aperture___Depth_of_Field_made_EASY_-_Photography_Course_5_10_480P_-_Copy_ggyaap.mp4',
+                'video_duration' => 1042,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098152/download_1_jznfuk.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Shutter Speed & Movement made EASY',
+                'description' => " Learn how to freeze a bird in flight, capture the flow of a waterfall, star trails, paint with light, panning, low-light shots and more! This lecture explains how shutter speed effects movement, how to use Tv (S) mode, drive modes etc, finishing with practical session #3. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755422084/Shutter_Speed___Movement_made_EASY_-_Photography_Course_6_10_480P_r7xrjk.mp4',
+                'video_duration' => 929,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098151/download_3_xckwfy.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'ISO: What It Is & How To Use It',
+                'description' => " What is ISO? How to use it, how NOT to use it, when to use Auto ISO and what is ISO noise? We'll also explore Manual and Bulb mode and finish with the very worthwhile practical session #4. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755422054/ISO__What_It_Is___How_To_Use_It_-_Photography_Course_7_10_480P_ns2kbs.mp4',
+                'video_duration' => 720,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098151/download_6_izkah0.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Lighting made EASY: Type, Direction, Flash, White Balance, Filters',
+                'description' => " Lighting basics for photography: How types of light (sun, shade, flash etc) affect your shot and how its direction makes your subject look more or less 3D because of shadows etc. We also explore flash, filters, white balance and more. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755426149/Lighting_made_EASY__Type__Direction__Flash__White_Balance__Filters_-_Photography_Course_8_10_360P_i2wz78.mp4',
+                'video_duration' => 1057,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098152/download_8_is8gmr.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Lenses made EASY! Focal Length, Speed, Stabilizing etc',
+                'description' => " Understanding Lenses: What is focal length? What's the Speed of a lens? Stabilization? Standard vs Wide vs Telephoto? What shutter speed can I hand hold? Focusing tips, manual focus MF and much more. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755424555/Lenses_made_EASY__Focal_Length__Speed__Stabilizing_etc_-_Photography_course_9_10_720P_HD_e7xgir.mp4',
+                'video_duration' => 803,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098152/download_5_woc7yy.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Practical Photography made EASY',
+                'description' => " Hard drives & memory cards, sensor cleaning, post-production, getting into the industry and more. This final lecture covers a variety of things I'd hate for someone to do a photography course and not be told. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755422037/Practical_Photography_made_EASY_-_Photography_Course_10_10_720P_HD_gg5op7.mp4',
+                'video_duration' => 1044,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098152/download_9_ivhtgh.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'LEARN PHOTOGRAPHY FAST ',
+                'description' => " Learn photography fast! Award-winning Australian Geographic photographer Chris Bray condenses the world’s most popular course into 30 minutes—covering composition, exposure, aperture, shutter speed, ISO, and lighting.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755426195/LEARN_PHOTOGRAPHY_FAST_-_Complete_Course_in_30_MINUTES_360P_bcsgju.mp4',
+                'video_duration' => 1795,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755098152/download_10_nqtufh.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons19 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course19->id]));
+        }
+
+
+        // course 20
+        $course20 = Course::create([
+            'teacher_id' => 8,
+            'category_id' => 8,
+            'title' => 'Data Science Foundation Course | Simplilearn',
+            'requirements_to_start' => ' Comfortable using a computer, browsing the internet, and handling files , Familiarity with basic algebra, percentages, and simple statistical concepts (mean, median, etc.) , No Coding Experience Required (But Helpful)',
+            'description' => 'Start your data science journey with this beginner-friendly course—Learn Python, data analysis, statistics, and intro to machine learning. Covers Pandas, NumPy, Matplotlib & more. Self-paced, practical, and perfect for anyone looking to break into data science or AI.',
+            'is_free' => false,
+            'price' => 90,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755429358/3bfb9b15eda8bc64fa3cdd3cb9357a88_lfvpmd.jpg',
+        ]);
+
+        $lessons20 = [
+            [
+                'title' => 'Introduction to Data Science Course ',
+                'description' => " Start your data science journey with this quick intro. Learn what it is, why it matters, and how it's used in healthcare, finance, and tech. Discover key skills, tools, career paths, and what the course covers.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755427771/Lesson_-_1___Introduction_to_Data_Science_Course___Simplilearn_720P_HD_tmjabj.mp4',
+                'video_duration' => 74,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755428516/download_ps8t4u.png',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Introduction to Data Science',
+                'description' => " Dive deeper into data science fundamentals—understand the data lifecycle, key roles (like data analysts and scientists), and tools used in the field. Get a clear picture of how data drives decisions in real-world industries.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755427818/Lesson_-_2___Introduction_to_Data_Science___Simplilearn_720P_HD_vj70ar.mp4',
+                'video_duration' => 596,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755429779/download_1_rmqtt8.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'What is Data Science',
+                'description' => " Explore the core of data science—what it really means, its key components (data, algorithms, domain knowledge), and how it differs from related fields like AI and machine learning. Real-world examples included.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755427834/Lesson_-_3___What_is_Data_Science___Simplilearn_720P_HD_acqg9y.mp4',
+                'video_duration' => 2469,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755428520/download_3_dc1soi.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => ' Data Analyst vs Data Scientist vs Data Engineer',
+                'description' => " Understand the key differences between these three in-demand roles—what they do, skills needed, tools used, and career paths. Clear, concise, and perfect for beginners deciding which path to pursue.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755427781/Lesson_-_4___Data_Analyst_vs_Data_Scientist_vs_Data_Engineer___Simplilearn_720P_HD_ubtqbu.mp4',
+                'video_duration' => 428,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755428519/download_2_to7g06.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Data Science Life Cycle ',
+                'description' => " Learn the step-by-step stages of a real data science project: from problem definition and data collection to analysis, modeling, and deployment.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755427734/Lesson_-_5___Data_Science_Life_Cycle___Simplilearn_720P_HD_mbijuf.mp4',
+                'video_duration' => 1016,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755428516/download_5_so9zbd.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Statistic for Data Science',
+                'description' => " Get introduced to key statistical concepts every data scientist needs—mean, median, variance, distributions, and more. Learn how statistics powers data analysis and decision-making.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755427823/Lesson_-_6___Statistic_for_Data_Science___Simplilearn_720P_HD_m4lri5.mp4',
+                'video_duration' => 1188,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755428521/download_4_kkz5g7.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons20 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course20->id]));
+        }
+
+
+        // course 21
+        $course21 = Course::create([
+            'teacher_id' => 8,
+            'category_id' => 9,
+            'title' => 'Whiteboard Programming',
+            'requirements_to_start' => 'No Prior Programming Experience Needed , Basic Understanding of Computers , Willingness to Think Logically , Very Basic Math',
+            'description' => 'Strengthen your foundations of programming skills with easy-to-learn whiteboard animations that covering programming, technology, and operations part of application development!',
+            'is_free' => true,
+            'price' => 0,
+            'is_completed' => false,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755491720/fac8217d38d0d037fa65c2f59bf5b4c3_zavdvq.jpg',
+        ]);
+
+        $lessons21 = [
+            [
+                'title' => 'Types of ML Models Basics',
+                'description' => " Confused about understanding machine learning models? Well, this video will help you grab the basics of each one of them. From what they are, to why they are used, and what purpose do they serve. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755491482/All_Machine_Learning_Models_Explained_in_5_Minutes___Types_of_ML_Models_Basics_360P_ev0wmr.mp4',
+                'video_duration' => 301,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755491722/download_fcftjr.png',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'What is Blockchain Technology and How Does it Work',
+                'description' => " Wondering what is blockchain? how does blockchain works? or, what makes it so popular? Well, no worries. In this video, I'll share with you what is blockchain technology, its use case, impact, and a few benefits. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755491624/What_is_Blockchain_Technology_and_How_Does_it_Work___Blockchain_Explained_in_6_minutes_360P_lqjccl.mp4',
+                'video_duration' => 403,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755491722/images_ofhr7v.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => '10 Top Github Repos for Every Developer (Essentials)',
+                'description' => " This video will help you discover the most popular GitHub repos & their applications. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755491679/10_Top_Github_Repos_for_Every_Developer_Essentials___Best_GitHub_Repositories_360P_wrpkwn.mp4',
+                'video_duration' => 274,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755491718/images_1_mefrs3.png',
+                'is_free' => true,
+            ],
+            [
+                'title' => '11 Top Android Studio Plugins for Faster Development',
+                'description' => " The right Android Studio plugins can help make your work more efficient, smarter, and faster. But the ever-growing list of top android studio plugins can be overwhelming. Bearing that in mind, I’ve created a list of most popular Android Studio plugins to ease the selection headache. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755491530/11_Top_Android_Studio_Plugins_for_Faster_Development_360P_y3uyiy.mp4',
+                'video_duration' => 197,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755491719/images_1_z3zn3z.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'What is Neural Network and How it Works',
+                'description' => " I created this video to explain neural network in ml. To help you understand the neural network basics and fundamental types of neural network.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755491429/What_is_Neural_Network_and_How_it_Works___Neural_Network_Explained_360P_xtutsb.mp4',
+                'video_duration' => 225,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755491719/images_2_yiqfjh.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'What is Serverless Architecture Explained',
+                'description' => " In this video, we’ll talk about what is serverless architecture (also known as serverless computing), how it works, and what are its pros and cons. If you’re someone who’s trying to decide if serverless computing is right for you or not, this video can provide you guidance. ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755491678/What_is_Serverless_Architecture_Explained___Faas___Serverless_Computing_Explained_360P_yl84tr.mp4',
+                'video_duration' => 175,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755491719/hqdefault_sjkdms.jpg',
+                'is_free' => true,
+            ],
+
+        ];
+
+        foreach ($lessons21 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course21->id]));
+        }
+
+
+        // course 22
+        $course22 = Course::create([
+            'teacher_id' => 7,
+            'category_id' => 10,
+            'title' => 'Video Editing Course',
+            'requirements_to_start' => 'Basic Computer Skills : Open and save files , Navigate folders , Install software , Use a mouse and keyboard comfortably',
+            'description' => 'Ready to turn your ideas into stunning videos? Welcome to the free Video Editing Course by Raj Photo Editing and Much More — the perfect starting point for absolute beginners who want to master video editing, whether for YouTube, social media, freelancing, or personal projects.',
+            'is_free' => false,
+            'price' => 60,
+            'is_completed' => true,
+            'approval_status' => 'approved',
+            'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529562/0f90f5efac42bdb5b2f1717671c0bf7e_gtfsm4.jpg',
+        ]);
+
+        $lessons22 = [
+            [
+                'title' => 'VN App',
+                'description' => " In this video, you'll learn how to edit videos using the VN app — a complete video editing course in Hindi.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755536258/VIDEO_EDITING_COURSE_VN_App_100__FREE_360P_epnrio.mp4',
+                'video_duration' => 1850,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529564/maxresdefault_ugoshc.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Learn Video Editing in Capcut App',
+                'description' => " This is a beginner-friendly CapCut course in Hindi for mobile and tablet users. Learn how to edit videos with CapCut — including background changes, sound effects, voiceovers, auto-captions, and English subtitles — explained simply and clearly.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755531317/FREE_Capcut_Course_Learn_Video_Editing_in_Capcut_App_in_Hindi_360P_lf8avz.mp4',
+                'video_duration' => 1416,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529558/images_zxydi1.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Alight Motion Video Editing',
+                'description' => " This free course covers essential Alight Motion and video editing topics, including: importing videos/audio, trimming, splitting clips, slow motion, green screen, layer visibility, circle videos, keyframes, masking, and moving layers — all explained simply for beginners.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755530965/Alight_Motion_Video_Editing_Course_in_Hindi_Very_Easy_360P_eizwuh.mp4',
+                'video_duration' => 1330,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529569/images_1_v7lmxl.jpg',
+                'is_free' => true,
+            ],
+            [
+                'title' => 'Basics, Interface, Timeline',
+                'description' => " This is the first class of our Premiere Pro tutorial series. We’ll cover the absolute basics of video editing in Adobe Premiere Pro — perfect for beginners just starting out. Get ready to build a strong foundation in one of the most powerful editing tools out there.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755533109/Premiere_Pro_Course_Class_01_Learn_Video_Editing_in_Hindi___Basics__Interface__Timeline_360P_s0xmee.mp4',
+                'video_duration' => 916,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529558/hqdefault_rqdl1j.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'SEQUENCES, TRANSITIONS and MORE',
+                'description' => " Welcome to the second class of our Premiere Pro course! We’re diving deeper into essential editing techniques and tools. If you’re new to Premiere Pro, this video will help you grow your skills step by step.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755533381/Premiere_Pro_Course_Class_02_Learn_Video_Editing_in_Hindi___SEQUENCES__TRANSITIONS_and_MORE_360P_w45wbr.mp4',
+                'video_duration' => 772,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529561/default_rb0jri.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'TRIM, SPLIT, SHORTCUTS and MORE',
+                'description' => " In this third tutorial, we continue building your Premiere Pro knowledge with practical editing basics. Designed for beginners who want to learn by doing — each lesson gets you closer to mastering professional video editing.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755533035/Premiere_Pro_Course_Class_03_Learn_Video_Editing_in_Hindi___TRIM__SPLIT__SHORTCUTS_and_MORE_360P_nhmf7k.mp4',
+                'video_duration' => 616,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529555/hq720_2_xejhd5.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'KEYBOARD SHORTCUTS',
+                'description' => " Learn the most essential keyboard shortcuts in Adobe Premiere Pro to edit faster and smoother! Perfect for beginners, this video covers time-saving tips used by pros — explained in simple Hindi.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755495677/Premiere_Pro_Course_Class_04_Learn_Video_Editing_in_Hindi___KEYBOARD_SHORTCUTS_360P_z6shla.mp4',
+                'video_duration' => 441,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529557/hq720_rakjgx.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'TEXT ANIMATIONS',
+                'description' => " Learn how to create awesome text animations in Adobe Premiere Pro — no plugins needed! In this class, you'll master adding, styling, and animating text like a pro, with step-by-step guidance in simple Hindi.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755533455/Premiere_Pro_Course_Class_05_Learn_Video_Editing_in_Hindi___TEXT_ANIMATIONS_360P_k5z7wo.mp4',
+                'video_duration' => 892,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529564/maxresdefault_1_ybx5yl.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'GREEN SCREEN REMOVE',
+                'description' => " Learn how to remove green screen in Adobe Premiere Pro like a pro! In this step-by-step tutorial, you'll master the Ultra Key effect to cleanly remove green backgrounds and replace them with any video or image.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755535401/Premiere_Pro_Course_Class_06_Learn_Video_Editing_in_Hindi___GREEN_SCREEN_REMOVE_360P_un5jof.mp4',
+                'video_duration' => 570,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529557/hq720_1_zlrbnz.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Speed Ramping',
+                'description' => " Learn how to create smooth speed ramping effects in Adobe Premiere Pro — the professional technique used in movies, reels, and YouTube videos to add drama, impact, and style to your clips!",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755535472/Premiere_Pro_Course_Class_07_Learn_Video_Editing_in_Hindi___Speed_Ramping_360P_oargvg.mp4',
+                'video_duration' => 761,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529555/hqdefault_1_p9oide.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Ripple Edit, Rolling Edit, Rate Stretch',
+                'description' => " Master 3 essential editing tools in Adobe Premiere Pro: Ripple Edit, Rolling Edit, and Rate Stretch — and take your editing precision to the next level!",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755539411/Premiere_Pro_Course_Class_08_Learn_Video_Editing___Ripple_Edit__Rolling_Edit__Rate_Stretch_360P_dze8r7.mp4',
+                'video_duration' => 726,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529557/hq720_3_rtzgfe.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Essential Graphics',
+                'description' => " Learn how to use Essential Graphics Panel in Adobe Premiere Pro — the powerful tool for creating and customizing stunning titles, lower thirds, animated text, and motion graphics — without needing After Effects!",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755535904/Premiere_Pro_Course_Class_09_Essential_Graphics_360P_hw8pjg.mp4',
+                'video_duration' => 458,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529563/hqdefault_4_zsc0pb.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Color Grading, Correction, LUTS & more',
+                'description' => " Learn how to make your videos look cinematic, professional, and visually stunning using powerful Lumetri Color tools — all explained in simple, beginner-friendly Hindi.",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755537217/Premiere_Pro_Course_Class_10_Color_Grading__Correction__LUTS___more_360P_acac63.mp4',
+                'video_duration' => 1297,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529558/hqdefault_2_st80iz.jpg',
+                'is_free' => false,
+            ],
+            [
+                'title' => 'Audio Editing',
+                'description' => " Master Audio Editing in Adobe Premiere Pro with this step-by-step tutorial — designed for beginners who want to make their videos sound as good as they look! ",
+                'video_url' => 'https://res.cloudinary.com/dgxlkhjw6/video/upload/v1755537115/Premiere_Pro_Course_Class_11_Audio_Editing_360P_qdbvcz.mp4',
+                'video_duration' => 1006,
+                'image_url' => 'https://res.cloudinary.com/dgxlkhjw6/image/upload/v1755529559/hqdefault_3_jcyd8b.jpg',
+                'is_free' => false,
+            ],
+
+        ];
+
+        foreach ($lessons22 as $lesson) {
+            Lesson::create(array_merge($lesson, ['course_id' => $course22->id]));
+        }
 
     }
 

@@ -36,6 +36,7 @@ class ProfilesResource extends JsonResource
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
                 'bio' => $this->bio,
+                'role' => $this->user->role,
             ]);
         }
 
@@ -48,6 +49,7 @@ class ProfilesResource extends JsonResource
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
                 'bio' => $this->bio,
+                'role' => $this->user->role,
             ]);
         }
 
@@ -65,6 +67,7 @@ class ProfilesResource extends JsonResource
                 'avatar_url' => $this->avatar_url,
                 'birth_date' => $this->birth_date,
                 'bio' => $this->bio,
+                'role' => $this->user->role,
             ]);
         }
 
@@ -80,6 +83,7 @@ class ProfilesResource extends JsonResource
             'avatar_url' => $this->avatar_url,
             'birth_date' => $this->birth_date,
             'bio' => $this->bio,
+            'role' => $this->user->role,
 
         ]);
     }
