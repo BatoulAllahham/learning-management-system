@@ -58,6 +58,7 @@ class LessonResource extends JsonResource
                 'views_count' => $this->views->count(),
                 'likes_count' => $this->likes->count(),
                 'comment_count' => $this->comments->count(),
+                'report_count' => $this->reports->count(),
             ];
         }
 

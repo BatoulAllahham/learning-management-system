@@ -170,6 +170,7 @@ class ProfileController extends Controller
             ->when($onlyBanned && auth()->user()->role=='admin', fn($q) => $q->whereNotNull('isBanned'))
             ->when(auth()->user()->role!='admin', fn($q) => $q->where('isBanned',null)->where('role','!=','admin'))
             ->with('profile')
+            ->where('role','!=','admin')
             ->paginate(250);
 
 
