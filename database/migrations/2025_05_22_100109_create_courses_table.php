@@ -25,6 +25,7 @@ return new class extends Migration
             $table->text('rejection_notes')->nullable();
             $table->string('image_url');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

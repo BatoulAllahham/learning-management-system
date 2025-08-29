@@ -21,13 +21,23 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(BannedMiddleware::class);
+    })
+    ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(VerifiedEmailMiddleware::class);
+    })
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(AdminMiddleware::class);
+    })
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(TeacherMiddleware::class);
+    })
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(StudentMiddleware::class);
     })
 
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            'auth.banned' => BannedMiddleware::class,
-            'auth.verifiedEmail' => VerifiedEmailMiddleware::class,
             'auth.admin' => AdminMiddleware::class,
             'auth.teacher' => TeacherMiddleware::class,
             'auth.student' => StudentMiddleware::class,

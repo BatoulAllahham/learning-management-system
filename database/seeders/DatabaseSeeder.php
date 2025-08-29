@@ -75,6 +75,7 @@ class DatabaseSeeder extends Seeder
             FollowSeeder::class,
             QuizSeeder::class,
             PostSeeder::class,
+            CategoryUser::class ,
 
         ]);
 
